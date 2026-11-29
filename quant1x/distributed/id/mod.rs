@@ -9,6 +9,7 @@
 pub mod error;
 pub mod generator;
 pub mod hlc;
+#[allow(clippy::module_inception)]
 pub mod id;
 pub mod queue;
 pub mod state_store;

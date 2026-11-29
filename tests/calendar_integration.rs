@@ -1,8 +1,6 @@
 // Copyright (C) 2026 Quant1X Team
 // SPDX-License-Identifier: MIT
 
-use csv;
-use reqwest;
 use std::fs;
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -85,20 +83,18 @@ fn download_and_cache_calendar_creates_file() {
         .send()
     {
         Ok(resp) => {
-            if let Some(lm) = resp.headers().get(reqwest::header::LAST_MODIFIED) {
-                if let Ok(lm_str) = lm.to_str() {
-                    if let Ok(parsed) = httpdate::parse_http_date(lm_str) {
-                        if let Ok(dur) = parsed.duration_since(UNIX_EPOCH) {
-                            let remote_secs = dur.as_secs() as i64;
-                            println!("remote Last-Modified secs: {}", remote_secs);
-                            println!("cache secs: {}", cache_secs);
-                            assert_eq!(
-                                cache_secs, remote_secs,
-                                "cache mtime does not match remote Last-Modified"
-                            );
-                        }
-                    }
-                }
+            if let Some(lm) = resp.headers().get(reqwest::header::LAST_MODIFIED)
+                && let Ok(lm_str) = lm.to_str()
+                && let Ok(parsed) = httpdate::parse_http_date(lm_str)
+                && let Ok(dur) = parsed.duration_since(UNIX_EPOCH)
+            {
+                let remote_secs = dur.as_secs() as i64;
+                println!("remote Last-Modified secs: {}", remote_secs);
+                println!("cache secs: {}", cache_secs);
+                assert_eq!(
+                    cache_secs, remote_secs,
+                    "cache mtime does not match remote Last-Modified"
+                );
             }
         }
         Err(e) => {
@@ -112,19 +108,17 @@ fn download_and_cache_calendar_creates_file() {
         marker = parent.to_path_buf();
         marker.push("calendar.updated");
     }
-    if marker.exists() {
-        if let Ok(mi) = fs::metadata(&marker) {
-            if let Ok(mtime) = mi.modified() {
-                if let Ok(dur) = mtime.duration_since(UNIX_EPOCH) {
-                    let marker_secs = dur.as_secs() as i64;
-                    let now_secs = SystemTime::now()
-                        .duration_since(UNIX_EPOCH)
-                        .unwrap()
-                        .as_secs() as i64;
-                    println!("marker secs: {}  now secs: {}", marker_secs, now_secs);
-                    assert!((now_secs - marker_secs) < 10, "marker mtime not recent");
-                }
-            }
-        }
+    if marker.exists()
+        && let Ok(mi) = fs::metadata(&marker)
+        && let Ok(mtime) = mi.modified()
+        && let Ok(dur) = mtime.duration_since(UNIX_EPOCH)
+    {
+        let marker_secs = dur.as_secs() as i64;
+        let now_secs = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_secs() as i64;
+        println!("marker secs: {}  now secs: {}", marker_secs, now_secs);
+        assert!((now_secs - marker_secs) < 10, "marker mtime not recent");
     }
 }

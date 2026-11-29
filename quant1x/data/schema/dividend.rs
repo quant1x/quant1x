@@ -222,10 +222,10 @@ impl DividendAdjustmentRecord {
 
     /// 是否有缩股/合并
     pub fn has_consolidation(&self) -> bool {
-        if let Some(ratio) = self.consolidation_ratio {
-            if ratio < 1.0 {
-                return true;
-            }
+        if let Some(ratio) = self.consolidation_ratio
+            && ratio < 1.0
+        {
+            return true;
         }
         self.consolidation_base.is_some() && self.consolidation_target.is_some()
     }
@@ -240,10 +240,10 @@ impl DividendAdjustmentRecord {
         if let Some(ratio) = self.consolidation_ratio {
             return Some(ratio);
         }
-        if let (Some(base), Some(target)) = (self.consolidation_base, self.consolidation_target) {
-            if base > 0 {
-                return Some(target as f64 / base as f64);
-            }
+        if let (Some(base), Some(target)) = (self.consolidation_base, self.consolidation_target)
+            && base > 0
+        {
+            return Some(target as f64 / base as f64);
         }
         None
     }
@@ -294,13 +294,12 @@ impl DividendAdjustmentRecord {
         }
 
         // 4. Consolidation 缩股/合并(股份收缩, 价格上升)
-        if self.has_consolidation() {
-            if let Some(cf) = self.get_consolidation_factor() {
-                if cf > 0.0 {
-                    price_factor /= cf;
-                    share_factor *= cf;
-                }
-            }
+        if self.has_consolidation()
+            && let Some(cf) = self.get_consolidation_factor()
+            && cf > 0.0
+        {
+            price_factor /= cf;
+            share_factor *= cf;
         }
 
         (price_factor, share_factor, cash_dividend)
@@ -418,9 +417,9 @@ impl DividendAdjustment {
         self.records
             .iter()
             .filter(|r| {
-                r.ex_date.as_ref().map_or(false, |d| {
-                    d.as_str() >= start_date && d.as_str() <= end_date
-                })
+                r.ex_date
+                    .as_ref()
+                    .is_some_and(|d| d.as_str() >= start_date && d.as_str() <= end_date)
             })
             .collect()
     }
@@ -430,7 +429,7 @@ impl DividendAdjustment {
         let records = self.get_all_records(symbol);
         let target = records
             .iter()
-            .find(|r| r.ex_date.as_ref().map_or(false, |d| d.as_str() == ex_date));
+            .find(|r| r.ex_date.as_ref().is_some_and(|d| d.as_str() == ex_date));
 
         match target {
             Some(record) => {
@@ -452,7 +451,7 @@ impl DividendAdjustment {
         let records = self.get_all_records(symbol);
         let target = records
             .iter()
-            .find(|r| r.ex_date.as_ref().map_or(false, |d| d.as_str() == ex_date));
+            .find(|r| r.ex_date.as_ref().is_some_and(|d| d.as_str() == ex_date));
 
         match target {
             Some(record) => {
@@ -476,15 +475,15 @@ impl DividendAdjustment {
         let mut total = 0.0_f64;
 
         for r in records {
-            if let Some(sd) = start_date {
-                if r.ex_date.as_ref().map_or(true, |d| d.as_str() < sd) {
-                    continue;
-                }
+            if let Some(sd) = start_date
+                && r.ex_date.as_ref().is_none_or(|d| d.as_str() < sd)
+            {
+                continue;
             }
-            if let Some(ed) = end_date {
-                if r.ex_date.as_ref().map_or(true, |d| d.as_str() > ed) {
-                    continue;
-                }
+            if let Some(ed) = end_date
+                && r.ex_date.as_ref().is_none_or(|d| d.as_str() > ed)
+            {
+                continue;
             }
             if r.has_cash_dividend() {
                 total += r.dividend_amount.unwrap() * shares as f64 * exchange_rate;
@@ -506,15 +505,15 @@ impl DividendAdjustment {
         let mut total_bonus = 0_i64;
 
         for r in records {
-            if let Some(sd) = start_date {
-                if r.ex_date.as_ref().map_or(true, |d| d.as_str() < sd) {
-                    continue;
-                }
+            if let Some(sd) = start_date
+                && r.ex_date.as_ref().is_none_or(|d| d.as_str() < sd)
+            {
+                continue;
             }
-            if let Some(ed) = end_date {
-                if r.ex_date.as_ref().map_or(true, |d| d.as_str() > ed) {
-                    continue;
-                }
+            if let Some(ed) = end_date
+                && r.ex_date.as_ref().is_none_or(|d| d.as_str() > ed)
+            {
+                continue;
             }
             if r.has_bonus() {
                 total_bonus += (shares as f64 * r.bonus_ratio.unwrap()) as i64;

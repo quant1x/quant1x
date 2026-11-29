@@ -15,16 +15,19 @@ const RECONNECT_INTERVAL: Duration = Duration::from_secs(3);
 const MAX_RETRIES: u32 = 5;
 const BUFFER_SIZE: usize = 8 * 1024;
 
+/// 数据回调: 消费读缓冲区并返回已处理字节数
+type DataCallback = Box<dyn FnMut(&mut BytesMut) -> io::Result<usize> + Send>;
+
 /// 网络连接状态
 enum _ConnectState {
     /// 未连接
-    StateUnconnected,
+    Unconnected,
     /// 正在连接
-    StateConnecting,
+    Connecting,
     /// 已连接
-    StateConnected,
+    Connected,
     /// 在读
-    StateRead,
+    Reading,
 }
 
 struct Connection {
@@ -37,7 +40,7 @@ struct Connection {
     connecting: bool,
     retry_timer: Option<Instant>,
     is_initial: bool,
-    on_data: Option<Box<dyn FnMut(&mut BytesMut) -> io::Result<usize> + Send>>,
+    on_data: Option<DataCallback>,
 }
 
 impl Connection {
@@ -73,12 +76,12 @@ impl Connection {
     }
 
     fn send_heartbeat(&mut self) -> io::Result<()> {
-        if let Some(_stream) = self.stream.as_mut() {
-            if !self.connecting {
-                // 直接发送原始心跳数据(不带长度前缀)
-                self.write_buffer.extend_from_slice(b"heartbeat");
-                self.last_activity = Instant::now();
-            }
+        if let Some(_stream) = self.stream.as_mut()
+            && !self.connecting
+        {
+            // 直接发送原始心跳数据(不带长度前缀)
+            self.write_buffer.extend_from_slice(b"heartbeat");
+            self.last_activity = Instant::now();
         }
         Ok(())
     }
@@ -89,7 +92,7 @@ impl Connection {
                 Some(err) => {
                     self.stream = None;
                     self.connecting = false;
-                    Err(io::Error::new(io::ErrorKind::Other, err))
+                    Err(io::Error::other(err))
                 }
                 None if self.connecting => {
                     poll.registry().reregister(
@@ -167,47 +170,50 @@ fn main() -> io::Result<()> {
                 }
 
                 // 读处理
-                if let Some(stream) = conn.stream.as_mut() {
-                    if !conn.connecting && !is_closed && event.is_readable() {
-                        let mut buf = [0; BUFFER_SIZE];
-                        match stream.read(&mut buf) {
-                            Ok(0) => is_closed = true,
-                            Ok(n) => {
-                                conn.read_buffer.extend_from_slice(&buf[..n]);
-                                conn.last_activity = Instant::now();
+                if let Some(stream) = conn.stream.as_mut()
+                    && !conn.connecting
+                    && !is_closed
+                    && event.is_readable()
+                {
+                    let mut buf = [0; BUFFER_SIZE];
+                    match stream.read(&mut buf) {
+                        Ok(0) => is_closed = true,
+                        Ok(n) => {
+                            conn.read_buffer.extend_from_slice(&buf[..n]);
+                            conn.last_activity = Instant::now();
 
-                                // 调用业务回调
-                                if let Some(callback) = conn.on_data.as_mut() {
-                                    match callback(&mut conn.read_buffer) {
-                                        Ok(consumed) => conn.read_buffer.advance(consumed),
-                                        Err(e) => {
-                                            eprintln!("[{}] Data processing error: {}", token.0, e);
-                                            is_closed = true;
-                                        }
+                            // 调用业务回调
+                            if let Some(callback) = conn.on_data.as_mut() {
+                                match callback(&mut conn.read_buffer) {
+                                    Ok(consumed) => conn.read_buffer.advance(consumed),
+                                    Err(e) => {
+                                        eprintln!("[{}] Data processing error: {}", token.0, e);
+                                        is_closed = true;
                                     }
                                 }
                             }
-                            Err(e) if e.kind() == io::ErrorKind::WouldBlock => {}
-                            Err(_) => is_closed = true,
                         }
+                        Err(e) if e.kind() == io::ErrorKind::WouldBlock => {}
+                        Err(_) => is_closed = true,
                     }
                 }
 
                 // 写处理
-                if let Some(stream) = conn.stream.as_mut() {
-                    if !conn.connecting && !is_closed && event.is_writable() {
-                        if !conn.write_buffer.is_empty() {
-                            match stream.write(conn.write_buffer.chunk()) {
-                                Ok(n) => {
-                                    conn.write_buffer.advance(n);
-                                    if conn.write_buffer.is_empty() {
-                                        conn.write_buffer.clear();
-                                    }
-                                }
-                                Err(e) if e.kind() == io::ErrorKind::WouldBlock => {}
-                                Err(_) => is_closed = true,
+                if let Some(stream) = conn.stream.as_mut()
+                    && !conn.connecting
+                    && !is_closed
+                    && event.is_writable()
+                    && !conn.write_buffer.is_empty()
+                {
+                    match stream.write(conn.write_buffer.chunk()) {
+                        Ok(n) => {
+                            conn.write_buffer.advance(n);
+                            if conn.write_buffer.is_empty() {
+                                conn.write_buffer.clear();
                             }
                         }
+                        Err(e) if e.kind() == io::ErrorKind::WouldBlock => {}
+                        Err(_) => is_closed = true,
                     }
                 }
 

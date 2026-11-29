@@ -767,9 +767,7 @@ pub fn filter(condition: &[bool], window: i64) -> Series {
             continue;
         }
         let end = (index + 1 + window as usize).min(out.len());
-        for cursor in index + 1..end {
-            out[cursor] = 0.0;
-        }
+        out[index + 1..end].fill(0.0);
     }
     out
 }
@@ -803,20 +801,9 @@ pub fn barssincen(condition: &[bool], window: i64) -> Series {
         return out;
     }
     let size = window as usize;
-    for index in 0..condition.len() {
-        if index + 1 < size {
-            continue;
-        }
-        let begin = index + 1 - size;
-        let mut position = 0;
-        while position < size && !condition[begin + position] {
-            position += 1;
-        }
-        if position == size {
-            position = 0;
-        }
-        if position != 0 || condition[begin] {
-            out[index] = (size - 1 - position) as f64;
+    for (offset, window_slice) in condition.windows(size).enumerate() {
+        if let Some(position) = window_slice.iter().position(|&flag| flag) {
+            out[offset + size - 1] = (size - 1 - position) as f64;
         }
     }
     out
@@ -982,7 +969,7 @@ fn quantize_cents(digits: &str, exponent: i32, negative: bool) -> f64 {
     let target = exponent + 2;
     let mut scaled: Vec<u8> = digits.bytes().collect();
     if target >= 0 {
-        scaled.extend(std::iter::repeat(b'0').take(target as usize));
+        scaled.extend(std::iter::repeat_n(b'0', target as usize));
     } else {
         let drop = (-target) as usize;
         let dropped = if drop <= scaled.len() {

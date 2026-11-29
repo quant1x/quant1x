@@ -123,6 +123,7 @@ impl<T> Queue<T> {
     /// 向队列推入一个元素, 成功返回 Ok, 队列已满返回 Err
     ///
     /// 该操作为无锁设计: 通过比较序号判断槽位是否空闲, 再通过 CAS 争夺写入权限.
+    #[allow(clippy::result_unit_err)]
     pub fn push(&self, value: T) -> Result<(), ()> {
         let mut backoff = 0u32;
         loop {
@@ -159,6 +160,7 @@ impl<T> Queue<T> {
     /// 从队列弹出一个元素, 成功返回 Ok(value), 当队列关闭且无数据时返回 Err
     ///
     /// 该操作为无锁设计: 通过比较序号判断槽位是否可读, 再通过 CAS 争夺读取权限.
+    #[allow(clippy::result_unit_err)]
     pub fn pop(&self) -> Result<T, ()> {
         let mut backoff = 0u32;
         loop {
@@ -203,6 +205,7 @@ impl<T> Queue<T> {
     /// 非阻塞推入: 队列已满或竞争失败时立即返回 Err, 不会自旋等待空位
     ///
     /// 与 [`Queue::push`] 的区别在于满队列/竞争时快速失败而非内部退避.
+    #[allow(clippy::result_unit_err)]
     pub fn try_push(&self, value: T) -> Result<(), ()> {
         // try_ 契约: 竞争失败最多以一次 spin_loop 吸收纳秒级瞬态并重试一次,
         // 仍不可行立即返回 Err; 绝不 yield/sleep, 阻塞等待策略由调用者控制
@@ -247,6 +250,7 @@ impl<T> Queue<T> {
     /// 非阻塞弹出: 队列为空或竞争失败时立即返回 Err, 不会自旋等待数据
     ///
     /// 与 [`Queue::pop`] 的区别在于空队列/竞争时快速失败而非内部退避.
+    #[allow(clippy::result_unit_err)]
     pub fn try_pop(&self) -> Result<T, ()> {
         // try_ 契约: 竞争失败最多以一次 spin_loop 吸收纳秒级瞬态并重试一次,
         // 仍不可行立即返回 Err; 绝不 yield/sleep, 阻塞等待策略由调用者控制
@@ -346,13 +350,8 @@ mod tests {
             let q2 = q.clone();
             let c = consumed.clone();
             consumers.push(std::thread::spawn(move || {
-                loop {
-                    match q2.pop() {
-                        Ok(_v) => {
-                            c.fetch_add(1, Ordering::Relaxed);
-                        }
-                        Err(_) => break,
-                    }
+                while let Ok(_value) = q2.pop() {
+                    c.fetch_add(1, Ordering::Relaxed);
                 }
             }));
         }
@@ -364,10 +363,7 @@ mod tests {
         for c in consumers {
             c.join().unwrap();
         }
-        assert_eq!(
-            consumed.load(Ordering::Relaxed),
-            (NUM_PROD as usize) * (PER as usize)
-        );
+        assert_eq!(consumed.load(Ordering::Relaxed), NUM_PROD * (PER as usize));
     }
 
     // Heavy performance/stress test matching Go TestMPMCPerformance scale.
@@ -409,13 +405,8 @@ mod tests {
             let q2 = q.clone();
             let c2 = consumed.clone();
             consumers.push(std::thread::spawn(move || {
-                loop {
-                    match q2.pop() {
-                        Ok(_) => {
-                            c2.fetch_add(1, Ordering::Relaxed);
-                        }
-                        Err(_) => break,
-                    }
+                while let Ok(_value) = q2.pop() {
+                    c2.fetch_add(1, Ordering::Relaxed);
                 }
             }));
         }

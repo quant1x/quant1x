@@ -63,6 +63,12 @@ impl SecurityBarsResponse {
     }
 }
 
+impl Default for SecurityBarsResponse {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 // ============================================================
 // BarFreq — 本地定义, 不依赖 crate::contrib::data::tdx::standard
 // ============================================================
@@ -325,18 +331,15 @@ pub fn get_bar_raw_filename(inst: &Instrument) -> String {
 pub fn load_bar_raw(inst: &Instrument) -> Vec<KLineRaw> {
     let cache_filename = get_bar_raw_filename(inst);
     let mut bars: Vec<KLineRaw> = Vec::new();
-    match std::fs::File::open(&cache_filename) {
-        Ok(f) => {
-            let mut rdr = csv::ReaderBuilder::new().has_headers(true).from_reader(f);
-            match rdr
-                .deserialize::<KLineRaw>()
-                .collect::<Result<Vec<KLineRaw>, csv::Error>>()
-            {
-                Ok(v) => bars = v,
-                Err(e) => log::error!("[bar_raw] failed to deserialize {}: {}", cache_filename, e),
-            }
+    if let Ok(f) = std::fs::File::open(&cache_filename) {
+        let mut rdr = csv::ReaderBuilder::new().has_headers(true).from_reader(f);
+        match rdr
+            .deserialize::<KLineRaw>()
+            .collect::<Result<Vec<KLineRaw>, csv::Error>>()
+        {
+            Ok(v) => bars = v,
+            Err(e) => log::error!("[bar_raw] failed to deserialize {}: {}", cache_filename, e),
         }
-        Err(_) => {}
     }
     bars
 }
@@ -358,11 +361,11 @@ fn save_bar_raw(filename: &str, values: &[KLineRaw]) {
     if values.is_empty() {
         return;
     }
-    if let Some(parent) = std::path::Path::new(filename).parent() {
-        if let Err(e) = std::fs::create_dir_all(parent) {
-            log::error!("[bar_raw] create_dir_all failed for {:?}: {}", parent, e);
-            return;
-        }
+    if let Some(parent) = std::path::Path::new(filename).parent()
+        && let Err(e) = std::fs::create_dir_all(parent)
+    {
+        log::error!("[bar_raw] create_dir_all failed for {:?}: {}", parent, e);
+        return;
     }
     let tmp = format!("{}.tmp", filename);
     match std::fs::File::create(&tmp) {
@@ -617,13 +620,13 @@ impl DataAdapter for DataKLineRaw {
                     if resp_len == 0 {
                         break;
                     }
-                    let last_bar_is_before_start = resp.list.last().map_or(false, |last_bar| {
+                    let last_bar_is_before_start = resp.list.last().is_some_and(|last_bar| {
                         Timestamp::pre_market_time(
                             last_bar.year,
                             last_bar.month as u32,
                             last_bar.day as u32,
                         )
-                        .map_or(false, |last_ts| last_ts < current_start_date)
+                        .is_some_and(|last_ts| last_ts < current_start_date)
                     });
                     hs.push(resp.list);
                     if last_bar_is_before_start {

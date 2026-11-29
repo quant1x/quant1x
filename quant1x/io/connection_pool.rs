@@ -36,10 +36,10 @@ impl Connection {
     }
 
     pub fn close(&mut self) {
-        if let Err(e) = self.stream.shutdown(Shutdown::Both) {
-            if e.kind() != std::io::ErrorKind::NotConnected {
-                log::debug!("connection_pool: shutdown error for {}: {}", self.addr, e);
-            }
+        if let Err(e) = self.stream.shutdown(Shutdown::Both)
+            && e.kind() != std::io::ErrorKind::NotConnected
+        {
+            log::debug!("connection_pool: shutdown error for {}: {}", self.addr, e);
         }
     }
 }
@@ -100,14 +100,14 @@ impl<H: NetworkOperationHandler> TcpConnectionPool<H> {
                                     idle.push_back(Connection::new(mio_stream, ep));
                                 }
                                 Err(e) => {
-                                    if let Err(shutdown_err) = std_stream.shutdown(Shutdown::Both) {
-                                        if shutdown_err.kind() != std::io::ErrorKind::NotConnected {
-                                            log::debug!(
-                                                "connection_pool: pre-warm shutdown error for {}: {}",
-                                                ep,
-                                                shutdown_err
-                                            );
-                                        }
+                                    if let Err(shutdown_err) = std_stream.shutdown(Shutdown::Both)
+                                        && shutdown_err.kind() != std::io::ErrorKind::NotConnected
+                                    {
+                                        log::debug!(
+                                            "connection_pool: pre-warm shutdown error for {}: {}",
+                                            ep,
+                                            shutdown_err
+                                        );
                                     }
                                     log::warn!(
                                         "connection_pool: pre-warm handshake failed for {}: {}",
@@ -310,10 +310,10 @@ impl<H: NetworkOperationHandler> TcpConnectionPool<H> {
                             *active += 1;
                         }
                         let conn = Connection::new(stream, endpoint);
-                        return Ok(PooledConnection {
+                        Ok(PooledConnection {
                             pool: Arc::clone(self),
                             conn: Some(conn),
-                        });
+                        })
                     }
                     Err(e) => {
                         let hs_elapsed = hs_start.elapsed();
@@ -327,7 +327,7 @@ impl<H: NetworkOperationHandler> TcpConnectionPool<H> {
                         );
                         self.endpoint_manager.mark_failed(endpoint, cooldown);
                         self.endpoint_manager.release_endpoint(endpoint);
-                        return Err(e);
+                        Err(e)
                     }
                 }
             }

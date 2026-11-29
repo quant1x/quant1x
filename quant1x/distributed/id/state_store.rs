@@ -94,12 +94,11 @@ pub(crate) fn advance_persistent_state(
 
 /// 默认落盘间隔 (环境变量 QUANT1X_ID64_SYNC_EVERY 可覆盖)
 pub(crate) fn default_sync_every_value() -> u32 {
-    if let Ok(value) = std::env::var(ENV_SYNC_EVERY) {
-        if let Ok(n) = value.parse::<u32>() {
-            if n > 0 {
-                return n;
-            }
-        }
+    if let Ok(value) = std::env::var(ENV_SYNC_EVERY)
+        && let Ok(n) = value.parse::<u32>()
+        && n > 0
+    {
+        return n;
     }
     DEFAULT_SYNC_EVERY
 }
@@ -144,11 +143,11 @@ impl FileStateStore {
         if inner.mapped.is_some() {
             return Ok(());
         }
-        if let Some(dir) = self.path.parent() {
-            if !dir.as_os_str().is_empty() {
-                std::fs::create_dir_all(dir)
-                    .map_err(|e| Error::StateFile(format!("create dir {:?} failed: {e}", dir)))?;
-            }
+        if let Some(dir) = self.path.parent()
+            && !dir.as_os_str().is_empty()
+        {
+            std::fs::create_dir_all(dir)
+                .map_err(|e| Error::StateFile(format!("create dir {:?} failed: {e}", dir)))?;
         }
         let file = File::options()
             .read(true)
@@ -416,10 +415,10 @@ impl FileStateStore {
         let mut first_err = self.flush().err();
         let mut inner = self.lock()?;
         if let Some(map) = inner.mapped.take() {
-            if let Err(e) = map.flush() {
-                if first_err.is_none() {
-                    first_err = Some(Error::StateFile(format!("msync on close failed: {e}")));
-                }
+            if let Err(e) = map.flush()
+                && first_err.is_none()
+            {
+                first_err = Some(Error::StateFile(format!("msync on close failed: {e}")));
             }
             drop(map); // 解除映射
         }

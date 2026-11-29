@@ -55,8 +55,8 @@ impl FinanceDecoder {
         base64_chars.push('/');
 
         let mut h = vec![0i64; 64];
-        for i in 0..64 {
-            h[i] = 1i64 << i;
+        for (i, slot) in h.iter_mut().enumerate() {
+            *slot = 1i64 << i;
         }
 
         FinanceDecoder {
@@ -132,17 +132,13 @@ impl FinanceDecoder {
             let mut u: i64 = 0;
             if c != 0 {
                 if self.e >= self.n {
-                    for j in 0..l.len() {
-                        l[j] = 0;
-                    }
+                    l.fill(0);
                     return l;
                 }
                 if c <= 30 {
                     while c > 0 {
                         if self.e >= self.n {
-                            for j in 0..l.len() {
-                                l[j] = 0;
-                            }
+                            l.fill(0);
                             return l;
                         }
                         let mut delta = 6 - (self.o as i32);
@@ -161,12 +157,10 @@ impl FinanceDecoder {
                     }
                     if i < r.len() && r[i] != 0 {
                         let idx = (ti - 1) as isize;
-                        if idx >= 0 && (idx as usize) < self.h.len() {
-                            if u >= self.h[idx as usize] {
-                                let idx2 = ti as usize;
-                                if idx2 < self.h.len() {
-                                    u -= self.h[idx2];
-                                }
+                        if idx >= 0 && (idx as usize) < self.h.len() && u >= self.h[idx as usize] {
+                            let idx2 = ti as usize;
+                            if idx2 < self.h.len() {
+                                u -= self.h[idx2];
                             }
                         }
                     }
@@ -193,7 +187,7 @@ impl FinanceDecoder {
         for _ in 0..t {
             let dval = self.r.entry("d".to_string()).or_insert(0);
             *dval += 1;
-            let n = (*dval % 7) as i64;
+            let n = *dval % 7;
             if n == 3 || n == 4 {
                 *self.r.get_mut("d").unwrap() += 5 - n;
             }
@@ -208,39 +202,37 @@ impl FinanceDecoder {
             let u = self.w(&[12, 6], None, None);
             if u.len() >= 2 {
                 self.branch_type = u[0];
-                self.s = (63 ^ (u[1] as i32)) as i32;
+                self.s = 63 ^ (u[1] as i32);
             }
             self.header_done = true;
         }
 
         match self.branch_type {
-            1479 | 136 => {
-                return self.t_branch();
-            }
-            200 => {
-                return self.s_branch();
-            }
+            1479 | 136 => self.t_branch(),
+            200 => self.s_branch(),
             139 => {
                 let dates = self.k_list();
                 let mut out = Vec::new();
                 for dstr in dates {
-                    let mut r = Record::default();
-                    r.date = Some(dstr);
-                    out.push(r);
+                    out.push(Record {
+                        date: Some(dstr),
+                        ..Record::default()
+                    });
                 }
-                return out;
+                out
             }
             197 => {
                 let data = self.mi_run();
                 let mut out = Vec::new();
-                for (i, _row) in data.iter().enumerate() {
-                    let mut r = Record::default();
-                    r.date = Some(format!("{}", i));
-                    out.push(r);
+                for i in 0..data.len() {
+                    out.push(Record {
+                        date: Some(format!("{}", i)),
+                        ..Record::default()
+                    });
                 }
-                return out;
+                out
             }
-            _ => return Vec::new(),
+            _ => Vec::new(),
         }
     }
 
@@ -249,7 +241,7 @@ impl FinanceDecoder {
             let u = self.w(&[12, 6], None, None);
             if u.len() >= 2 {
                 self.branch_type = u[0];
-                self.s = (63 ^ (u[1] as i32)) as i32;
+                self.s = 63 ^ (u[1] as i32);
             }
             self.header_done = true;
         }
@@ -332,7 +324,7 @@ impl FinanceDecoder {
         self.o = save_o;
         if u.len() >= 2 {
             let b = u[0];
-            let s = (63 ^ (u[1] as i32)) as i32;
+            let s = 63 ^ (u[1] as i32);
             (b, s)
         } else {
             (0, 0)
@@ -350,11 +342,11 @@ impl FinanceDecoder {
         self.r.insert("cv0".to_string(), 0);
         self.r.insert("cv1".to_string(), 0);
         let pval = self.w(&[6], None, None);
-        if pval.len() > 0 {
+        if !pval.is_empty() {
             self.r.insert("p".to_string(), pval[0]);
         }
         let initd = self.w(&[18], Some(&[1]), None);
-        if initd.len() == 0 {
+        if initd.is_empty() {
             return res;
         }
         self.r.insert("d".to_string(), initd[0] - 1);
@@ -376,31 +368,30 @@ impl FinanceDecoder {
             }
             loop_guard += 1;
             let a6 = self.w(&[6], None, None);
-            if a6.len() == 0 {
+            if a6.is_empty() {
                 break;
             }
             let mut i_map: HashMap<String, i64> = HashMap::new();
             i_map.insert("c".to_string(), a6[0]);
             i_map.insert("d".to_string(), 1);
 
-            if (32 & (a6[0] as i64)) != 0 {
+            if (32 & a6[0]) != 0 {
                 loop {
                     let a2 = self.w(&[6], None, None);
-                    if a2.len() == 0 {
+                    if a2.is_empty() {
                         break;
                     }
-                    let a2v = a2[0] as i64;
+                    let a2v = a2[0];
                     if 63 == (16 | a2v) {
-                        let l: String;
-                        if (16 & a2v) != 0 {
-                            l = "x".to_string();
+                        let l: String = if (16 & a2v) != 0 {
+                            "x".to_string()
                         } else {
-                            l = "u".to_string();
-                        }
+                            "u".to_string()
+                        };
                         let a3 = self.w(&[3, 3], None, None);
                         i_map.insert(
                             format!("{}_d", l),
-                            a3.get(0).copied().unwrap_or(0) + *self.r.get("md").unwrap_or(&0),
+                            a3.first().copied().unwrap_or(0) + *self.r.get("md").unwrap_or(&0),
                         );
                         i_map.insert(
                             format!("{}_v", l),
@@ -409,31 +400,30 @@ impl FinanceDecoder {
                         break;
                     }
                     if (32 & a2v) != 0 {
-                        let o: String;
-                        if (8 & a2v) != 0 {
-                            o = "d".to_string();
+                        let o: String = if (8 & a2v) != 0 {
+                            "d".to_string()
                         } else {
-                            o = "v".to_string();
-                        }
-                        let l: String;
-                        if (16 & a2v) != 0 {
-                            l = "x".to_string();
+                            "v".to_string()
+                        };
+
+                        let l: String = if (16 & a2v) != 0 {
+                            "x".to_string()
                         } else {
-                            l = "u".to_string();
-                        }
+                            "u".to_string()
+                        };
                         i_map.insert(
                             format!("{}_{}", l, o),
-                            (7 & a2v) as i64 + *self.r.get(&format!("m{}", o)).unwrap_or(&0),
+                            (7 & a2v) + *self.r.get(&format!("m{}", o)).unwrap_or(&0),
                         );
                         break;
                     }
-                    let o = (15 & a2v) as i64;
+                    let o = 15 & a2v;
                     if o == 0 {
                         let v = self.w(&[6], None, None);
-                        i_map.insert("d".to_string(), v.get(0).copied().unwrap_or(0));
+                        i_map.insert("d".to_string(), v.first().copied().unwrap_or(0));
                     } else if o == 1 {
                         let tmp = self.w(&[18], None, None);
-                        if tmp.len() > 0 {
+                        if !tmp.is_empty() {
                             self.r.insert("d".to_string(), tmp[0]);
                         }
                         i_map.insert("d".to_string(), 0);
@@ -454,29 +444,27 @@ impl FinanceDecoder {
             let mut llist = vec![0i32; 5];
             let u_d = *i_map.get("u_d").unwrap_or(&0) as i32;
             let u_v = *i_map.get("u_v").unwrap_or(&0) as i32;
-            for e in 0..4 {
-                llist[e] = u_d;
-            }
+            llist[..4].fill(u_d);
             llist[4] = u_v;
             let lidx = (15 & (*i_map.get("c").unwrap_or(&0) as i32)) as usize;
             let mut lval = if lidx < self.p.len() { self.p[lidx] } else { 0 };
             if (1 & u_v) != 0 {
                 lval = 31 - lval;
             }
-            if (16 & (*i_map.get("c").unwrap_or(&0) as i64)) != 0 {
+            if (16 & *i_map.get("c").unwrap_or(&0)) != 0 {
                 llist[4] += 2;
             }
-            for e in 0..5 {
+            for (e, slot) in llist.iter_mut().enumerate() {
                 let bit = 1 << (4 - e);
                 if (lval & bit) != 0 {
-                    llist[e] += 1;
+                    *slot += 1;
                 }
-                llist[e] *= 3;
+                *slot *= 3;
             }
 
             let dvals = self.w(&llist, Some(&[1, 0, 0, 1, 1]), Some(&[0, 0, 0, 0, 1]));
             let mut o0 = 0i64;
-            if dvals.len() > 0 {
+            if !dvals.is_empty() {
                 o0 = dvals[0];
             }
             let cd = *self.r.get("cd").unwrap_or(&0);
@@ -506,7 +494,7 @@ impl FinanceDecoder {
             let mut cv1 = *self.r.get("cv1").unwrap_or(&0);
             let d_mask_i = self.d_mask;
             if (cv0 & d_mask_i) != 0 {
-                let carry = ((cv0 & (!d_mask_i) + ((a4 as i64) & (!d_mask_i))) >> 30) as i64;
+                let carry = ((cv0 & ((!d_mask_i) + ((a4 as i64) & (!d_mask_i)))) >> 30) as i64;
                 cv1 += carry;
                 cv0 &= !d_mask_i;
             }
@@ -527,7 +515,7 @@ impl FinanceDecoder {
             return result;
         }
         let init = self.w(&[18], Some(&[1]), None);
-        if init.len() == 0 {
+        if init.is_empty() {
             return result;
         }
         self.r.insert("d".to_string(), init[0] - 1);
@@ -557,8 +545,10 @@ impl FinanceDecoder {
                     day_data_d = a_val[0] as i32;
                 }
             }
-            let mut rec = Record::default();
-            rec.date = Some(self.x(day_data_d));
+            let mut rec = Record {
+                date: Some(self.x(day_data_d)),
+                ..Record::default()
+            };
             if self.y() {
                 let n = self.n_bits();
                 let ld = self.r.entry("ld".to_string()).or_insert(0);
@@ -566,8 +556,8 @@ impl FinanceDecoder {
             }
             let ld_val = *self.r.get("ld").unwrap_or(&0) as i32;
             let a_close = self.w(&[3 * ld_val], Some(&[1]), None);
-            let addv = a_close.get(0).copied().unwrap_or(0);
-            let cd_val = *self.r.get("cd").unwrap_or(&0) + addv as i64;
+            let addv = a_close.first().copied().unwrap_or(0);
+            let cd_val = *self.r.get("cd").unwrap_or(&0) + addv;
             self.r.insert("cd".to_string(), cd_val);
             let mval = *self.r.get("m").unwrap_or(&1);
             rec.close = Some(format!("{:.6}", (cd_val as f64) / (mval as f64)));
@@ -580,7 +570,7 @@ impl FinanceDecoder {
             tcounter += 1;
         }
 
-        if result.len() > 0 {
+        if !result.is_empty() {
             let pc = *self.r.get("pc").unwrap_or(&0);
             let mval = *self.r.get("m").unwrap_or(&1);
             result[0].prevclose = Some(format!("{:.6}", (pc as f64) / (mval as f64)));
@@ -595,15 +585,15 @@ impl FinanceDecoder {
             return result;
         }
         let wf = self.w(&[6], None, None);
-        if wf.len() == 0 {
+        if wf.is_empty() {
             return result;
         }
         let rf = wf[0] as usize;
         let wc = self.w(&[6], None, None);
-        if wc.len() == 0 {
+        if wc.is_empty() {
             return result;
         }
-        let rc = wc[0] as i64;
+        let rc = wc[0];
         let mut dv = vec![0i64; rf];
         let mut dl = vec![0i32; rf];
         let mut t = 0i64;
@@ -614,7 +604,7 @@ impl FinanceDecoder {
                     dl[i] += self.n_bits();
                 }
                 let vals = self.w(&[3 * dl[i]], Some(&[1]), None);
-                let v = if vals.len() > 0 { vals[0] } else { 0 };
+                let v = if !vals.is_empty() { vals[0] } else { 0 };
                 dv[i] += v;
                 o[i] = dv[i];
             }
@@ -633,15 +623,11 @@ impl FinanceDecoder {
         let mut n_count = -1i32;
         let mut t_initialized = false;
         let dstart = self.w(&[18], None, None);
-        if dstart.len() > 0 {
+        if !dstart.is_empty() {
             self.r.insert("d".to_string(), dstart[0] - 1);
         }
         let target = self.w(&[18], None, None);
-        let target_date = if target.len() > 0 {
-            target[0] as i64
-        } else {
-            0
-        };
+        let target_date = if !target.is_empty() { target[0] } else { 0 };
         while *self.r.get("d").unwrap_or(&0) < target_date {
             let current_date = self.x(1);
             if n_count <= 0 {
@@ -655,7 +641,7 @@ impl FinanceDecoder {
                     Some(&[0]),
                     None,
                 );
-                n_count = (count_data.get(0).copied().unwrap_or(0) + 1) as i32;
+                n_count = (count_data.first().copied().unwrap_or(0) + 1) as i32;
                 if !t_initialized {
                     result.push(current_date);
                     n_count -= 1;
@@ -676,7 +662,7 @@ impl FinanceDecoder {
         }
         // init
         let init = self.w(&[18], Some(&[1]), None);
-        if init.len() == 0 {
+        if init.is_empty() {
             return c;
         }
         self.r.insert("d".to_string(), init[0] - 1);
@@ -725,7 +711,7 @@ impl FinanceDecoder {
                 let call_len =
                     3 * (*self.r.get(&format!("l{}", pkey)).unwrap_or(&0) as i32) + extra;
                 let vals = self.w(&[call_len], Some(&[if i != 0 { 1 } else { 0 }]), None);
-                let mut val = if vals.len() > 0 { vals[0] } else { 0 };
+                let mut val = if !vals.is_empty() { vals[0] } else { 0 };
                 if u == 0 {
                     val *= 100;
                 }
@@ -738,7 +724,7 @@ impl FinanceDecoder {
                 }
             }
             let cp = self.r.entry("cp".to_string()).or_insert(0);
-            *cp += *o_map.get("p").unwrap_or(&0) as i64;
+            *cp += *o_map.get("p").unwrap_or(&0);
             let open = (*cp as f64) / (*self.r.get("m").unwrap_or(&1) as f64);
             lmap.volume = Some(format!("{}", total_v));
             lmap.open = Some(format!("{:.6}", open));
@@ -746,7 +732,7 @@ impl FinanceDecoder {
             c.push(lmap);
             t += 1;
         }
-        if c.len() > 0 {
+        if !c.is_empty() {
             c[0].date = Some(self.x(1));
             c[0].prevclose = Some(format!(
                 "{:.6}",

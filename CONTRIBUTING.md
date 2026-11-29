@@ -55,7 +55,7 @@ Quant1X 是**多语言平行实现**的量化交易基础设施框架：同一�
 | --- | --- | --- |
 | Python | 3.12+ | `pyproject.toml` 的 `requires-python` |
 | C / C++ | C17 / C++20 | `cmake/compile_options.cmake`；CMake ≥ 3.30 |
-| Rust | 1.100.0+ | `rust-toolchain.toml`（Edition 2024） |
+| Rust | 1.100.1+ | `rust-toolchain.toml`（Edition 2024） |
 | Go | 1.27+ | `go.mod` 的 `go` 指令 |
 | Zig | 0.17+ | `quant1x/base/argparser/*.zig` 用到的 `std.Io` API；仓库无 zig 清单文件，以现有源码可编译的最低版本为准（本地 0.17.1 实测通过） |
 | Java | 8+ | `pom.xml` 的源码 / 字节码目标（可选语言） |

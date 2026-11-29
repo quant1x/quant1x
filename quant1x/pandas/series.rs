@@ -135,19 +135,19 @@ impl Series {
 
     /// 按位置赋值（浮点）
     pub fn set_f64(&mut self, index: usize, value: f64) {
-        if let Data::Float(values) = &mut self.data {
-            if index < values.len() {
-                values[index] = value;
-            }
+        if let Data::Float(values) = &mut self.data
+            && index < values.len()
+        {
+            values[index] = value;
         }
     }
 
     /// 按位置赋值（布尔）
     pub fn set_bool(&mut self, index: usize, value: bool) {
-        if let Data::Bool(values) = &mut self.data {
-            if index < values.len() {
-                values[index] = value;
-            }
+        if let Data::Bool(values) = &mut self.data
+            && index < values.len()
+        {
+            values[index] = value;
         }
     }
 
@@ -348,12 +348,16 @@ impl Series {
 
     /// 最小值下标
     pub fn argmin(&self) -> i64 {
-        num::reduce::argmin(&self.to_f64()).map(|index| index as i64).unwrap_or(-1)
+        num::reduce::argmin(&self.to_f64())
+            .map(|index| index as i64)
+            .unwrap_or(-1)
     }
 
     /// 最大值下标
     pub fn argmax(&self) -> i64 {
-        num::reduce::argmax(&self.to_f64()).map(|index| index as i64).unwrap_or(-1)
+        num::reduce::argmax(&self.to_f64())
+            .map(|index| index as i64)
+            .unwrap_or(-1)
     }
 
     /// 总体方差

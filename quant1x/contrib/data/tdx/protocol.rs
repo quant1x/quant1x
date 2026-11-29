@@ -54,9 +54,12 @@ impl RequestHeader {
         bs.push_u16(self.command.value);
         bs.data().clone()
     }
+}
 
-    pub fn to_string(&self) -> String {
-        format!(
+impl std::fmt::Display for RequestHeader {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
             "RequestHeader(frame_type: {}, sequence_id: {}, packet_ctrl: {}, body_wire_len: {}, body_raw_len: {}, command: {:?})",
             self.frame_type,
             self.sequence_id,
@@ -123,9 +126,12 @@ impl ResponseHeader {
 
         Ok(())
     }
+}
 
-    pub fn to_string(&self) -> String {
-        format!(
+impl std::fmt::Display for ResponseHeader {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
             "ResponseHeader(magic_number: {}, frame_type: {}, sequence_id: {}, packet_ctrl: {}, command: {:?}, body_wire_len: {}, body_raw_len: {})",
             self.magic_number,
             self.frame_type,
@@ -135,6 +141,12 @@ impl ResponseHeader {
             self.body_wire_len,
             self.body_raw_len
         )
+    }
+}
+
+impl Default for ResponseHeader {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -262,10 +274,7 @@ pub fn transact_message_sync<M: BaseFrame, T: Read + Write>(
 
     // 1. 发送请求
     let req_buf = msg.serialize_request();
-    log::debug!(
-        "transact_message_sync: request={}",
-        msg.request_header().to_string()
-    );
+    log::debug!("transact_message_sync: request={}", msg.request_header());
     log::debug!(
         "transact_message_sync: req_buf hex={}",
         hex::encode(&req_buf)
@@ -289,7 +298,7 @@ pub fn transact_message_sync<M: BaseFrame, T: Read + Write>(
 
     log::debug!(
         "transact_message_sync: response_header={}",
-        msg.response_header().to_string()
+        msg.response_header()
     );
 
     // 5. 读取响应体
@@ -325,10 +334,7 @@ fn process_level1_impl<M: BaseFrame, R: Read>(
 
     // 1. 发送请求
     let req_buf = msg.serialize_request();
-    log::debug!(
-        "process_level1: request={}",
-        msg.request_header().to_string()
-    );
+    log::debug!("process_level1: request={}", msg.request_header());
     log::debug!("process_level1: req_buf hex={}", hex::encode(&req_buf));
     writer
         .write_all(&req_buf)
@@ -351,10 +357,7 @@ fn process_level1_impl<M: BaseFrame, R: Read>(
         return Ok(());
     }
 
-    log::debug!(
-        "process_level1: response_header={}",
-        msg.response_header().to_string()
-    );
+    log::debug!("process_level1: response_header={}", msg.response_header());
 
     // 5. 读取响应体
     let resp_body_bytes = recv_exact(reader, msg.response_zip_size())
@@ -408,8 +411,7 @@ impl NetworkOperationHandler for StandardProtocolHandler {
                     log::error!(
                         "StandardProtocolHandler::handshake StdLoginContext validation failed: empty info"
                     );
-                    return Err(std::io::Error::new(
-                        std::io::ErrorKind::Other,
+                    return Err(std::io::Error::other(
                         "StdLoginContext response invalid or empty",
                     ));
                 }
@@ -419,10 +421,7 @@ impl NetworkOperationHandler for StandardProtocolHandler {
                     "StandardProtocolHandler::handshake StdLoginContext failed: {}",
                     e
                 );
-                return Err(std::io::Error::new(
-                    std::io::ErrorKind::Other,
-                    e.to_string(),
-                ));
+                return Err(std::io::Error::other(e.to_string()));
             }
         }
 
@@ -434,8 +433,7 @@ impl NetworkOperationHandler for StandardProtocolHandler {
                     log::error!(
                         "StandardProtocolHandler::handshake UpgradeTipContext validation failed: empty info"
                     );
-                    return Err(std::io::Error::new(
-                        std::io::ErrorKind::Other,
+                    return Err(std::io::Error::other(
                         "UpgradeTipContext response invalid or empty",
                     ));
                 }
@@ -445,10 +443,7 @@ impl NetworkOperationHandler for StandardProtocolHandler {
                     "StandardProtocolHandler::handshake UpgradeTipContext failed: {}",
                     e
                 );
-                return Err(std::io::Error::new(
-                    std::io::ErrorKind::Other,
-                    e.to_string(),
-                ));
+                return Err(std::io::Error::other(e.to_string()));
             }
         }
 
@@ -486,14 +481,10 @@ impl NetworkOperationHandler for ExtensionProtocolHandler {
         let mut req = ExtSynchronizeRequest::new();
         match transact_message_sync(stream, &mut req) {
             Ok(()) if req.success => Ok(()),
-            Ok(()) => Err(std::io::Error::new(
-                std::io::ErrorKind::Other,
+            Ok(()) => Err(std::io::Error::other(
                 "ExtensionProtocolHandler: synchronize failed (success=false)",
             )),
-            Err(e) => Err(std::io::Error::new(
-                std::io::ErrorKind::Other,
-                e.to_string(),
-            )),
+            Err(e) => Err(std::io::Error::other(e.to_string())),
         }
     }
 

@@ -73,6 +73,12 @@ impl SecurityQuoteData {
     }
 }
 
+impl Default for SecurityQuoteData {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct SecurityQuoteContext {
     req_header: RequestHeader,
@@ -155,9 +161,8 @@ impl BaseFrame for SecurityQuoteContext {
             buf.push_u8(it.market);
             let mut code_bytes = [0u8; 6];
             let b = it.code.as_bytes();
-            for i in 0..b.len().min(6) {
-                code_bytes[i] = b[i];
-            }
+            let size = b.len().min(code_bytes.len());
+            code_bytes[..size].copy_from_slice(&b[..size]);
             buf.push_byte_array(&code_bytes);
         }
         buf.data().clone()

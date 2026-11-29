@@ -91,19 +91,19 @@ impl NdArray {
 
     /// 按位置赋值（浮点）
     pub fn set_f64(&mut self, index: usize, value: f64) {
-        if let Data::Float(values) = &mut self.data {
-            if index < values.len() {
-                values[index] = value;
-            }
+        if let Data::Float(values) = &mut self.data
+            && index < values.len()
+        {
+            values[index] = value;
         }
     }
 
     /// 按位置赋值（布尔）
     pub fn set_bool(&mut self, index: usize, value: bool) {
-        if let Data::Bool(values) = &mut self.data {
-            if index < values.len() {
-                values[index] = value;
-            }
+        if let Data::Bool(values) = &mut self.data
+            && index < values.len()
+        {
+            values[index] = value;
         }
     }
 

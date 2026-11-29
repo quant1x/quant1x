@@ -29,7 +29,7 @@ pub fn median(values: &[f64]) -> f64 {
     let mut ordered = values.to_vec();
     ordered.sort_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal));
     let middle = ordered.len() / 2;
-    if ordered.len() % 2 == 0 {
+    if ordered.len().is_multiple_of(2) {
         (ordered[middle - 1] + ordered[middle]) / 2.0
     } else {
         ordered[middle]

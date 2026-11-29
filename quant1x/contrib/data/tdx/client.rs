@@ -19,11 +19,11 @@ fn build_std_pool() -> Arc<TcpConnectionPool<StandardProtocolHandler>> {
     let endpoint_manager = Arc::new(crate::io::endpoint::EndpointManager::new());
 
     let mut servers: Vec<super::config::ServerInfo> = Vec::new();
-    if let Some(cached) = Some(super::config::load_cached_servers("standard")) {
-        if !cached.is_empty() {
-            log::debug!("[tdx/client] loaded {} cached std servers", cached.len());
-            servers = cached;
-        }
+    if let Some(cached) = Some(super::config::load_cached_servers("standard"))
+        && !cached.is_empty()
+    {
+        log::debug!("[tdx/client] loaded {} cached std servers", cached.len());
+        servers = cached;
     }
 
     if servers.is_empty() {
@@ -80,7 +80,7 @@ fn build_std_pool() -> Arc<TcpConnectionPool<StandardProtocolHandler>> {
 }
 
 pub fn get_std_conn() -> std::io::Result<crate::io::PooledConnection<StandardProtocolHandler>> {
-    let pool = STD_POOL.get_or_init(|| build_std_pool());
+    let pool = STD_POOL.get_or_init(build_std_pool);
     pool.acquire()
 }
 
@@ -123,10 +123,7 @@ fn build_ext_pool() -> Arc<TcpConnectionPool<ExtensionProtocolHandler>> {
         log::error!("[tdx/client] no extension servers available");
     }
 
-    let max_conn = std::cmp::min(
-        super::config::MAX_CONNECTIONS,
-        std::cmp::max(1, discovered.len()),
-    );
+    let max_conn = discovered.len().clamp(1, super::config::MAX_CONNECTIONS);
 
     for addr in &discovered {
         let _ = endpoint_manager.add_endpoint(*addr, 1);
@@ -143,6 +140,6 @@ fn build_ext_pool() -> Arc<TcpConnectionPool<ExtensionProtocolHandler>> {
 }
 
 pub fn get_ext_conn() -> std::io::Result<crate::io::PooledConnection<ExtensionProtocolHandler>> {
-    let pool = EXT_POOL.get_or_init(|| build_ext_pool());
+    let pool = EXT_POOL.get_or_init(build_ext_pool);
     pool.acquire()
 }

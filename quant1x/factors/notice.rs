@@ -370,38 +370,33 @@ pub fn notice_date_for_report(code: &str, date: &str) -> (String, String) {
     let mut annual_report_date = String::new();
     let mut quarterly_report_date = String::new();
 
-    loop {
-        match stock_warning(code, page_no) {
-            Ok(warning) => {
-                if let Some(data) = warning.data {
-                    for events in data {
-                        let (tmp_annual, tmp_quarterly) = get_annual_report_date(year, &events);
-                        if annual_report_date.is_empty() {
-                            if let Some(d) = tmp_annual {
-                                annual_report_date = d;
-                            }
-                        }
-                        if quarterly_report_date.is_empty() {
-                            if let Some(d) = tmp_quarterly {
-                                quarterly_report_date = d;
-                            }
-                        }
-                        if !annual_report_date.is_empty() && !quarterly_report_date.is_empty() {
-                            break;
-                        }
-                    }
+    while let Ok(warning) = stock_warning(code, page_no) {
+        if let Some(data) = warning.data {
+            for events in data {
+                let (tmp_annual, tmp_quarterly) = get_annual_report_date(year, &events);
+                if annual_report_date.is_empty()
+                    && let Some(d) = tmp_annual
+                {
+                    annual_report_date = d;
                 }
-
+                if quarterly_report_date.is_empty()
+                    && let Some(d) = tmp_quarterly
+                {
+                    quarterly_report_date = d;
+                }
                 if !annual_report_date.is_empty() && !quarterly_report_date.is_empty() {
                     break;
                 }
-                if warning.has_next.unwrap_or(0) > 0 {
-                    page_no += 1;
-                } else {
-                    break;
-                }
             }
-            Err(_) => break,
+        }
+
+        if !annual_report_date.is_empty() && !quarterly_report_date.is_empty() {
+            break;
+        }
+        if warning.has_next.unwrap_or(0) > 0 {
+            page_no += 1;
+        } else {
+            break;
         }
     }
 

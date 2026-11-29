@@ -16,7 +16,7 @@ fn fetch_securities_and_print_count() {
             let non_empty_lines: Vec<&str> = s.lines().filter(|l| !l.trim().is_empty()).collect();
             println!("security file: {}\nlines: {}", fname, non_empty_lines.len());
             // 如果存在表头, 至少期望 1 行(表头); 但成功抓取后我们期望更多行.
-            assert!(non_empty_lines.len() >= 1);
+            assert!(!non_empty_lines.is_empty());
         }
         Err(e) => panic!("failed to read security file {}: {}", fname, e),
     }

@@ -320,6 +320,12 @@ impl SecurityBar {
     }
 }
 
+impl Default for SecurityBar {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 /// SecurityBarsResponse 已合并到 SecurityBarsContext 中.
 /// 保留类型别名以兼容旧代码.
 pub type SecurityBarsResponse = SecurityBarsContext;
@@ -337,6 +343,6 @@ mod tests {
         let mut req = SecurityBarsContext::with_is_index("sh000001", 9, 0, 800, true);
         let _ = req.deserialize_response_body(&buf);
         assert_eq!(req.count as usize, req.list.len());
-        assert!(req.list.len() > 0 || req.count == 0);
+        assert!(!req.list.is_empty() || req.count == 0);
     }
 }

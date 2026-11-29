@@ -96,10 +96,10 @@ impl EndpointManager {
     pub fn release_endpoint(&self, addr: SocketAddr) {
         let ep = Endpoint::from(addr);
         let mut data = self.data.lock().unwrap();
-        if let Some(d) = data.get_mut(&ep) {
-            if d.active_connections > 0 {
-                d.active_connections -= 1;
-            }
+        if let Some(d) = data.get_mut(&ep)
+            && d.active_connections > 0
+        {
+            d.active_connections -= 1;
         }
     }
 
@@ -128,19 +128,21 @@ impl EndpointManager {
     pub fn get_available_resources(&self) -> usize {
         let data = self.data.lock().unwrap();
         let now = Instant::now();
-        data.iter()
-            .map(|(_, d)| {
-                if let Some(t) = d.failed_until {
-                    if t > now {
-                        return 0;
-                    }
+        data.values()
+            .map(|d| {
+                if let Some(t) = d.failed_until
+                    && t > now
+                {
+                    return 0;
                 }
-                if d.active_connections < d.max_connections {
-                    d.max_connections - d.active_connections
-                } else {
-                    0
-                }
+                d.max_connections.saturating_sub(d.active_connections)
             })
             .sum()
+    }
+}
+
+impl Default for EndpointManager {
+    fn default() -> Self {
+        Self::new()
     }
 }

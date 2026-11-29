@@ -45,34 +45,32 @@ fn load_securities() -> bool {
     match std::fs::File::open(&fname) {
         Ok(f) => {
             let mut rdr = csv::ReaderBuilder::new().has_headers(true).from_reader(f);
-            for result in rdr.records() {
-                if let Ok(rec) = result {
-                    let exchange_str = rec.get(0).unwrap_or("unknown");
-                    let exchange = Exchange::parse(exchange_str).unwrap_or(Exchange::UNKNOWN);
-                    let type_str = rec.get(1).unwrap_or("unknown");
-                    let instrument_type = InstrumentType::from_string(type_str);
-                    let ticker = rec.get(2).unwrap_or("").to_string();
-                    let name = rec.get(3).unwrap_or("").to_string();
-                    let lot_size: i32 = rec.get(4).and_then(|s| s.parse().ok()).unwrap_or(100);
-                    let price_precision: i32 = rec.get(5).and_then(|s| s.parse().ok()).unwrap_or(2);
-                    let ext_market: i32 = rec.get(6).and_then(|s| s.parse().ok()).unwrap_or(0);
-                    let ext_category: i32 = rec.get(7).and_then(|s| s.parse().ok()).unwrap_or(0);
-                    let alias_ticker = rec.get(8).unwrap_or("").to_string();
+            for rec in rdr.records().flatten() {
+                let exchange_str = rec.get(0).unwrap_or("unknown");
+                let exchange = Exchange::parse(exchange_str).unwrap_or(Exchange::UNKNOWN);
+                let type_str = rec.get(1).unwrap_or("unknown");
+                let instrument_type = InstrumentType::from_string(type_str);
+                let ticker = rec.get(2).unwrap_or("").to_string();
+                let name = rec.get(3).unwrap_or("").to_string();
+                let lot_size: i32 = rec.get(4).and_then(|s| s.parse().ok()).unwrap_or(100);
+                let price_precision: i32 = rec.get(5).and_then(|s| s.parse().ok()).unwrap_or(2);
+                let ext_market: i32 = rec.get(6).and_then(|s| s.parse().ok()).unwrap_or(0);
+                let ext_category: i32 = rec.get(7).and_then(|s| s.parse().ok()).unwrap_or(0);
+                let alias_ticker = rec.get(8).unwrap_or("").to_string();
 
-                    let inst = Instrument {
-                        exchange,
-                        instrument_type,
-                        ticker: ticker.to_lowercase(),
-                        name,
-                        lot_size,
-                        price_precision,
-                        ext_market,
-                        ext_category,
-                        alias_ticker,
-                    };
-                    let symbol = inst.symbol();
-                    map.insert(symbol, inst);
-                }
+                let inst = Instrument {
+                    exchange,
+                    instrument_type,
+                    ticker: ticker.to_lowercase(),
+                    name,
+                    lot_size,
+                    price_precision,
+                    ext_market,
+                    ext_category,
+                    alias_ticker,
+                };
+                let symbol = inst.symbol();
+                map.insert(symbol, inst);
             }
         }
         Err(_) => {
@@ -242,11 +240,8 @@ pub fn init_securities() {
         // 写缓存文件
         if !instruments.is_empty() {
             let result = write_securities_csv(&fname, &instruments);
-            if result.is_err() {
-                panic!(
-                    "init_securities write_securities_csv failed: {}",
-                    result.unwrap_err()
-                );
+            if let Err(err) = result {
+                panic!("init_securities write_securities_csv failed: {}", err);
             }
         } else {
             panic!("init_securities instruments is empty");
@@ -296,10 +291,10 @@ fn write_securities_csv_v1(fname: &str, instruments: &[Instrument]) {
 }
 
 fn write_securities_csv(fname: &str, instruments: &[Instrument]) -> io::Result<()> {
-    if let Some(parent) = Path::new(fname).parent() {
-        if !parent.as_os_str().is_empty() {
-            fs::create_dir_all(parent)?;
-        }
+    if let Some(parent) = Path::new(fname).parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)?;
     }
 
     let file = File::create(fname)?;

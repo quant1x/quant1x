@@ -99,6 +99,12 @@ impl std::str::FromStr for Region {
     }
 }
 
+impl std::fmt::Display for Region {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.as_str())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{ParseRegionError, Region};
@@ -132,11 +138,5 @@ mod tests {
         for value in ["", "cn", " OS", "OS ", "CNH", "UNKNOWN "] {
             assert_eq!(value.parse::<Region>(), Err(ParseRegionError));
         }
-    }
-}
-
-impl std::fmt::Display for Region {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.as_str())
     }
 }

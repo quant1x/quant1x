@@ -81,17 +81,17 @@ fn download_block_raw_data(filename: &str) -> Option<String> {
     let filepath = format!("{}/{}", meta_path, filename);
 
     // 文件已存在且不需要更新, 跳过下载
-    if Path::new(&filepath).exists() {
-        if !crate::data::status::should_initialize_file(
+    if Path::new(&filepath).exists()
+        && !crate::data::status::should_initialize_file(
             &filepath,
             crate::data::meta::exchange::Exchange::SSE,
-        ) {
-            log::debug!(
-                "sector: {} exists and is up-to-date, skip download",
-                filename
-            );
-            return Some(filepath);
-        }
+        )
+    {
+        log::debug!(
+            "sector: {} exists and is up-to-date, skip download",
+            filename
+        );
+        return Some(filepath);
     }
 
     let data = get_block_info_from_level1(filename)?;
@@ -469,10 +469,10 @@ fn parse_and_generate_block_file() -> Option<String> {
 
     let mut wtr = csv::Writer::from_path(&out_fn).ok()?;
     // 写入 header (字段名全部小写蛇形)
-    let _ = wtr.write_record(&["name", "code", "type", "count", "constituent_stocks"]);
+    let _ = wtr.write_record(["name", "code", "type", "count", "constituent_stocks"]);
     for (name, code, btype, count, _block, constituent_stocks) in &rows {
         let cs_str = constituent_stocks.join(",");
-        let _ = wtr.write_record(&[name, code, &btype.to_string(), &count.to_string(), &cs_str]);
+        let _ = wtr.write_record([name, code, &btype.to_string(), &count.to_string(), &cs_str]);
     }
     let _ = wtr.flush();
 
@@ -500,14 +500,14 @@ pub fn sync_block_files() -> Option<String> {
                         let base_opt = file
                             .enclosed_name()
                             .and_then(|n| n.file_name().map(|s| s.to_string_lossy().to_string()));
-                        if let Some(base) = base_opt {
-                            if need_files.contains(&base.as_str()) {
-                                let meta_path = crate::config::get_meta_path();
-                                let out_path = format!("{}/{}", meta_path, base);
-                                if let Ok(mut out) = fs::File::create(&out_path) {
-                                    let _ = std::io::copy(&mut file, &mut out);
-                                    log::debug!("sector: extracted {} from zhb.zip", base);
-                                }
+                        if let Some(base) = base_opt
+                            && need_files.contains(&base.as_str())
+                        {
+                            let meta_path = crate::config::get_meta_path();
+                            let out_path = format!("{}/{}", meta_path, base);
+                            if let Ok(mut out) = fs::File::create(&out_path) {
+                                let _ = std::io::copy(&mut file, &mut out);
+                                log::debug!("sector: extracted {} from zhb.zip", base);
                             }
                         }
                     }
@@ -573,31 +573,29 @@ fn load_sectors_from_csv(filename: &str) -> Option<Vec<Sector>> {
         .from_reader(contents.as_bytes());
 
     let mut sectors: Vec<Sector> = Vec::new();
-    for result in rdr.records() {
-        if let Ok(rec) = result {
-            let name = rec.get(0).unwrap_or("").to_string();
-            let code = rec.get(1).unwrap_or("").to_string();
-            let sector_type: i32 = rec.get(2).and_then(|s| s.parse().ok()).unwrap_or(0);
-            let count: i32 = rec.get(3).and_then(|s| s.parse().ok()).unwrap_or(0);
-            let constituent_stocks_str = rec.get(4).unwrap_or("");
-            let constituent_stocks: Vec<String> = if constituent_stocks_str.is_empty() {
-                Vec::new()
-            } else {
-                constituent_stocks_str
-                    .split(',')
-                    .map(|s| s.to_string())
-                    .collect()
-            };
+    for rec in rdr.records().flatten() {
+        let name = rec.get(0).unwrap_or("").to_string();
+        let code = rec.get(1).unwrap_or("").to_string();
+        let sector_type: i32 = rec.get(2).and_then(|s| s.parse().ok()).unwrap_or(0);
+        let count: i32 = rec.get(3).and_then(|s| s.parse().ok()).unwrap_or(0);
+        let constituent_stocks_str = rec.get(4).unwrap_or("");
+        let constituent_stocks: Vec<String> = if constituent_stocks_str.is_empty() {
+            Vec::new()
+        } else {
+            constituent_stocks_str
+                .split(',')
+                .map(|s| s.to_string())
+                .collect()
+        };
 
-            sectors.push(Sector {
-                name,
-                code,
-                sector_type,
-                count,
-                block: String::new(),
-                constituent_stocks,
-            });
-        }
+        sectors.push(Sector {
+            name,
+            code,
+            sector_type,
+            count,
+            block: String::new(),
+            constituent_stocks,
+        });
     }
 
     if sectors.is_empty() {
@@ -724,7 +722,7 @@ mod tests {
         assert_eq!(result, "hello");
 
         // 无 null 终止符
-        let data = [b'a', b'b', b'c'];
+        let data = *b"abc";
         let result = extract_null_terminated_ascii(&data);
         assert_eq!(result, "abc");
 

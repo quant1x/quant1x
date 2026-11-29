@@ -103,10 +103,8 @@ pub fn load_xdxr(inst: &Instrument) -> Vec<XdxrInfo> {
     match std::fs::File::open(&filename) {
         Ok(f) => {
             let mut rdr = csv::ReaderBuilder::new().has_headers(true).from_reader(f);
-            for row_result in rdr.records() {
-                if let Ok(rec) = row_result {
-                    result.push(record_to_xdxr_info(&rec));
-                }
+            for rec in rdr.records().flatten() {
+                result.push(record_to_xdxr_info(&rec));
             }
         }
         Err(e) => {
@@ -120,11 +118,11 @@ pub fn load_xdxr(inst: &Instrument) -> Vec<XdxrInfo> {
 /// 与 Python `save_xdxr(inst, values)` 对齐
 pub fn save_xdxr(inst: &Instrument, values: &[XdxrInfo]) {
     let filename = xdxr_cache_filename(inst);
-    if let Some(parent) = std::path::Path::new(&filename).parent() {
-        if let Err(e) = std::fs::create_dir_all(parent) {
-            log::error!("[xdxr] create_dir_all failed for {:?}: {}", parent, e);
-            return;
-        }
+    if let Some(parent) = std::path::Path::new(&filename).parent()
+        && let Err(e) = std::fs::create_dir_all(parent)
+    {
+        log::error!("[xdxr] create_dir_all failed for {:?}: {}", parent, e);
+        return;
     }
     match std::fs::File::create(&filename) {
         Ok(f) => {

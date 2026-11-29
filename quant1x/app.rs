@@ -177,7 +177,7 @@ fn normalize_to_utf8(b: &[u8]) -> Vec<u8> {
         let mb_bytes = b;
         // MultiByteToWideChar(CP_OEMCP, ...) -> wide
         let needed_wchars = winapi::um::stringapiset::MultiByteToWideChar(
-            winapi::um::winnls::CP_OEMCP as u32,
+            winapi::um::winnls::CP_OEMCP,
             0,
             mb_bytes.as_ptr() as *const c_char,
             mb_bytes.len() as i32,
@@ -189,7 +189,7 @@ fn normalize_to_utf8(b: &[u8]) -> Vec<u8> {
         }
         let mut wide: Vec<u16> = vec![0u16; needed_wchars as usize];
         let got = winapi::um::stringapiset::MultiByteToWideChar(
-            winapi::um::winnls::CP_OEMCP as u32,
+            winapi::um::winnls::CP_OEMCP,
             0,
             mb_bytes.as_ptr() as *const c_char,
             mb_bytes.len() as i32,
@@ -202,7 +202,7 @@ fn normalize_to_utf8(b: &[u8]) -> Vec<u8> {
 
         // WideCharToMultiByte(CP_UTF8, ...) -> UTF-8 bytes
         let needed_utf8 = winapi::um::stringapiset::WideCharToMultiByte(
-            winapi::um::winnls::CP_UTF8 as u32,
+            winapi::um::winnls::CP_UTF8,
             0,
             wide.as_ptr(),
             got,
@@ -216,7 +216,7 @@ fn normalize_to_utf8(b: &[u8]) -> Vec<u8> {
         }
         let mut out: Vec<u8> = vec![0u8; needed_utf8 as usize];
         let wrote = winapi::um::stringapiset::WideCharToMultiByte(
-            winapi::um::winnls::CP_UTF8 as u32,
+            winapi::um::winnls::CP_UTF8,
             0,
             wide.as_ptr(),
             got,
@@ -228,7 +228,7 @@ fn normalize_to_utf8(b: &[u8]) -> Vec<u8> {
         if wrote == 0 {
             return String::from_utf16_lossy(&wide[..got as usize]).into_bytes();
         }
-        return out;
+        out
     }
 }
 
@@ -514,7 +514,7 @@ pub fn engine_daemon(
                     std::ptr::null_mut(),
                 );
 
-                if handle == winapi::um::handleapi::INVALID_HANDLE_VALUE as WinHandle {
+                if std::ptr::eq(handle, winapi::um::handleapi::INVALID_HANDLE_VALUE) {
                     log::error!("CreateNamedPipeW failed for {}", server_name);
                     return;
                 }
@@ -601,16 +601,16 @@ pub fn engine_daemon(
         match spawn {
             Ok(mut child) => {
                 // Wait for helper to be launched; join the server thread when done.
-                if let Ok(_) = child.wait() {
+                if child.wait().is_ok() {
                     // child returned quickly (likely failure or Start-Process returned after launching)
                 }
                 // Wait for server thread to finish reading (it will exit on EOF)
                 let _ = server_handle.join();
-                return 0;
+                0
             }
             Err(e) => {
                 log::error!("Failed to Spawn UAC helper: {}", e);
-                return 1;
+                1
             }
         }
     }
@@ -626,10 +626,10 @@ fn is_current_process_elevated() -> bool {
         .arg("-Command")
         .arg(check)
         .output();
-    if let Ok(o) = out {
-        if let Ok(s) = String::from_utf8(o.stdout) {
-            return s.trim().eq_ignore_ascii_case("True");
-        }
+    if let Ok(o) = out
+        && let Ok(s) = String::from_utf8(o.stdout)
+    {
+        return s.trim().eq_ignore_ascii_case("True");
     }
     false
 }

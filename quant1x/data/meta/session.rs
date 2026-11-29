@@ -197,7 +197,7 @@ fn get_timezone_offset_standard(target_zone: &str) -> i32 {
         "Asia/Hong_Kong" => 8 * 3600,
         "America/New_York" => -5 * 3600, // EST, 简化处理
         "Europe/London" => 0,
-        "Europe/Berlin" => 1 * 3600,
+        "Europe/Berlin" => 3600,
         "Asia/Singapore" => 8 * 3600,
         "Asia/Tokyo" => 9 * 3600,
         _ => 0,
@@ -428,14 +428,17 @@ impl Default for TradingSession {
 impl TradingSession {
     /// 从 TimeRange 列表构造
     pub fn new(sessions: Vec<TimeRange>) -> Self {
-        let mut ts = Self::default();
-        ts.sessions = sessions;
+        let mut ts = Self {
+            sessions,
+            ..Self::default()
+        };
         ts.update_time_bounds();
         ts
     }
 
     /// 从字符串构造 (兼容旧的字符串构造方式)
     /// 格式: "09:30:00 ~ 11:30:00, 13:00:00 ~ 15:00:00"
+    #[allow(clippy::should_implement_trait)]
     pub fn from_str(time_range_str: &str) -> Self {
         let mut sessions = Vec::new();
         for part in time_range_str.split(',') {
@@ -742,8 +745,10 @@ pub fn check_trading_timestamp(
         last_modified
     );
 
-    let mut rs = RuntimeStatus::default();
-    rs.status = TS_CLOSED;
+    let mut rs = RuntimeStatus {
+        status: TS_CLOSED,
+        ..RuntimeStatus::default()
+    };
 
     let now = Timestamp::now();
     let ts = last_modified.unwrap_or(now);

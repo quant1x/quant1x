@@ -152,9 +152,7 @@ pub fn update_with_adapters(adapters: &[Arc<dyn DataAdapter>], feature_date: Tim
         }
     }
 
-    let ordered_iter = base_adapters
-        .into_iter()
-        .chain(feature_adapters.into_iter());
+    let ordered_iter = base_adapters.into_iter().chain(feature_adapters);
 
     // Determine a global concurrency limit based on level1 pool maximum connections.
     let pool_max = {
@@ -253,8 +251,9 @@ pub fn update_with_adapters(adapters: &[Arc<dyn DataAdapter>], feature_date: Tim
 
             // 准备跨线程共享的结果容器
             use std::sync::{Arc as StdArc, Mutex as StdMutex};
-            let results: StdArc<StdMutex<Vec<(String, Vec<String>)>>> =
-                StdArc::new(StdMutex::new(Vec::new()));
+            // 每个分块线程的结果: (文件名, 逐行内容)
+            type ChunkResult = StdArc<StdMutex<Vec<(String, Vec<String>)>>>;
+            let results: ChunkResult = StdArc::new(StdMutex::new(Vec::new()));
 
             // 划分 instruments(分块以供线程处理)
             let mut num_threads = crate::config::get_concurrency_for(&adapter.key());
@@ -269,7 +268,7 @@ pub fn update_with_adapters(adapters: &[Arc<dyn DataAdapter>], feature_date: Tim
                 num_threads
             );
 
-            let chunk_size = (instruments.len() + num_threads - 1) / num_threads;
+            let chunk_size = instruments.len().div_ceil(num_threads);
             let mut handles = Vec::new();
 
             for t in 0..num_threads {
@@ -371,7 +370,7 @@ pub fn update_with_adapters(adapters: &[Arc<dyn DataAdapter>], feature_date: Tim
                 num_threads
             );
 
-            let chunk_size = (instruments.len() + num_threads - 1) / num_threads;
+            let chunk_size = instruments.len().div_ceil(num_threads);
             let mut handles = Vec::new();
             for t in 0..num_threads {
                 let start = t * chunk_size;

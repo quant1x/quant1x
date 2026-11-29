@@ -41,13 +41,8 @@ fn run_perf() -> f64 {
         let q_clone = q.clone();
         let consumed_clone = consumed.clone();
         consumers.push(thread::spawn(move || {
-            loop {
-                match q_clone.pop() {
-                    Ok(_v) => {
-                        consumed_clone.fetch_add(1, Ordering::Relaxed);
-                    }
-                    Err(_) => break,
-                }
+            while q_clone.pop().is_ok() {
+                consumed_clone.fetch_add(1, Ordering::Relaxed);
             }
         }));
     }

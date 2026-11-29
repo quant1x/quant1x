@@ -234,7 +234,7 @@ fn test_generator_serve_drain_after_cancel() {
     let handle = std::thread::spawn(move || generator.serve(&q, &c));
 
     // 等待生产者至少填入一个 ID
-    while queue.len() == 0 {
+    while queue.is_empty() {
         std::thread::sleep(Duration::from_millis(1));
     }
     cancel.store(true, Ordering::SeqCst);

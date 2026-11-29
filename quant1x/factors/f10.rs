@@ -259,9 +259,11 @@ fn checkout_security_basic_info(security_code: &str, feature_date: &str) -> F10S
 }
 
 pub fn get_f10(security_code: &str, feature_date: &str) -> F10 {
-    let mut f10 = F10::default();
-    f10.code = security_code.to_string();
-    f10.date = feature_date.to_string();
+    let mut f10 = F10 {
+        code: security_code.to_string(),
+        date: feature_date.to_string(),
+        ..F10::default()
+    };
 
     let basic_info = checkout_security_basic_info(security_code, feature_date);
     f10.security_name = basic_info.name;

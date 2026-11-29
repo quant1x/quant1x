@@ -304,7 +304,8 @@ impl Exchange {
         Err(format!("Cannot parse exchange from: '{}'", s))
     }
 
-    /// 格式化输出
+    /// 格式化输出（完整调试形态；`Display` 只输出 code，故此处保留 inherent 方法）
+    #[allow(clippy::inherent_to_string_shadow_display)]
     pub fn to_string(self) -> String {
         format!(
             "<Exchange.{}: {} ({}) - {}>",

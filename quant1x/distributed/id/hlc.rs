@@ -192,7 +192,7 @@ impl HlcBuilder {
 
     /// 直接指定 seq 位数, 范围 [4, 21] (对应 Go WithSeqBits)
     pub fn with_seq_bits(mut self, seq_bits: u8) -> Result<Self, Error> {
-        if seq_bits < 4 || seq_bits > PAYLOAD_BITS - 1 {
+        if !(4..=PAYLOAD_BITS - 1).contains(&seq_bits) {
             return Err(Error::InvalidSeqBits(seq_bits));
         }
         self.seq_bits = seq_bits;

@@ -44,22 +44,20 @@ fn read_bar_from_csv(filename: &str) -> Vec<Bar> {
     match std::fs::File::open(filename) {
         Ok(f) => {
             let mut rdr = csv::ReaderBuilder::new().has_headers(true).from_reader(f);
-            for result in rdr.records() {
-                if let Ok(rec) = result {
-                    bars.push(Bar {
-                        date: rec.get(0).unwrap_or("").to_string(),
-                        open: rec.get(1).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        close: rec.get(2).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        high: rec.get(3).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        low: rec.get(4).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        volume: rec.get(5).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        amount: rec.get(6).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        up: rec.get(7).and_then(|s| s.parse().ok()).unwrap_or(0),
-                        down: rec.get(8).and_then(|s| s.parse().ok()).unwrap_or(0),
-                        timestamp: rec.get(9).unwrap_or("").to_string(),
-                        adjustment_count: rec.get(10).and_then(|s| s.parse().ok()).unwrap_or(0),
-                    });
-                }
+            for rec in rdr.records().flatten() {
+                bars.push(Bar {
+                    date: rec.get(0).unwrap_or("").to_string(),
+                    open: rec.get(1).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    close: rec.get(2).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    high: rec.get(3).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    low: rec.get(4).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    volume: rec.get(5).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    amount: rec.get(6).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    up: rec.get(7).and_then(|s| s.parse().ok()).unwrap_or(0),
+                    down: rec.get(8).and_then(|s| s.parse().ok()).unwrap_or(0),
+                    timestamp: rec.get(9).unwrap_or("").to_string(),
+                    adjustment_count: rec.get(10).and_then(|s| s.parse().ok()).unwrap_or(0),
+                });
             }
         }
         Err(_) => { /* 文件不存在, 返回空列表 */ }
@@ -81,11 +79,11 @@ fn save_bar(filename: &str, values: &[Bar]) {
     if values.is_empty() {
         return;
     }
-    if let Some(parent) = std::path::Path::new(filename).parent() {
-        if let Err(e) = std::fs::create_dir_all(parent) {
-            log::error!("[bar] create_dir_all failed for {:?}: {}", parent, e);
-            return;
-        }
+    if let Some(parent) = std::path::Path::new(filename).parent()
+        && let Err(e) = std::fs::create_dir_all(parent)
+    {
+        log::error!("[bar] create_dir_all failed for {:?}: {}", parent, e);
+        return;
     }
     let tmp = format!("{}.tmp", filename);
     match std::fs::File::create(&tmp) {
@@ -273,10 +271,10 @@ impl DataAdapter for DataKLine {
                 bars_offset_days = bars_length;
             }
             let bar = &cache_bars[bars_length - bars_offset_days];
-            if let Ok(ts) = Timestamp::parse(&bar.date) {
-                if let Some(pt) = ts.pre_market_time_from_current() {
-                    current_start_date = pt;
-                }
+            if let Ok(ts) = Timestamp::parse(&bar.date)
+                && let Some(pt) = ts.pre_market_time_from_current()
+            {
+                current_start_date = pt;
             }
             adjust_times = bar.adjustment_count;
         }
@@ -316,11 +314,11 @@ impl DataAdapter for DataKLine {
             }
 
             let reply_len = reply.len();
-            let last_bar_before_start = reply.last().map_or(false, |last_bar| {
+            let last_bar_before_start = reply.last().is_some_and(|last_bar| {
                 Timestamp::parse(&last_bar.date)
                     .map(|ts| {
                         ts.pre_market_time_from_current()
-                            .map_or(false, |pt| pt < current_start_date)
+                            .is_some_and(|pt| pt < current_start_date)
                     })
                     .unwrap_or(false)
             });

@@ -264,7 +264,7 @@ impl AsyncScheduler {
         cron_tasks.clear();
 
         let mut task_queue = self.task_queue.lock().await;
-        while let Some(_) = task_queue.pop() {}
+        while task_queue.pop().is_some() {}
     }
 
     /// 获取统计信息
@@ -321,16 +321,16 @@ impl AsyncScheduler {
             // 检查任务是否被取消
             {
                 let cron_tasks = cron_tasks.lock().await;
-                if let Some(cron_task) = cron_tasks.get(&task_to_run.id) {
-                    if cron_task.canceled {
-                        debug!(
-                            "跳过取消任务 id={}, name={}",
-                            task_to_run.id, task_to_run.name
-                        );
-                        let mut stats = stats.lock().await;
-                        stats.skipped_cancel += 1;
-                        continue;
-                    }
+                if let Some(cron_task) = cron_tasks.get(&task_to_run.id)
+                    && cron_task.canceled
+                {
+                    debug!(
+                        "跳过取消任务 id={}, name={}",
+                        task_to_run.id, task_to_run.name
+                    );
+                    let mut stats = stats.lock().await;
+                    stats.skipped_cancel += 1;
+                    continue;
                 }
             }
 
@@ -499,7 +499,7 @@ mod tests {
         scheduler.stop().await;
 
         let count = counter.load(Ordering::Relaxed);
-        assert!(count >= 2 && count <= 4); // 应该执行了2-4次
+        assert!((2..=4).contains(&count)); // 应该执行了2-4次
 
         let stats = scheduler.get_stats().await;
         assert_eq!(stats.scheduled, 1);

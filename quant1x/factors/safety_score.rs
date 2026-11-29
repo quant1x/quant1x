@@ -23,6 +23,7 @@ pub enum RiskCategoryType {
 }
 
 impl RiskCategoryType {
+    #[allow(clippy::should_implement_trait)]
     pub fn from_str(category_name: &str) -> Self {
         match category_name {
             "财务类风险" => RiskCategoryType::Financial,
@@ -184,10 +185,10 @@ pub fn get_safety_score(security_code: &str) -> (i32, String) {
                     Err(e) => {
                         log::error!("[safety-score] JSON parse error: {}", e);
                         // Read from cache
-                        if let Ok(map) = MAP_SAFETY_SCORE.lock() {
-                            if let Some(&cached_score) = map.get(security_code) {
-                                score = cached_score;
-                            }
+                        if let Ok(map) = MAP_SAFETY_SCORE.lock()
+                            && let Some(&cached_score) = map.get(security_code)
+                        {
+                            score = cached_score;
                         }
                     }
                 }
@@ -195,10 +196,10 @@ pub fn get_safety_score(security_code: &str) -> (i32, String) {
         }
         Err(e) => {
             log::error!("[safety-score] Request error: {}", e);
-            if let Ok(map) = MAP_SAFETY_SCORE.lock() {
-                if let Some(&cached_score) = map.get(security_code) {
-                    score = cached_score;
-                }
+            if let Ok(map) = MAP_SAFETY_SCORE.lock()
+                && let Some(&cached_score) = map.get(security_code)
+            {
+                score = cached_score;
             }
         }
     }

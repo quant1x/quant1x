@@ -97,15 +97,15 @@ fn main() -> io::Result<()> {
                                 }
                             }
 
-                            if !is_closed {
-                                if let Err(e) = poll.registry().reregister(
+                            if !is_closed
+                                && let Err(e) = poll.registry().reregister(
                                     connection.stream.as_mut(),
                                     token,
                                     Interest::WRITABLE,
-                                ) {
-                                    eprintln!("Reregister error: {}", e);
-                                    is_closed = true;
-                                }
+                                )
+                            {
+                                eprintln!("Reregister error: {}", e);
+                                is_closed = true;
                             }
                         }
 

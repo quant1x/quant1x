@@ -68,13 +68,12 @@ fn load_calendar_from_file(path: PathBuf) -> std::io::Result<()> {
                 continue;
             }
             strs.push(date_str.clone());
-            if let Ok(ts) = Timestamp::parse(&date_str) {
-                if let Some(pre) =
+            if let Ok(ts) = Timestamp::parse(&date_str)
+                && let Some(pre) =
                     Timestamp::pre_market_time(ts.extract().0, ts.extract().1, ts.extract().2)
-                {
-                    tss.push(pre);
-                    continue;
-                }
+            {
+                tss.push(pre);
+                continue;
             }
             if let Ok(ts2) = Timestamp::parse(&date_str) {
                 tss.push(ts2);
@@ -119,13 +118,12 @@ fn download_and_cache_calendar_url(
     // If file exists, provide If-Modified-Since
     let client = reqwest::blocking::Client::builder().build()?;
     let mut req = client.get(url);
-    if path.exists() {
-        if let Ok(metadata) = std::fs::metadata(path) {
-            if let Ok(mtime) = metadata.modified() {
-                let since = httpdate::fmt_http_date(mtime);
-                req = req.header(reqwest::header::IF_MODIFIED_SINCE, since);
-            }
-        }
+    if path.exists()
+        && let Ok(metadata) = std::fs::metadata(path)
+        && let Ok(mtime) = metadata.modified()
+    {
+        let since = httpdate::fmt_http_date(mtime);
+        req = req.header(reqwest::header::IF_MODIFIED_SINCE, since);
     }
     let resp = req.send()?;
     // capture status and headers before reading body
@@ -165,33 +163,32 @@ fn download_and_cache_calendar_url(
     }
 
     // If response provides Last-Modified header, set file mtime accordingly
-    if let Some(lm) = headers.get(reqwest::header::LAST_MODIFIED) {
-        if let Ok(lm_str) = lm.to_str() {
-            if let Ok(parsed) = parse_http_date(lm_str) {
-                // parsed is a SystemTime (UTC). Convert to unix seconds/nanos and
-                // build FileTime with from_unix_time to avoid any local-timezone
-                // interpretation when setting file times on Windows.
-                if let Ok(dur) = parsed.duration_since(UNIX_EPOCH) {
-                    let secs = dur.as_secs() as i64;
-                    let nsec = dur.subsec_nanos();
-                    let ft = FileTime::from_unix_time(secs, nsec);
-                    filetime::set_file_mtime(path, ft).ok();
-                } else {
-                    // fallback to from_system_time if duration calculation fails
-                    let ft = FileTime::from_system_time(parsed);
-                    filetime::set_file_mtime(path, ft).ok();
-                }
-            }
+    if let Some(lm) = headers.get(reqwest::header::LAST_MODIFIED)
+        && let Ok(lm_str) = lm.to_str()
+        && let Ok(parsed) = parse_http_date(lm_str)
+    {
+        // parsed is a SystemTime (UTC). Convert to unix seconds/nanos and
+        // build FileTime with from_unix_time to avoid any local-timezone
+        // interpretation when setting file times on Windows.
+        if let Ok(dur) = parsed.duration_since(UNIX_EPOCH) {
+            let secs = dur.as_secs() as i64;
+            let nsec = dur.subsec_nanos();
+            let ft = FileTime::from_unix_time(secs, nsec);
+            filetime::set_file_mtime(path, ft).ok();
+        } else {
+            // fallback to from_system_time if duration calculation fails
+            let ft = FileTime::from_system_time(parsed);
+            filetime::set_file_mtime(path, ft).ok();
         }
     }
 
     // Insert known missing date if not present (parity with C++ calendarMissingDate)
     // This step is best-effort: re-open and ensure the date '1992-05-04' exists
-    if let Ok(contents) = std::fs::read_to_string(path) {
-        if !contents.contains("1992-05-04") {
-            let mut f = OpenOptions::new().append(true).open(path)?;
-            writeln!(f, "1992-05-04,sina")?;
-        }
+    if let Ok(contents) = std::fs::read_to_string(path)
+        && !contents.contains("1992-05-04")
+    {
+        let mut f = OpenOptions::new().append(true).open(path)?;
+        writeln!(f, "1992-05-04,sina")?;
     }
     Ok(())
 }
@@ -511,7 +508,7 @@ mod tests {
     #[test]
     fn test_date_range() -> Result<(), Box<dyn std::error::Error>> {
         let start = crate::data::meta::timestamp::Timestamp::pre_market_time(1990, 12, 19);
-        let end = crate::data::meta::timestamp::Timestamp::pre_market_time(2025, 09, 26);
+        let end = crate::data::meta::timestamp::Timestamp::pre_market_time(2025, 9, 26);
         let ts = date_range(start.unwrap(), end.unwrap(), false);
         for (i, t) in ts.iter().enumerate() {
             println!("[{}] {:?}", i, t.only_date());

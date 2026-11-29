@@ -94,21 +94,27 @@ impl<T: Serialize + DeserializeOwned + Clone + Send + Sync> MetaFileStorage<T> {
     }
 }
 
+impl<T: Serialize + DeserializeOwned + Clone + Send + Sync> Default for MetaFileStorage<T> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 // ============================================================
 // CSV 读写辅助函数
 // ============================================================
 
 /// 展开路径中的 `~` 为 home 目录
 fn expand_path(filename: &str) -> String {
-    if let Some(rest) = filename.strip_prefix("~/") {
-        if let Some(home) = dirs::home_dir() {
-            return format!("{}/{}", home.to_string_lossy(), rest);
-        }
+    if let Some(rest) = filename.strip_prefix("~/")
+        && let Some(home) = dirs::home_dir()
+    {
+        return format!("{}/{}", home.to_string_lossy(), rest);
     }
-    if filename == "~" {
-        if let Some(home) = dirs::home_dir() {
-            return home.to_string_lossy().to_string();
-        }
+    if filename == "~"
+        && let Some(home) = dirs::home_dir()
+    {
+        return home.to_string_lossy().to_string();
     }
     filename.to_string()
 }

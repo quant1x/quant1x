@@ -41,7 +41,8 @@ impl BaseFrame for ExtSynchronizeRequest {
 
     fn serialize_request_body(&mut self) -> Vec<u8> {
         // SynchronizeContext.serialize_request_body 的 80 字节 padding
-        let padding = hex::decode(
+
+        hex::decode(
             "e5bb1c2fafe52594\
              1f32c6e5d53dfb41\
              5b734cc9cdbf0ac9\
@@ -53,8 +54,7 @@ impl BaseFrame for ExtSynchronizeRequest {
              a9325ac935dc0837\
              335a16e4ce17c1bb",
         )
-        .unwrap_or_default();
-        padding
+        .unwrap_or_default()
     }
 
     fn deserialize_response_body(
@@ -82,6 +82,12 @@ impl ExtSynchronizeRequest {
     }
 }
 
+impl Default for ExtSynchronizeRequest {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 // ============================================================
 // InstrumentCountContext — 扩展行情 InstrumentCountContext
 // 对应 Python level1/ext.py InstrumentCountContext
@@ -102,6 +108,12 @@ impl InstrumentCountRequest {
             resp_header: ResponseHeader::new(),
             count: 0,
         }
+    }
+}
+
+impl Default for InstrumentCountRequest {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -248,7 +260,7 @@ impl BaseFrame for InstrumentInfoRequest {
             // skip padding to 64 bytes (已读 5 + 9 + 17 + 9 = 40)
             let skip = 64usize.saturating_sub(40);
             if skip > 0 {
-                let _ = bs.skip(skip);
+                bs.skip(skip);
             }
 
             let (exchange, instrument_type) =

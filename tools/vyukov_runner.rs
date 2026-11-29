@@ -41,13 +41,8 @@ fn run_vyukov_once() -> f64 {
         let q2 = q.clone();
         let c2 = consumed.clone();
         consumers.push(thread::spawn(move || {
-            loop {
-                match q2.pop() {
-                    Ok(_) => {
-                        c2.fetch_add(1, Ordering::Relaxed);
-                    }
-                    Err(_) => break,
-                }
+            while q2.pop().is_ok() {
+                c2.fetch_add(1, Ordering::Relaxed);
             }
         }));
     }

@@ -31,6 +31,12 @@ impl BlockMeta {
     }
 }
 
+impl Default for BlockMeta {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct BlockFileMetaContext {
     req_header: RequestHeader,

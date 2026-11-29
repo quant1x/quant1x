@@ -113,19 +113,19 @@ panshi 本体版权与许可见根 `LICENSE`（Copyright (C) 2026 Quant1X <wangf
 | --- | --- | --- |
 | bytes（dev 依赖，仅测试） | 1.12.1 | MIT |
 | chrono | 0.4.45 | MIT OR Apache-2.0 |
-| criterion（dev 依赖，仅测试） | 0.5.1 | Apache-2.0 OR MIT |
-| cron | 0.12.1 | MIT OR Apache-2.0 |
+| criterion（dev 依赖，仅测试） | 0.8.2 | Apache-2.0 OR MIT |
+| cron | 0.17.0 | MIT OR Apache-2.0 |
 | csv | 1.4.0 | Unlicense/MIT |
 | ctrlc（dev 依赖，仅测试） | 3.5.2 | MIT/Apache-2.0 |
-| dirs | 4.0.0 | MIT OR Apache-2.0 |
+| dirs | 7.0.0 | MIT OR Apache-2.0 |
 | encoding | 0.2.33 | MIT |
 | encoding_rs | 0.8.35 | (Apache-2.0 OR MIT) AND BSD-3-Clause |
-| env_logger | 0.10.2 | MIT OR Apache-2.0 |
+| env_logger | 0.11.12 | MIT OR Apache-2.0 |
 | filetime | 0.2.29 | MIT/Apache-2.0 |
 | flate2 | 1.1.10 | MIT OR Apache-2.0 |
 | hex | 0.4.3 | MIT OR Apache-2.0 |
 | httpdate | 1.0.3 | MIT OR Apache-2.0 |
-| indicatif | 0.17.11 | MIT |
+| indicatif | 0.18.6 | MIT |
 | libc | 0.2.189 | MIT OR Apache-2.0 |
 | log | 0.4.34 | MIT OR Apache-2.0 |
 | log4rs | 1.4.0 | MIT OR Apache-2.0 |
@@ -134,7 +134,7 @@ panshi 本体版权与许可见根 `LICENSE`（Copyright (C) 2026 Quant1X <wangf
 | mio | 1.2.3 | MIT |
 | mockito（dev 依赖，仅测试） | 1.7.2 | MIT |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 |
-| reqwest | 0.11.27 | MIT OR Apache-2.0 |
+| reqwest | 0.13.5 | MIT OR Apache-2.0 |
 | serde | 1.0.229 | MIT OR Apache-2.0 |
 | serde_json | 1.0.151 | MIT OR Apache-2.0 |
 | serde_repr（dev 依赖，仅测试） | 0.1.21 | MIT OR Apache-2.0 |
@@ -142,9 +142,9 @@ panshi 本体版权与许可见根 `LICENSE`（Copyright (C) 2026 Quant1X <wangf
 | signal-hook（dev 依赖，仅测试） | 0.3.18 | Apache-2.0/MIT |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 |
 | tokio | 1.53.1 | MIT |
-| tokio-cron-scheduler（dev 依赖，仅测试） | 0.9.4 | MIT/Apache-2.0 |
+| tokio-cron-scheduler（dev 依赖，仅测试） | 0.15.1 | MIT/Apache-2.0 |
 | winapi | 0.3.9 | MIT/Apache-2.0 |
-| zip | 0.6.6 | MIT |
+| zip | 9.9.0 | MIT |
 <!--RUST_DIRECT_END-->
 
 多许可组件按 SPDX "OR" 语义，可在合规前提下选择其一履行：
@@ -248,9 +248,10 @@ labs-license-audit rust
 | ciborium | 0.2.2 | pkg:cargo/ciborium@0.2.2 | 42e69ffd6f0917f5c029256a24d0161db17cea3997d185db0d35926308770f0e |
 | ciborium-io | 0.2.2 | pkg:cargo/ciborium-io@0.2.2 | 05afea1e0a06c9be33d539b876f1ce3692f4afea2cb41f740e7743225ed1c757 |
 | ciborium-ll | 0.2.2 | pkg:cargo/ciborium-ll@0.2.2 | 57663b653d948a338bfb3eeba9bb2fd5fcfaecb9e199e87e1eda4d9e8b240fd9 |
-| openssl | 0.10.81 | pkg:cargo/openssl@0.10.81 | 77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45 |
 | similar | 2.7.0 | pkg:cargo/similar@2.7.0 | bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa |
-| sync_wrapper | 0.1.2 | pkg:cargo/sync_wrapper@0.1.2 | 2047c6ded9c721764247e62cd3b03c09ffc529b2ba5b10ec482ae507a4a70160 |
+| lzma-rust2 | 0.25.0 | pkg:cargo/lzma-rust2@0.25.0 | ef1d73c59a56771343712b22ea5615092c612c16ba291c0979e3105dfeec4890 |
+| sync_wrapper | 1.0.2 | pkg:cargo/sync_wrapper@1.0.2 | 0bf256ce5efdfa370213c1dabab5935a12e49f2c58d15e9eac2870d3b4f27263 |
+| zopfli | 0.8.4 | pkg:cargo/zopfli@0.8.4 | aaf7fc5d30c28483d93805c4a5e12b05bbb52407fa67c5f8bd552374cd01fb11 |
 
 ### Apache-2.0 / MIT（按 MIT 履行）
 
@@ -274,10 +275,9 @@ labs-license-audit rust
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
-| hyper-rustls | 0.24.2 | pkg:cargo/hyper-rustls@0.24.2 | ec3efd23720e2049821a693cbc7e65ea87c72f1c58ff2f9522ff332b1491e590 |
-| rustls | 0.21.12 | pkg:cargo/rustls@0.21.12 | 3f56a14d1f48b391359b22f731fd4bd7e43c97f3c50eee276f3aa09c94784d3e |
-| rustls-pemfile | 1.0.4 | pkg:cargo/rustls-pemfile@1.0.4 | 1c74cae0a4cf6ccbbf5f359f08efdf8ee7e1dc532573bf0db71968cb56b1448c |
-| sct | 0.7.1 | pkg:cargo/sct@0.7.1 | da046153aa2352493d6cb7da4b6e5c0c057d8a1d0a9aa8560baffdd945acd414 |
+| hyper-rustls | 0.27.10 | pkg:cargo/hyper-rustls@0.27.10 | dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53 |
+| rustls | 0.23.46 | pkg:cargo/rustls@0.23.46 | 48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf |
+| rustls-native-certs | 0.8.5 | pkg:cargo/rustls-native-certs@0.8.5 | 4a073f5dc7469f984c52ad2752b63b0807745133b6de880b7b64c1ac4c48aec4 |
 
 ### Apache-2.0 OR MIT（按 MIT 履行）
 
@@ -285,8 +285,6 @@ labs-license-audit rust
 | --- | --- | --- | --- |
 | atomic-waker | 1.1.2 | pkg:cargo/atomic-waker@1.1.2 | 1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0 |
 | autocfg | 1.5.1 | pkg:cargo/autocfg@1.5.1 | f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53 |
-| base64ct | 1.8.3 | pkg:cargo/base64ct@1.8.3 | 2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06 |
-| criterion | 0.5.1 | pkg:cargo/criterion@0.5.1 | f2b12d017a929603d80db1831cd3a24082f8137ce19c69e6447f54f5fc8d692f |
 | encode_unicode | 1.0.0 | pkg:cargo/encode_unicode@1.0.0 | 34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0 |
 | equivalent | 1.0.2 | pkg:cargo/equivalent@1.0.2 | 877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f |
 | fastrand | 2.5.0 | pkg:cargo/fastrand@2.5.0 | da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223 |
@@ -297,6 +295,17 @@ labs-license-audit rust
 | tinytemplate | 1.2.1 | pkg:cargo/tinytemplate@1.2.1 | be4d6b5f19ff7664e8c98d03e2139cb510db9b0a60b55f8e8709b689d939b6bc |
 | utf8_iter | 1.0.4 | pkg:cargo/utf8_iter@1.0.4 | b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be |
 | uuid | 1.26.0 | pkg:cargo/uuid@1.26.0 | b5772d71c9be8a8a6ac2117d949c5b224c1b72241bb611d9a3012edcf8af7812 |
+| cmov | 0.5.4 | pkg:cargo/cmov@0.5.4 | 0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a |
+| const-oid | 0.10.3 | pkg:cargo/const-oid@0.10.3 | be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a |
+| criterion | 0.8.2 | pkg:cargo/criterion@0.8.2 | 950046b2aa2492f9a536f5f4f9a3de7b9e2476e575e05bd6c333371add4d98f3 |
+| criterion-plot | 0.8.2 | pkg:cargo/criterion-plot@0.8.2 | d8d80a2f4f5b554395e47b5d8305bc3d27813bacb73493eb1001e8f76dae29ea |
+| ctutils | 0.4.8 | pkg:cargo/ctutils@0.4.8 | 261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f |
+| portable-atomic-util | 0.2.8 | pkg:cargo/portable-atomic-util@0.2.8 | 10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715 |
+| rustc-hash | 2.1.3 | pkg:cargo/rustc-hash@2.1.3 | 6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d |
+| simd_cesu8 | 1.2.0 | pkg:cargo/simd_cesu8@1.2.0 | 11031e251abf8611c80f460e19dbdeb54a66db918e49c65a7065b46ac7aec520 |
+| utf8parse | 0.2.2 | pkg:cargo/utf8parse@0.2.2 | 06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821 |
+| zeroize | 1.9.2 | pkg:cargo/zeroize@1.9.2 | 85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa |
+| zeroize_derive | 1.5.0 | pkg:cargo/zeroize_derive@1.5.0 | 3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328 |
 
 ### Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT（按 MIT 履行）
 
@@ -326,13 +335,13 @@ labs-license-audit rust
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
 | subtle | 2.6.1 | pkg:cargo/subtle@2.6.1 | 13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292 |
-| zstd-sys | 2.1.0+zstd.1.5.7 | pkg:cargo/zstd-sys@2.1.0+zstd.1.5.7 | 0ef0a8027ec3ee71300ab3bcbcd0393f434aa72b91ca6d635a39941deae8eea0 |
+| zstd | 0.14.5 | pkg:cargo/zstd@0.14.5 | 465cb081cac3a28a84ef547702dba1fe0f4a9f22e4e57a0b675ceee028c2af80 |
+| zstd-safe | 8.4.0 | pkg:cargo/zstd-safe@8.4.0 | 9b09bddd92c53b91833f4df03e0ea07e02d8367cfcd15a3b9acda94fc273f793 |
 
 ### CC0-1.0（单一许可，按 CC0-1.0 履行）
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
-| constant_time_eq | 0.1.5 | pkg:cargo/constant_time_eq@0.1.5 | 245097e9a4535ee1e3e3931fcfcd55a796a44c643e8596ff6566d68f09b87bbc |
 | encoding-index-japanese | 1.20141219.5 | pkg:cargo/encoding-index-japanese@1.20141219.5 | 04e8b2ff42e9a05335dbf8b5c6f7567e5591d0d916ccef4e0b1710d32a0d0c91 |
 | encoding-index-korean | 1.20141219.5 | pkg:cargo/encoding-index-korean@1.20141219.5 | 4dc33fb8e6bcba213fe2f14275f0963fd16f0a02c878e3095ecfdf5bee529d81 |
 | encoding-index-simpchinese | 1.20141219.5 | pkg:cargo/encoding-index-simpchinese@1.20141219.5 | d87a7194909b9118fc707194baa434a4e3b0fb6a5a757c73c3adb07aa25031f7 |
@@ -344,8 +353,8 @@ labs-license-audit rust
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
-| rustls-webpki | 0.101.7 | pkg:cargo/rustls-webpki@0.101.7 | 8b6275d1ee7a1cd780b64aca7726599a1dbc893b1e64144529e55c3c2f745765 |
 | untrusted | 0.9.0 | pkg:cargo/untrusted@0.9.0 | 8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1 |
+| rustls-webpki | 0.103.17 | pkg:cargo/rustls-webpki@0.103.17 | e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5 |
 
 ### MIT（单一许可，按 MIT 履行）
 
@@ -355,37 +364,29 @@ labs-license-audit rust
 | block2 | 0.6.2 | pkg:cargo/block2@0.6.2 | cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5 |
 | bytes | 1.12.1 | pkg:cargo/bytes@1.12.1 | fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04 |
 | cfg_aliases | 0.2.2 | pkg:cargo/cfg_aliases@0.2.2 | f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527 |
-| console | 0.15.11 | pkg:cargo/console@0.15.11 | 054ccb5b10f9f2cbf51eb355ca1d05c2d279ce1804688d0db74b4733a5aeafd8 |
 | crunchy | 0.2.4 | pkg:cargo/crunchy@0.2.4 | 460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5 |
 | derive_more | 2.1.1 | pkg:cargo/derive_more@2.1.1 | d751e9e49156b02b44f9c1815bcb94b984cdcc4396ecc32521c739452808b134 |
 | derive_more-impl | 2.1.1 | pkg:cargo/derive_more-impl@2.1.1 | 799a97264921d8623a957f6c3b9011f3b5492f557bbb7a5a19b7fa6d06ba8dcb |
 | encoding | 0.2.33 | pkg:cargo/encoding@0.2.33 | 6b0d943856b990d12d3b55b359144ff341533e516d94098b1d3fc1ac666d36ec |
-| generic-array | 0.14.7 | pkg:cargo/generic-array@0.14.7 | 85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a |
 | h2 | 0.4.19 | pkg:cargo/h2@0.4.19 | ef8e5e5a340588f4452631496976cf8636d4a7ecf600239fdc27615d2530bc16 |
 | http-body | 1.1.0 | pkg:cargo/http-body@1.1.0 | ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c |
 | http-body-util | 0.1.5 | pkg:cargo/http-body-util@0.1.5 | 23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c |
 | hyper | 1.11.1 | pkg:cargo/hyper@1.11.1 | 27b501faa50e7a26c3d3560ca625132f4078a17771f4810baf70475ae48cbe43 |
 | hyper-util | 0.1.20 | pkg:cargo/hyper-util@0.1.20 | 96547c2556ec9d12fb1578c4eaf448b04993e7fb79cbaad930a656880a6bdfa0 |
-| indicatif | 0.17.11 | pkg:cargo/indicatif@0.17.11 | 183b3088984b400f4cfac3620d5e076c84da5364016b4f49473de574b2586235 |
-| is-terminal | 0.4.17 | pkg:cargo/is-terminal@0.4.17 | 3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46 |
 | libmimalloc-sys | 0.1.49 | pkg:cargo/libmimalloc-sys@0.1.49 | 6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9 |
 | libredox | 0.1.23 | pkg:cargo/libredox@0.1.23 | 8d8f1ea3f21fd3405dcaf6c9b5c1630af9afc422d9073ea39c5f6d6c772e08ed |
 | mimalloc | 0.1.52 | pkg:cargo/mimalloc@0.1.52 | 2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862 |
 | mio | 1.2.3 | pkg:cargo/mio@1.2.3 | 4b18443e9c262bfe8fa82f51666e2642c53393f7e5c27b3e1aeab922cff5b9d8 |
 | mockito | 1.7.2 | pkg:cargo/mockito@1.7.2 | 90820618712cab19cfc46b274c6c22546a82affcb3c3bdf0f29e3db8e1bb92c0 |
 | nix | 0.31.3 | pkg:cargo/nix@0.31.3 | cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d |
-| nom | 7.1.3 | pkg:cargo/nom@7.1.3 | d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a |
-| number_prefix | 0.4.0 | pkg:cargo/number_prefix@0.4.0 | 830b246a0e5f20af87141b25c173cd1b609bd7779a4617d6ec582abaf90870f3 |
 | objc2 | 0.6.4 | pkg:cargo/objc2@0.6.4 | 3a12a8ed07aefc768292f076dc3ac8c48f3781c8f2d5851dd3d98950e8c5a89f |
 | objc2-encode | 4.1.0 | pkg:cargo/objc2-encode@4.1.0 | ef25abbcd74fb2609453eb695bd2f860d389e457f67dc17cafc8b8cbc89d0c33 |
 | oorandom | 11.1.5 | pkg:cargo/oorandom@11.1.5 | d6790f58c7ff633d8771f42965289203411a5e5c68388703c06e14f24770b41e |
-| openssl-sys | 0.9.117 | pkg:cargo/openssl-sys@0.9.117 | b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695 |
 | ordered-float | 2.10.1 | pkg:cargo/ordered-float@2.10.1 | 68f19d67e5a2795c94e73e0bb1cc1a7edeb2e28efd39e2e1c9b7a40c1108b11c |
 | plotters | 0.3.7 | pkg:cargo/plotters@0.3.7 | 5aeb6f403d7a4911efb1e33402027fc44f29b5bf6def3effcc22d7bb75f2b747 |
 | plotters-backend | 0.3.7 | pkg:cargo/plotters-backend@0.3.7 | df42e13c12958a16b3f7f4386b9ab1f3e7933914ecea48da7139435263a4172a |
 | plotters-svg | 0.3.7 | pkg:cargo/plotters-svg@0.3.7 | 51bae2ac328883f7acdfea3d66a7c35751187f870bc81f94563733a154d7a670 |
 | redox_syscall | 0.5.18 | pkg:cargo/redox_syscall@0.5.18 | ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d |
-| redox_users | 0.4.6 | pkg:cargo/redox_users@0.4.6 | ba009ff324d1fc1b900bd1fdb31564febe58a8ccc8a6fdbb93b543d33b13ca43 |
 | schannel | 0.1.29 | pkg:cargo/schannel@0.1.29 | 91c1b7e4904c873ef0710c1f407dde2e6287de2bebc1bbbf7d430bb7cbffd939 |
 | serde-value | 0.7.0 | pkg:cargo/serde-value@0.7.0 | f3a1a3341211875ef120e117ea7fd5228530ae7e7036a779fdc9117be6b3282c |
 | simd-adler32 | 0.3.10 | pkg:cargo/simd-adler32@0.3.10 | 3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea |
@@ -393,7 +394,6 @@ labs-license-audit rust
 | synstructure | 0.13.2 | pkg:cargo/synstructure@0.13.2 | 728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2 |
 | tokio | 1.53.1 | pkg:cargo/tokio@1.53.1 | 202caea871b69668250d242070849eb495be178ed697a3e98aebce5bc81a0bed |
 | tokio-macros | 2.7.2 | pkg:cargo/tokio-macros@2.7.2 | 78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e |
-| tokio-native-tls | 0.3.1 | pkg:cargo/tokio-native-tls@0.3.1 | bbae76ab933c85776efabc971569dd6119c580d8f5d448769dec1764bf796ef2 |
 | tokio-util | 0.7.19 | pkg:cargo/tokio-util@0.7.19 | 494815d09bf52b5548659851081238f0ca39ff638363907596da739561c62c52 |
 | tower-service | 0.3.3 | pkg:cargo/tower-service@0.3.3 | 8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3 |
 | tracing | 0.1.44 | pkg:cargo/tracing@0.1.44 | 63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100 |
@@ -404,49 +404,58 @@ labs-license-audit rust
 | unsafe-any-ors | 1.0.0 | pkg:cargo/unsafe-any-ors@1.0.0 | e0a303d30665362d9680d7d91d78b23f5f899504d4f08b3c4cf08d055d87c0ad |
 | unsafe-libyaml | 0.2.11 | pkg:cargo/unsafe-libyaml@0.2.11 | 673aac59facbab8a9007c7f6108d11f63b603f7cabff99fabf650fea5c32b861 |
 | want | 0.3.1 | pkg:cargo/want@0.3.1 | bfa7760aed19e106de2c7c0b581b509f2f25d3dacaf737cb82ac61bc6d760b0e |
-| winreg | 0.50.0 | pkg:cargo/winreg@0.50.0 | 524e57b2c537c0f9b1e69f1965311ec12182b4122e45035b1508cd24d2adadb1 |
-| zip | 0.6.6 | pkg:cargo/zip@0.6.6 | 760394e246e4c28189f19d488c058bf16f564016aefac5d32bb1f3b51d5e9261 |
 | zmij | 1.0.23 | pkg:cargo/zmij@1.0.23 | 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b |
-| zstd | 0.11.2+zstd.1.5.2 | pkg:cargo/zstd@0.11.2+zstd.1.5.2 | 20cc960326ece64f010d2d2107537f26dc589a6573a316bd5b1dba685fa5fde4 |
+| alloca | 0.4.0 | pkg:cargo/alloca@0.4.0 | e5a7d05ea6aea7e9e64d25b9156ba2fee3fdd659e34e41063cd2fc7cd020d7f4 |
+| combine | 4.6.9 | pkg:cargo/combine@4.6.9 | 4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92 |
+| console | 0.16.6 | pkg:cargo/console@0.16.6 | e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3 |
+| croner | 3.0.1 | pkg:cargo/croner@3.0.1 | 4aa42bcd3d846ebf66e15bd528d1087f75d1c6c1c66ebff626178a106353c576 |
+| darling | 0.20.11 | pkg:cargo/darling@0.20.11 | fc7f46116c46ff9ab3eb1597a45688b6715c6e628b5c133e288e709a29bcb4ee |
+| darling_core | 0.20.11 | pkg:cargo/darling_core@0.20.11 | 0d00b9596d185e565c2207a0b01f8bd1a135483d02d9b7b0a54b11da8d53412e |
+| darling_macro | 0.20.11 | pkg:cargo/darling_macro@0.20.11 | fc34b93ccb385b40dc71c6fceac4b2ad23662c7eeb248cf10d529b7e055b6ead |
+| deflate64 | 0.1.12 | pkg:cargo/deflate64@0.1.12 | ac6b926516df9c60bfa16e107b21086399f8285a44ca9711344b9e553c5146e2 |
+| fs_extra | 1.3.0 | pkg:cargo/fs_extra@1.3.0 | 42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c |
+| indicatif | 0.18.6 | pkg:cargo/indicatif@0.18.6 | 9433806cd6b4ec1aba79c021c7e4c58fb4c3b9977c085062e611ac929998fb0c |
+| phf | 0.12.1 | pkg:cargo/phf@0.12.1 | 913273894cec178f401a31ec4b656318d95473527be05c0752cc41cdc32be8b7 |
+| phf_generator | 0.11.3 | pkg:cargo/phf_generator@0.11.3 | 3c80231409c20246a13fddb31776fb942c38553c51e871f8cbd687a4cfb5843d |
+| phf_macros | 0.11.3 | pkg:cargo/phf_macros@0.11.3 | f84ac04429c13a7ff43785d75ad27569f2951ce0ffd30a3321230db2fc727216 |
+| phf_shared | 0.12.1 | pkg:cargo/phf_shared@0.12.1 | 06005508882fb681fd97892ecff4b7fd0fee13ef1aa569f8695dae7ab9099981 |
+| redox_users | 0.5.3 | pkg:cargo/redox_users@0.5.3 | 60dc65c0ff1a7ae1294b0c67b9f14baf70b644404010370171787bfac1038fc0 |
+| strsim | 0.11.1 | pkg:cargo/strsim@0.11.1 | 7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f |
+| strum | 0.27.2 | pkg:cargo/strum@0.27.2 | af23d6f6c1a224baef9d3f61e287d2761385a5b88fdab4eb4c6f11aeb54c4bcf |
+| strum_macros | 0.27.2 | pkg:cargo/strum_macros@0.27.2 | 7695ce3845ea4b33927c055a39dc438a45b059f7c1b3d91d38d10355fb8cbca7 |
+| tower | 0.5.3 | pkg:cargo/tower@0.5.3 | ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4 |
+| tower-http | 0.6.11 | pkg:cargo/tower-http@0.6.11 | 4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840 |
+| tower-layer | 0.3.3 | pkg:cargo/tower-layer@0.3.3 | 121c2a6cda46980bb0fcd1647ffaf6cd3fc79a013de288782836f6df9c48780e |
+| unit-prefix | 0.5.2 | pkg:cargo/unit-prefix@0.5.2 | 81e544489bf3d8ef66c953931f56617f423cd4b5494be343d9b9d3dda037b9a3 |
+| winnow | 0.7.15 | pkg:cargo/winnow@0.7.15 | df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945 |
+| zip | 9.9.0 | pkg:cargo/zip@9.9.0 | 07db37dec4a7c468df4723fba4cadb4822d1d0f10dbea367100b6a6881b2a9c9 |
 
 ### MIT OR Apache-2.0（按 MIT 履行）
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
-| aes | 0.8.4 | pkg:cargo/aes@0.8.4 | b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0 |
 | android_system_properties | 0.1.6 | pkg:cargo/android_system_properties@0.1.6 | ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc |
 | anes | 0.1.6 | pkg:cargo/anes@0.1.6 | 4b46cbb362ab8752921c97e041f5e366ee6297bd428a31275b9fcf1e380f7299 |
 | anstyle | 1.0.14 | pkg:cargo/anstyle@1.0.14 | 940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000 |
 | anyhow | 1.0.104 | pkg:cargo/anyhow@1.0.104 | 330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470 |
 | arc-swap | 1.9.2 | pkg:cargo/arc-swap@1.9.2 | c049c0be4daef0b145cb3555416b3b8ef5b7888a38aea1a3a155801fe7b0810b |
-| base64 | 0.21.7 | pkg:cargo/base64@0.21.7 | 9d297deb1925b89f2ccc13d7635fa0714f12c87adce1c75356b39ca9b7178567 |
 | bitflags | 2.13.1 | pkg:cargo/bitflags@2.13.1 | b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da |
-| block-buffer | 0.10.4 | pkg:cargo/block-buffer@0.10.4 | 3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71 |
 | bumpalo | 3.20.3 | pkg:cargo/bumpalo@3.20.3 | 72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649 |
 | cast | 0.3.0 | pkg:cargo/cast@0.3.0 | 37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5 |
 | cc | 1.4.5 | pkg:cargo/cc@1.4.5 | 005ec2760ca554fae18df7a11195552ec576cd665632a881bc011d5bb2fd4d80 |
 | cfg-if | 1.0.4 | pkg:cargo/cfg-if@1.0.4 | 9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801 |
 | chrono | 0.4.45 | pkg:cargo/chrono@0.4.45 | 1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327 |
-| cipher | 0.4.4 | pkg:cargo/cipher@0.4.4 | 773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad |
 | clap | 4.6.6 | pkg:cargo/clap@4.6.6 | 473c7e07f409a8d772161724aa8db6a765a2532a70f9667eeb7b49d3d02fbdca |
 | clap_builder | 4.6.6 | pkg:cargo/clap_builder@4.6.6 | 7b48fea5a88e9ae728a2dcbedbfc0e730f7d60da42e1cb049a83c9fb8b789889 |
 | clap_lex | 1.1.0 | pkg:cargo/clap_lex@1.1.0 | c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9 |
 | core-foundation | 0.10.1 | pkg:cargo/core-foundation@0.10.1 | b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6 |
 | core-foundation-sys | 0.8.7 | pkg:cargo/core-foundation-sys@0.8.7 | 773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b |
-| cpufeatures | 0.2.17 | pkg:cargo/cpufeatures@0.2.17 | 59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280 |
-| crc32fast | 1.5.1 | pkg:cargo/crc32fast@1.5.1 | 8498c871161e1742aaa9d52551b2d6ebdd4c3d45a3be423e3728f33b955be550 |
-| cron | 0.12.1 | pkg:cargo/cron@0.12.1 | 6f8c3e73077b4b4a6ab1ea5047c37c57aee77657bc8ecd6f29b0af082d0b0c07 |
 | crossbeam-deque | 0.8.8 | pkg:cargo/crossbeam-deque@0.8.8 | 622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a |
 | crossbeam-epoch | 0.9.21 | pkg:cargo/crossbeam-epoch@0.9.21 | dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d |
 | crossbeam-utils | 0.8.23 | pkg:cargo/crossbeam-utils@0.8.23 | a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6 |
-| crypto-common | 0.1.7 | pkg:cargo/crypto-common@0.1.7 | 78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a |
 | deranged | 0.5.8 | pkg:cargo/deranged@0.5.8 | 7cd812cc2bc1d69d4764bd80df88b4317eaef9e773c75226407d9bc0876b211c |
-| digest | 0.10.7 | pkg:cargo/digest@0.10.7 | 9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292 |
-| dirs | 4.0.0 | pkg:cargo/dirs@4.0.0 | ca3aa72a6f96ea37bbc5aa912f6788242832f75369bdfdadcb0e38423f100059 |
-| dirs-sys | 0.3.7 | pkg:cargo/dirs-sys@0.3.7 | 1b1d1d91c932ef41c0f2663aa8b0ca0342d444d842c06914aa0a7e352d0bada6 |
 | displaydoc | 0.2.7 | pkg:cargo/displaydoc@0.2.7 | c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8 |
 | either | 1.18.0 | pkg:cargo/either@1.18.0 | 252afb9ae5eaa683babdc6a068b3f5726eb19e05070c731f9b2a23a7c3e8ed34 |
-| env_logger | 0.10.2 | pkg:cargo/env_logger@0.10.2 | 4cd405aab171cb85d6735e5c8d9db038c17d3ca007a4d2c25f337935c3d90580 |
 | errno | 0.3.14 | pkg:cargo/errno@0.3.14 | 39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb |
 | find-msvc-tools | 0.1.12 | pkg:cargo/find-msvc-tools@0.1.12 | 3e0f1c7c3a72c66fd80abe965175f7523475c0489a87d3ff9d6e8c87d87a9d2d |
 | flate2 | 1.1.10 | pkg:cargo/flate2@1.1.10 | 6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb |
@@ -460,9 +469,7 @@ labs-license-audit rust
 | getrandom | 0.4.3 | pkg:cargo/getrandom@0.4.3 | 300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099 |
 | half | 2.7.1 | pkg:cargo/half@2.7.1 | 6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b |
 | hashbrown | 0.17.1 | pkg:cargo/hashbrown@0.17.1 | ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a |
-| hermit-abi | 0.5.3 | pkg:cargo/hermit-abi@0.5.3 | e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284 |
 | hex | 0.4.3 | pkg:cargo/hex@0.4.3 | 7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70 |
-| hmac | 0.12.1 | pkg:cargo/hmac@0.12.1 | 6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e |
 | http | 1.5.0 | pkg:cargo/http@1.5.0 | 918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0 |
 | httparse | 1.10.1 | pkg:cargo/httparse@1.10.1 | 6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87 |
 | httpdate | 1.0.3 | pkg:cargo/httpdate@1.0.3 | df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9 |
@@ -470,7 +477,6 @@ labs-license-audit rust
 | iana-time-zone | 0.1.65 | pkg:cargo/iana-time-zone@0.1.65 | e31bc9ad994ba00e440a8aa5c9ef0ec67d5cb5e5cb0cc7f8b744a35b389cc470 |
 | iana-time-zone-haiku | 0.1.2 | pkg:cargo/iana-time-zone-haiku@0.1.2 | f31827a206f56af32e590ba56d5d2d085f558508192593743f16b2306495269f |
 | idna | 1.1.0 | pkg:cargo/idna@1.1.0 | 3b0875f23caa03898994f6ddc501886a45c7d3d62d04d2d90788d47be1b1e4de |
-| inout | 0.1.4 | pkg:cargo/inout@0.1.4 | 879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01 |
 | ipnet | 2.12.2 | pkg:cargo/ipnet@2.12.2 | 791930b43c0d5973160d90a8f3894509f2b273430f5c5c73b668636d0287c5c0 |
 | itoa | 1.0.18 | pkg:cargo/itoa@1.0.18 | 8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682 |
 | jobserver | 0.1.35 | pkg:cargo/jobserver@0.1.35 | 1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3 |
@@ -481,31 +487,24 @@ labs-license-audit rust
 | log4rs | 1.4.0 | pkg:cargo/log4rs@1.4.0 | 3e947bb896e702c711fccc2bf02ab2abb6072910693818d1d6b07ee2b9dfd86c |
 | memmap2 | 0.9.11 | pkg:cargo/memmap2@0.9.11 | d1219ed1b7f229ee7104d281dd01d6802fe28bb6e95d292942c4daacdeb798c0 |
 | mime | 0.3.17 | pkg:cargo/mime@0.3.17 | 6877bb514081ee2a7ff5ef9de3281f14a4dd4bceac4c09388074a6b5df8a139a |
-| native-tls | 0.2.18 | pkg:cargo/native-tls@0.2.18 | 465500e14ea162429d264d44189adc38b199b62b1c21eea9f69e4b73cb03bbf2 |
 | num-conv | 0.2.2 | pkg:cargo/num-conv@0.2.2 | 521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441 |
-| num-derive | 0.3.3 | pkg:cargo/num-derive@0.3.3 | 876a53fff98e03a936a674b29568b0e605f06b29372c2489ff4de23f1949743d |
 | num-traits | 0.2.19 | pkg:cargo/num-traits@0.2.19 | 071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841 |
 | once_cell | 1.21.4 | pkg:cargo/once_cell@1.21.4 | 9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50 |
 | openssl-probe | 0.2.1 | pkg:cargo/openssl-probe@0.2.1 | 7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe |
 | parking_lot | 0.12.5 | pkg:cargo/parking_lot@0.12.5 | 93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a |
 | parking_lot_core | 0.9.12 | pkg:cargo/parking_lot_core@0.9.12 | 2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1 |
-| password-hash | 0.4.2 | pkg:cargo/password-hash@0.4.2 | 7676374caaee8a325c9e7a2ae557f216c5563a171d6997b0ef8a65af35147700 |
-| pbkdf2 | 0.11.0 | pkg:cargo/pbkdf2@0.11.0 | 83a0692ec44e4cf1ef28ca317f14f8f07da2d95ec3fa01f86e4467b725e60917 |
 | percent-encoding | 2.3.2 | pkg:cargo/percent-encoding@2.3.2 | 9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220 |
 | pkg-config | 0.3.34 | pkg:cargo/pkg-config@0.3.34 | f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548 |
 | powerfmt | 0.2.0 | pkg:cargo/powerfmt@0.2.0 | 439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391 |
 | ppv-lite86 | 0.2.21 | pkg:cargo/ppv-lite86@0.2.21 | 85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9 |
 | proc-macro2 | 1.0.107 | pkg:cargo/proc-macro2@1.0.107 | 985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9 |
 | quote | 1.0.47 | pkg:cargo/quote@1.0.47 | 1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001 |
-| rand | 0.9.5 | pkg:cargo/rand@0.9.5 | b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41 |
 | rand_chacha | 0.9.0 | pkg:cargo/rand_chacha@0.9.0 | d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb |
-| rand_core | 0.9.5 | pkg:cargo/rand_core@0.9.5 | 76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c |
 | rayon | 1.12.0 | pkg:cargo/rayon@1.12.0 | fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d |
 | rayon-core | 1.13.0 | pkg:cargo/rayon-core@1.13.0 | 22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91 |
 | regex | 1.13.1 | pkg:cargo/regex@1.13.1 | f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d |
 | regex-automata | 0.4.18 | pkg:cargo/regex-automata@0.4.18 | ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2 |
 | regex-syntax | 0.8.11 | pkg:cargo/regex-syntax@0.8.11 | d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4 |
-| reqwest | 0.11.27 | pkg:cargo/reqwest@0.11.27 | dd67538700a17451e7cba03ac727fb961abb7607553461627b97de0b89cf4a62 |
 | rustc_version | 0.4.1 | pkg:cargo/rustc_version@0.4.1 | cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92 |
 | rustversion | 1.0.23 | pkg:cargo/rustversion@1.0.23 | cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f |
 | scopeguard | 1.2.0 | pkg:cargo/scopeguard@1.2.0 | 94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49 |
@@ -518,16 +517,12 @@ labs-license-audit rust
 | serde_json | 1.0.151 | pkg:cargo/serde_json@1.0.151 | c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14 |
 | serde_repr | 0.1.21 | pkg:cargo/serde_repr@0.1.21 | 8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906 |
 | serde_yaml | 0.9.34+deprecated | pkg:cargo/serde_yaml@0.9.34+deprecated | 6a8b1a1a2ebf674015cc02edccce75287f1a0130d394307b36743c2f5d504b47 |
-| sha1 | 0.10.7 | pkg:cargo/sha1@0.10.7 | a978451301f4db1d02937a4ab3ccce137717b81826e79b7d49ffe3244a13c3b8 |
-| sha2 | 0.10.9 | pkg:cargo/sha2@0.10.9 | a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283 |
 | shlex | 2.0.1 | pkg:cargo/shlex@2.0.1 | f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba |
 | signal-hook-registry | 1.4.8 | pkg:cargo/signal-hook-registry@1.4.8 | c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b |
 | smallvec | 1.16.0 | pkg:cargo/smallvec@1.16.0 | b9be42f50aa861c555654aa3a37f52f4b1074bacf4e48fe0ef7fa584e80f1f0f |
 | socket2 | 0.6.5 | pkg:cargo/socket2@0.6.5 | c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4 |
 | stable_deref_trait | 1.2.1 | pkg:cargo/stable_deref_trait@1.2.1 | 6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596 |
 | syn | 3.0.5 | pkg:cargo/syn@3.0.5 | 12df2e0110f65b775f769bb17ef989067a1d931b2eb822bd4346631eeada89f9 |
-| system-configuration | 0.5.1 | pkg:cargo/system-configuration@0.5.1 | ba3a3adc5c275d719af8cb4272ea1c4a6d668a777f37e115f6d11ddbc1c8e0e7 |
-| system-configuration-sys | 0.5.0 | pkg:cargo/system-configuration-sys@0.5.0 | a75fb188eb626b924683e3b95e3a48e63551fcfb51949de2f06a9d91dbee93c9 |
 | tempfile | 3.27.0 | pkg:cargo/tempfile@3.27.0 | 32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd |
 | thiserror | 2.0.20 | pkg:cargo/thiserror@2.0.20 | ec86235f5fcc2a73650310756d2ac5b138a5780bbbdfae3eeccec992c435ba4f |
 | thiserror-impl | 2.0.20 | pkg:cargo/thiserror-impl@2.0.20 | bc04cd3e1236dd4a98afca4569f2deb3f120e5422a4023be2cb683f8486292af |
@@ -562,6 +557,64 @@ labs-license-audit rust
 | windows_x86_64_gnu | 0.52.6 | pkg:cargo/windows_x86_64_gnu@0.52.6 | 147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78 |
 | windows_x86_64_gnullvm | 0.52.6 | pkg:cargo/windows_x86_64_gnullvm@0.52.6 | 24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d |
 | windows_x86_64_msvc | 0.52.6 | pkg:cargo/windows_x86_64_msvc@0.52.6 | 589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec |
+| aes | 0.9.4 | pkg:cargo/aes@0.9.4 | fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1 |
+| anstream | 1.0.0 | pkg:cargo/anstream@1.0.0 | 824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d |
+| anstyle-parse | 1.0.0 | pkg:cargo/anstyle-parse@1.0.0 | 52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e |
+| anstyle-query | 1.1.5 | pkg:cargo/anstyle-query@1.1.5 | 40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc |
+| anstyle-wincon | 3.0.11 | pkg:cargo/anstyle-wincon@3.0.11 | 291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d |
+| base64 | 0.23.1 | pkg:cargo/base64@0.23.1 | ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5 |
+| block-buffer | 0.12.1 | pkg:cargo/block-buffer@0.12.1 | d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa |
+| bzip2 | 0.6.1 | pkg:cargo/bzip2@0.6.1 | f3a53fac24f34a81bc9954b5d6cfce0c21e18ec6959f44f56e8e90e4bb7c346c |
+| chacha20 | 0.10.2 | pkg:cargo/chacha20@0.10.2 | 65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06 |
+| chrono-tz | 0.10.4 | pkg:cargo/chrono-tz@0.10.4 | a6139a8597ed92cf816dfb33f5dd6cf0bb93a6adc938f11039f371bc5bcd26c3 |
+| cipher | 0.5.2 | pkg:cargo/cipher@0.5.2 | e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c |
+| cmake | 0.1.58 | pkg:cargo/cmake@0.1.58 | c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678 |
+| colorchoice | 1.0.5 | pkg:cargo/colorchoice@1.0.5 | 1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570 |
+| cpubits | 0.1.1 | pkg:cargo/cpubits@0.1.1 | 15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae |
+| cpufeatures | 0.3.1 | pkg:cargo/cpufeatures@0.3.1 | 5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566 |
+| crc32fast | 1.5.6 | pkg:cargo/crc32fast@1.5.6 | fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945 |
+| cron | 0.17.0 | pkg:cargo/cron@0.17.0 | a5dcd6f69605c2956916ce24e8af637b754964c9a83f4662d3a2361654cdba09 |
+| crypto-common | 0.2.2 | pkg:cargo/crypto-common@0.2.2 | ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453 |
+| derive_builder | 0.20.2 | pkg:cargo/derive_builder@0.20.2 | 507dfb09ea8b7fa618fcf76e953f4f5e192547945816d5358edffe39f6f94947 |
+| derive_builder_core | 0.20.2 | pkg:cargo/derive_builder_core@0.20.2 | 2d5bcf7b024d6835cfb3d473887cd966994907effbe9227e8c8219824d06c4e8 |
+| derive_builder_macro | 0.20.2 | pkg:cargo/derive_builder_macro@0.20.2 | ab63b0e2bf4d5928aff72e83a7dace85d7bba5fe12dcc3c5a572d78caffd3f3c |
+| digest | 0.11.3 | pkg:cargo/digest@0.11.3 | f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2 |
+| dirs | 7.0.0 | pkg:cargo/dirs@7.0.0 | 8d57d423b3c82e89b9a24ca3091fee61f456a26edbd28d26c65906f4bc1dcd8f |
+| dirs-sys | 0.5.0 | pkg:cargo/dirs-sys@0.5.0 | e01a3366d27ee9890022452ee61b2b63a67e6f13f58900b651ff5665f0bb1fab |
+| env_filter | 2.1.0 | pkg:cargo/env_filter@2.1.0 | 288efae2d67fb0418d01f837feb55c7a9cdc4c5db38d3dee91324a1c7ec6fd31 |
+| env_logger | 0.11.12 | pkg:cargo/env_logger@0.11.12 | 82bdfc6e01c305a3ea46ed815b06ac0b379d7c5eac588fa4464048d731c4dcdf |
+| heck | 0.5.0 | pkg:cargo/heck@0.5.0 | 2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea |
+| hmac | 0.13.0 | pkg:cargo/hmac@0.13.0 | 6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f |
+| hybrid-array | 0.4.15 | pkg:cargo/hybrid-array@0.4.15 | 27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17 |
+| inout | 0.2.6 | pkg:cargo/inout@0.2.6 | 3a580c13f0ffc335ef42dd3f6b1a41b726051c5e1656d9a3aa6fddb3c5dfbbf9 |
+| is_terminal_polyfill | 1.70.2 | pkg:cargo/is_terminal_polyfill@1.70.2 | a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695 |
+| itertools | 0.13.0 | pkg:cargo/itertools@0.13.0 | 413ee7dfc52ee1a4949ceeb7dbc8a33f2d6c088194d9f922fb8318faf1f01186 |
+| jni | 0.22.4 | pkg:cargo/jni@0.22.4 | 5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498 |
+| jni-macros | 0.22.4 | pkg:cargo/jni-macros@0.22.4 | a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3 |
+| jni-sys | 0.4.1 | pkg:cargo/jni-sys@0.4.1 | c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2 |
+| jni-sys-macros | 0.4.1 | pkg:cargo/jni-sys-macros@0.4.1 | 38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264 |
+| num-derive | 0.4.2 | pkg:cargo/num-derive@0.4.2 | ed3955f1a9c7c0c15e092f9c887db08b1fc683305fdf6eb6684f22555355e202 |
+| once_cell_polyfill | 1.70.2 | pkg:cargo/once_cell_polyfill@1.70.2 | 384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe |
+| pbkdf2 | 0.13.0 | pkg:cargo/pbkdf2@0.13.0 | 112d82ceb8c5bf524d9af484d4e4970c9fd5a0cc15ba14ad93dccd28873b0629 |
+| quinn | 0.11.12 | pkg:cargo/quinn@0.11.12 | 4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11 |
+| quinn-proto | 0.11.19 | pkg:cargo/quinn-proto@0.11.19 | 0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe |
+| quinn-udp | 0.5.16 | pkg:cargo/quinn-udp@0.5.16 | af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016 |
+| rand | 0.10.4 | pkg:cargo/rand@0.10.4 | 8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11 |
+| rand_core | 0.10.1 | pkg:cargo/rand_core@0.10.1 | 63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69 |
+| rand_pcg | 0.10.3 | pkg:cargo/rand_pcg@0.10.3 | eb95882a1e14462c69aea9984bb261293ccfe6022ef8de0eda18bd5afb0052df |
+| reqwest | 0.13.5 | pkg:cargo/reqwest@0.13.5 | 16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029 |
+| rustls-pki-types | 1.16.0 | pkg:cargo/rustls-pki-types@1.16.0 | 102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb |
+| rustls-platform-verifier | 0.7.1 | pkg:cargo/rustls-platform-verifier@0.7.1 | 1167586491e2b18b8bfbb293e8180ec17c201c4f076d7cb3070ca964e7598f98 |
+| rustls-platform-verifier-android | 0.2.0 | pkg:cargo/rustls-platform-verifier-android@0.2.0 | eec689c0bc40ff2458a5977b6619cb718087084a18e02a131c599b62d05e1a5f |
+| sha1 | 0.11.0 | pkg:cargo/sha1@0.11.0 | aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214 |
+| sha2 | 0.11.2 | pkg:cargo/sha2@0.11.2 | 5b0e5c7d67bc53f435386b2130fdc900488c5703770f6d8a4633060e34288a27 |
+| simdutf8 | 0.1.5 | pkg:cargo/simdutf8@0.1.5 | e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e |
+| siphasher | 1.0.4 | pkg:cargo/siphasher@1.0.4 | 33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256 |
+| system-configuration | 0.7.0 | pkg:cargo/system-configuration@0.7.0 | a13f3d0daba03132c0aa9767f98351b3488edc2c100cda2d2ec2b04f3d8d3c8b |
+| system-configuration-sys | 0.6.0 | pkg:cargo/system-configuration-sys@0.6.0 | 8e1d1b10ced5ca923a1fcb8d03e96b8d3268065d724548c0211415ff6ac6bac4 |
+| tokio-rustls | 0.26.6 | pkg:cargo/tokio-rustls@0.26.6 | c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db |
+| typed-path | 0.13.0 | pkg:cargo/typed-path@0.13.0 | 9ce898823d8cd0f028662d2f349694b1af0a5cc9be83f1d213a00d3147445e1e |
+| windows-registry | 0.6.1 | pkg:cargo/windows-registry@0.6.1 | 02752bf7fbdcce7f2a27a742f798510f3e5ad88dbe84871e5168e2120c3d5720 |
 
 ### MIT OR Apache-2.0 OR LGPL-2.1-or-later（按 MIT 履行）
 
@@ -579,35 +632,24 @@ labs-license-audit rust
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
-| bzip2 | 0.4.4 | pkg:cargo/bzip2@0.4.4 | bdb116a6ef3f6c3698828873ad02c3014b3c85cadb88496095628e3ef1e347f8 |
-| bzip2-sys | 0.1.13+1.0.8 | pkg:cargo/bzip2-sys@0.1.13+1.0.8 | 225bff33b2141874fe80d71e07d6eec4f85c5c216453dd96388240f96e1acc14 |
-| criterion-plot | 0.5.0 | pkg:cargo/criterion-plot@0.5.0 | 6b50826342786a51a89e2da3a28f1c32b06e387201bc2d19791f622c673706b1 |
 | ctrlc | 3.5.2 | pkg:cargo/ctrlc@3.5.2 | e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162 |
 | destructure_traitobject | 0.2.0 | pkg:cargo/destructure_traitobject@0.2.0 | 3c877555693c14d2f84191cfd3ad8582790fc52b5e2274b40b59cf5f5cea25c7 |
 | filetime | 0.2.29 | pkg:cargo/filetime@0.2.29 | 5c287a33c7f0a620c38e641e7f60827713987b3c0f26e8ddc9462cc69cf75759 |
-| foreign-types | 0.3.2 | pkg:cargo/foreign-types@0.3.2 | f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1 |
-| foreign-types-shared | 0.1.1 | pkg:cargo/foreign-types-shared@0.1.1 | 00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b |
-| hyper-tls | 0.5.0 | pkg:cargo/hyper-tls@0.5.0 | d6183ddfa99b85da61a140bea0efc93fdf56ceaa041b37d553518030827f9905 |
-| itertools | 0.10.5 | pkg:cargo/itertools@0.10.5 | b0fd2260e829bddf4cb6ea802289de2f86d6a7a690192fbe91b3f46e0f2c8473 |
 | log-mdc | 0.1.0 | pkg:cargo/log-mdc@0.1.0 | a94d21414c1f4a51209ad204c1776a3d0765002c76c6abcb602a6f09f1e881c7 |
-| minimal-lexical | 0.2.1 | pkg:cargo/minimal-lexical@0.2.1 | 68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a |
-| openssl-macros | 0.1.1 | pkg:cargo/openssl-macros@0.1.1 | a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c |
 | serde_urlencoded | 0.7.1 | pkg:cargo/serde_urlencoded@0.7.1 | d3491c14715ca2294c4d6a88f15e84739788c1d030eed8c110436aafdaa2f3fd |
-| tokio-cron-scheduler | 0.9.4 | pkg:cargo/tokio-cron-scheduler@0.9.4 | de2c1fd54a857b29c6cd1846f31903d0ae8e28175615c14a277aed45c58d8e27 |
-| tokio-rustls | 0.24.1 | pkg:cargo/tokio-rustls@0.24.1 | c28327cf380ac148141087fbfb9de9d7bd4e84ab5d2c28fbc911d753de8a7081 |
-| vcpkg | 0.2.15 | pkg:cargo/vcpkg@0.2.15 | accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426 |
-| version_check | 0.9.5 | pkg:cargo/version_check@0.9.5 | 0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a |
 | winapi | 0.3.9 | pkg:cargo/winapi@0.3.9 | 5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419 |
 | winapi-i686-pc-windows-gnu | 0.4.0 | pkg:cargo/winapi-i686-pc-windows-gnu@0.4.0 | ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6 |
 | winapi-x86_64-pc-windows-gnu | 0.4.0 | pkg:cargo/winapi-x86_64-pc-windows-gnu@0.4.0 | 712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f |
-| zstd-safe | 5.0.2+zstd.1.5.2 | pkg:cargo/zstd-safe@5.0.2+zstd.1.5.2 | 1d2a5585e04f9eea4b2a3d1eca508c4dee9592a89ef6f450c11719da0726f4db |
+| ident_case | 1.0.1 | pkg:cargo/ident_case@1.0.1 | b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39 |
+| page_size | 0.6.0 | pkg:cargo/page_size@0.6.0 | 30d5b2194ed13191c1999ae0704b7839fb18384fa22e49b57eeaa97d79ce40da |
+| tokio-cron-scheduler | 0.15.1 | pkg:cargo/tokio-cron-scheduler@0.15.1 | 1f50e41f200fd8ed426489bd356910ede4f053e30cebfbd59ef0f856f0d7432a |
 
 ### MPL-2.0（单一许可，按 MPL-2.0 履行）
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
 | colored | 3.1.1 | pkg:cargo/colored@3.1.1 | faf9468729b8cbcea668e36183cb69d317348c2e08e994829fb56ebfdfbaac34 |
-| webpki-roots | 0.25.4 | pkg:cargo/webpki-roots@0.25.4 | 5f20c57d8d7db6d3b86154206ae5d8fba62dd39573114de97c2cb0578251f8e1 |
+| option-ext | 0.2.0 | pkg:cargo/option-ext@0.2.0 | 04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d |
 
 ### Unicode-3.0（单一许可，按 Unicode-3.0 履行）
 
@@ -637,10 +679,11 @@ labs-license-audit rust
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
 | aho-corasick | 1.1.5 | pkg:cargo/aho-corasick@1.1.5 | c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba |
-| byteorder | 1.5.0 | pkg:cargo/byteorder@1.5.0 | 1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b |
 | memchr | 2.8.3 | pkg:cargo/memchr@2.8.3 | cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98 |
-| termcolor | 1.4.1 | pkg:cargo/termcolor@1.4.1 | 06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755 |
 | winapi-util | 0.1.11 | pkg:cargo/winapi-util@0.1.11 | c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22 |
+| jiff | 1.0.3 | pkg:cargo/jiff@1.0.3 | 107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f |
+| jiff-core | 1.0.2 | pkg:cargo/jiff-core@1.0.2 | d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f |
+| jiff-static | 1.0.3 | pkg:cargo/jiff-static@1.0.3 | 4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8 |
 
 ### Unlicense/MIT（按 MIT 履行）
 
@@ -662,6 +705,56 @@ labs-license-audit rust
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
 | dispatch2 | 0.3.1 | pkg:cargo/dispatch2@0.3.1 | 1e0e367e4e7da84520dedcac1901e4da967309406d1e51017ae1abfb97adbd38 |
+| tinyvec | 1.13.3 | pkg:cargo/tinyvec@1.13.3 | fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee |
+
+### BSD-3-Clause AND BSD-2-Clause（各许可同时适用，同时履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| zstd-sys | 2.2.0+zstd.1.6.0 | pkg:cargo/zstd-sys@2.2.0+zstd.1.6.0 | c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160 |
+
+### bzip2-1.0.6（单一许可，按 bzip2-1.0.6 履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| libbz2-rs-sys | 0.2.7 | pkg:cargo/libbz2-rs-sys@0.2.7 | a5314d1d545fce0307c770d791adf20d997e0b63b64e1ffeed8a920e290eabe4 |
+
+### CC0-1.0 OR MIT-0（按 MIT-0 履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| ppmd-rust | 1.5.2 | pkg:cargo/ppmd-rust@1.5.2 | cd4acc8d264ea385db64ccfdcdfd5909ee9eda0975666723d59f3bfec80b3611 |
+
+### CC0-1.0 OR MIT-0 OR Apache-2.0（按 MIT-0 履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| constant_time_eq | 0.6.2 | pkg:cargo/constant_time_eq@0.6.2 | 144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7 |
+| dunce | 1.0.5 | pkg:cargo/dunce@1.0.5 | 92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813 |
+
+### CDLA-Permissive-2.0（单一许可，按 CDLA-Permissive-2.0 履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| webpki-root-certs | 1.0.12 | pkg:cargo/webpki-root-certs@1.0.12 | 293198dcebfb821155b5092ab94b5a82ff180eddd7241df3bd6e66a4ffd1a585 |
+
+### ISC AND (Apache-2.0 OR ISC)（各许可同时适用，同时履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| aws-lc-rs | 1.19.0 | pkg:cargo/aws-lc-rs@1.19.0 | 048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53 |
+
+### ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)（各许可同时适用，同时履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| aws-lc-sys | 0.47.0 | pkg:cargo/aws-lc-sys@0.47.0 | 8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52 |
+
+### MIT OR Apache-2.0 OR Zlib（按 MIT 履行）
+
+| 组件 | 版本 | purl | sha256 |
+| --- | --- | --- | --- |
+| lru-slab | 0.1.3 | pkg:cargo/lru-slab@0.1.3 | 4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f |
 <!--RUST_CLOSURE_END-->
 
 ## 归档目录 `third_party/licenses/`（按语言拆分）
@@ -671,7 +764,7 @@ labs-license-audit rust
 - 同一组件库存在多个版本时只保留与声明一致的最高版本目录：`labs-license-audit <lang>` 刷新时删除被淘汰版本的 `<name>-<version>/`（人工补录的文本在升级前请自行确认）；目录缺失 / 同库多版本并存 / 版本与声明不符的三类情形会写入根 `THIRD-PARTY-TODO.md` 待办，人工清理后重跑即消失；依赖移除或改名后，其归档目录与表行一并消失（按声明面自动清理）；待办文案按成因给动作——归档版本高于声明说明本次扫描所用环境比归档时旧，先在发布所用环境重跑；库已不在声明里则确认后删除全部目录；
 - C++ / Go / Java 侧当前无第三方组件，`third_party/licenses/` 下相应目录不存在；新增依赖后由同一命令生成。
 
-生成脚本输出的"缺失组件"清单表示本地无缓存、需人工补录的项目——**发布二进制产物前必须补齐**（当前归档：python 17 + rust 39 = 56 个组件目录，无缺失）。
+生成脚本输出的"缺失组件"清单表示本地无缓存、需人工补录的项目——**发布二进制产物前必须补齐**（当前归档：python 24 + rust 364 = 388 个组件目录，无缺失）。
 
 ## 更新流程
 

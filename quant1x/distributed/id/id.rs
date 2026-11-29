@@ -59,7 +59,7 @@ impl Id {
 
     /// 校验相对起始时间是否在 41 位可表示范围内
     pub fn check_epoch(elapsed: i64) -> Result<i64, Error> {
-        if elapsed < 0 || elapsed >= (1i64 << PHYSICAL_BITS) {
+        if !(0..(1i64 << PHYSICAL_BITS)).contains(&elapsed) {
             return Err(Error::EpochElapsedOutOfRange(elapsed));
         }
         Ok(elapsed)

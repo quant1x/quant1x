@@ -30,9 +30,10 @@ pub struct BaseConfig {
 
 impl BaseConfig {
     fn parse_yaml_config(filename: &str) -> Result<Self, Box<dyn std::error::Error>> {
-        let mut config = BaseConfig::default();
-        config.filename = filename.trim().to_string();
-        config.config_map = HashMap::new();
+        let mut config = BaseConfig {
+            filename: filename.trim().to_string(),
+            ..BaseConfig::default()
+        };
 
         // 若配置文件不存在: 使用默认 BaseDir/LogDir, 并保留空 map
         if !PathBuf::from(filename).exists() {

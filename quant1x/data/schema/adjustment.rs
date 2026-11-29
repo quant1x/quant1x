@@ -186,9 +186,16 @@ impl CumulativeAdjustment {
         }
     }
 
-    /// 格式化输出
-    pub fn to_string(&self) -> String {
-        format!(
+    /// 还权
+    pub fn inverse(&self, adjusted_price: f64) -> f64 {
+        (adjusted_price - self.a) / self.m
+    }
+}
+
+impl std::fmt::Display for CumulativeAdjustment {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
             "{{no={},timestamp={},m={:.6},a={:.6},monetary_adjustment={:.6},share_adjustment_ratio={:.6}}}",
             self.no,
             self.timestamp.only_date(),
@@ -197,15 +204,5 @@ impl CumulativeAdjustment {
             self.monetary_adjustment,
             self.share_adjustment_ratio
         )
-    }
-
-    /// 复权
-    pub fn apply(&self, price: f64) -> f64 {
-        price * self.m + self.a
-    }
-
-    /// 还权
-    pub fn inverse(&self, adjusted_price: f64) -> f64 {
-        (adjusted_price - self.a) / self.m
     }
 }

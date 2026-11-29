@@ -7,10 +7,10 @@ use encoding_rs::GBK;
 /// 启发式方案: 先尝试 UTF-8, 再尝试 GBK(使用 encoding_rs)；选择包含更多汉字的解码结果.
 pub fn decode_line_bytes(raw: &[u8]) -> String {
     let mut line = raw.to_vec();
-    if let Some(last) = line.last() {
-        if *last == b'\r' {
-            line.pop();
-        }
+    if let Some(last) = line.last()
+        && *last == b'\r'
+    {
+        line.pop();
     }
     if line.iter().all(|b| b.is_ascii_whitespace()) {
         return String::new();
@@ -29,9 +29,9 @@ pub fn decode_line_bytes(raw: &[u8]) -> String {
         s.chars()
             .filter(|c| {
                 let u = *c as u32;
-                (u >= 0x4E00 && u <= 0x9FFF)
-                    || (u >= 0x3400 && u <= 0x4DBF)
-                    || (u >= 0xF900 && u <= 0xFAFF)
+                (0x4E00..=0x9FFF).contains(&u)
+                    || (0x3400..=0x4DBF).contains(&u)
+                    || (0xF900..=0xFAFF).contains(&u)
             })
             .count()
     }

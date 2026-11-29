@@ -25,9 +25,8 @@ impl FinanceInfoContext {
         let market = inst.ext_market as u8;
         let pure = inst.market_ticker().to_string();
         let bytes = pure.as_bytes();
-        for i in 0..bytes.len().min(6) {
-            code[i] = bytes[i];
-        }
+        let size = bytes.len().min(code.len());
+        code[..size].copy_from_slice(&bytes[..size]);
 
         let mut req_header = RequestHeader::new(STD_FINANCE_INFO, FLAG_UNCOMPRESSED);
         req_header.packet_ctrl = 0x01;
@@ -197,6 +196,12 @@ impl FinanceInfo {
             mei_gu_jing_zi_chan: 0.0,
             bao_liu2: 0.0,
         }
+    }
+}
+
+impl Default for FinanceInfo {
+    fn default() -> Self {
+        Self::new()
     }
 }
 #[allow(dead_code)]

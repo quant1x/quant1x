@@ -27,6 +27,12 @@ impl CompanyCategoryRequest {
     }
 }
 
+impl Default for CompanyCategoryRequest {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl BaseFrame for CompanyCategoryRequest {
     fn request_header(&self) -> &RequestHeader {
         &self.req_header
@@ -72,6 +78,12 @@ impl CompanyInfoContext {
             resp_header: ResponseHeader::new(),
             content: String::new(),
         }
+    }
+}
+
+impl Default for CompanyInfoContext {
+    fn default() -> Self {
+        Self::new()
     }
 }
 

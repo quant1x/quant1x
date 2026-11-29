@@ -7,27 +7,27 @@ use std::path::PathBuf;
 /// Return the preferred home directory following C++ priority:
 /// QUANT1X_HOME, GOX_HOME, HOME (or USERPROFILE on Windows), then fallback to temp dir.
 pub fn homedir() -> Option<PathBuf> {
-    if let Ok(v) = env::var("QUANT1X_HOME") {
-        if !v.is_empty() {
-            return Some(PathBuf::from(v));
-        }
+    if let Ok(v) = env::var("QUANT1X_HOME")
+        && !v.is_empty()
+    {
+        return Some(PathBuf::from(v));
     }
-    if let Ok(v) = env::var("GOX_HOME") {
-        if !v.is_empty() {
-            return Some(PathBuf::from(v));
-        }
+    if let Ok(v) = env::var("GOX_HOME")
+        && !v.is_empty()
+    {
+        return Some(PathBuf::from(v));
     }
-    if let Ok(v) = env::var("HOME") {
-        if !v.is_empty() {
-            return Some(PathBuf::from(v));
-        }
+    if let Ok(v) = env::var("HOME")
+        && !v.is_empty()
+    {
+        return Some(PathBuf::from(v));
     }
     #[cfg(target_os = "windows")]
     {
-        if let Ok(v) = env::var("USERPROFILE") {
-            if !v.is_empty() {
-                return Some(PathBuf::from(v));
-            }
+        if let Ok(v) = env::var("USERPROFILE")
+            && !v.is_empty()
+        {
+            return Some(PathBuf::from(v));
         }
     }
     // Fallback to standard dirs::home_dir

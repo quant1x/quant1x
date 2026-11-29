@@ -190,60 +190,60 @@ fn get_stock_list() -> Vec<Instrument> {
     // 上海证券交易所 (sh600000-sh609999)
     for i in 600000..610000 {
         let fc = format!("sh{:06}", i);
-        if !is_need_ignore(&fc) {
-            if let Some(inst) = get_instrument_info(&fc) {
-                stock_list.push(inst);
-            }
+        if !is_need_ignore(&fc)
+            && let Some(inst) = get_instrument_info(&fc)
+        {
+            stock_list.push(inst);
         }
     }
 
     // 科创板 (sh688000-sh689999)
     for i in 688000..690000 {
         let fc = format!("sh{:06}", i);
-        if !is_need_ignore(&fc) {
-            if let Some(inst) = get_instrument_info(&fc) {
-                stock_list.push(inst);
-            }
+        if !is_need_ignore(&fc)
+            && let Some(inst) = get_instrument_info(&fc)
+        {
+            stock_list.push(inst);
         }
     }
 
     // 深圳主板 (sz000000-sz000999)
     for i in 0..1000 {
         let fc = format!("sz{:06}", i);
-        if !is_need_ignore(&fc) {
-            if let Some(inst) = get_instrument_info(&fc) {
-                stock_list.push(inst);
-            }
+        if !is_need_ignore(&fc)
+            && let Some(inst) = get_instrument_info(&fc)
+        {
+            stock_list.push(inst);
         }
     }
 
     // 中小板 (sz001000-sz009999)
     for i in 1000..10000 {
         let fc = format!("sz{:06}", i);
-        if !is_need_ignore(&fc) {
-            if let Some(inst) = get_instrument_info(&fc) {
-                stock_list.push(inst);
-            }
+        if !is_need_ignore(&fc)
+            && let Some(inst) = get_instrument_info(&fc)
+        {
+            stock_list.push(inst);
         }
     }
 
     // 创业板 (sz300000-sz300999)
     for i in 300000..310000 {
         let fc = format!("sz{:06}", i);
-        if !is_need_ignore(&fc) {
-            if let Some(inst) = get_instrument_info(&fc) {
-                stock_list.push(inst);
-            }
+        if !is_need_ignore(&fc)
+            && let Some(inst) = get_instrument_info(&fc)
+        {
+            stock_list.push(inst);
         }
     }
 
     // 北交所 (bj920000-bj920999)
     for i in 920000..921000 {
         let fc = format!("bj{:06}", i);
-        if !is_need_ignore(&fc) {
-            if let Some(inst) = get_instrument_info(&fc) {
-                stock_list.push(inst);
-            }
+        if !is_need_ignore(&fc)
+            && let Some(inst) = get_instrument_info(&fc)
+        {
+            stock_list.push(inst);
         }
     }
 

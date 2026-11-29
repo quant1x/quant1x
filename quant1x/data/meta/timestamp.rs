@@ -142,22 +142,21 @@ impl Timestamp {
 
         // 尝试日期时间格式
         for format in &formats {
-            if let Ok(naive_dt) = NaiveDateTime::parse_from_str(s, format) {
-                if let Some(dt) = Local.from_local_datetime(&naive_dt).single() {
-                    return Ok(Self::from_datetime(dt));
-                }
+            if let Ok(naive_dt) = NaiveDateTime::parse_from_str(s, format)
+                && let Some(dt) = Local.from_local_datetime(&naive_dt).single()
+            {
+                return Ok(Self::from_datetime(dt));
             }
         }
 
         // 尝试仅日期格式
         let date_formats = ["%Y-%m-%d", "%Y/%m/%d", "%Y%m%d"];
         for format in &date_formats {
-            if let Ok(naive_date) = NaiveDate::parse_from_str(s, format) {
-                if let Some(naive_dt) = naive_date.and_hms_opt(0, 0, 0) {
-                    if let Some(dt) = Local.from_local_datetime(&naive_dt).single() {
-                        return Ok(Self::from_datetime(dt));
-                    }
-                }
+            if let Ok(naive_date) = NaiveDate::parse_from_str(s, format)
+                && let Some(naive_dt) = naive_date.and_hms_opt(0, 0, 0)
+                && let Some(dt) = Local.from_local_datetime(&naive_dt).single()
+            {
+                return Ok(Self::from_datetime(dt));
             }
         }
 
@@ -208,22 +207,21 @@ impl Timestamp {
         // 然后尝试完整的日期时间格式
         for format in &all_formats[5..] {
             // 跳过已经尝试过的时间格式
-            if let Ok(naive_dt) = NaiveDateTime::parse_from_str(s, format) {
-                if let Some(dt) = Local.from_local_datetime(&naive_dt).single() {
-                    return Ok(Self::from_datetime(dt));
-                }
+            if let Ok(naive_dt) = NaiveDateTime::parse_from_str(s, format)
+                && let Some(dt) = Local.from_local_datetime(&naive_dt).single()
+            {
+                return Ok(Self::from_datetime(dt));
             }
         }
 
         // 尝试仅日期格式
         let date_formats = ["%Y-%m-%d", "%Y/%m/%d", "%Y%m%d"];
         for format in &date_formats {
-            if let Ok(naive_date) = NaiveDate::parse_from_str(s, format) {
-                if let Some(naive_dt) = naive_date.and_hms_opt(0, 0, 0) {
-                    if let Some(dt) = Local.from_local_datetime(&naive_dt).single() {
-                        return Ok(Self::from_datetime(dt));
-                    }
-                }
+            if let Ok(naive_date) = NaiveDate::parse_from_str(s, format)
+                && let Some(naive_dt) = naive_date.and_hms_opt(0, 0, 0)
+                && let Some(dt) = Local.from_local_datetime(&naive_dt).single()
+            {
+                return Ok(Self::from_datetime(dt));
             }
         }
 
@@ -369,8 +367,8 @@ impl Timestamp {
     /// 从YYYYMMDD整数创建时间戳
     pub fn from_yyymmdd_u32(date: u32) -> Self {
         let year = (date / 10000) as i32;
-        let month = ((date % 10000) / 100) as u32;
-        let day = (date % 100) as u32;
+        let month = (date % 10000) / 100;
+        let day = date % 100;
         Self::from_date(year, month, day, 0, 0, 0, 0).unwrap_or(Self::zero())
     }
 
@@ -577,7 +575,7 @@ mod tests {
         for (input, desc) in test_cases_parse {
             match Timestamp::parse(input) {
                 Ok(ts) => {
-                    println!("✓ parse('{}') [{}] -> {}", input, desc, ts.to_string());
+                    println!("✓ parse('{}') [{}] -> {}", input, desc, ts);
                     let (year, month, day) = ts.extract();
                     assert_eq!(year, 2022);
                     assert_eq!(month, 6);
@@ -602,7 +600,7 @@ mod tests {
         for (input, desc) in test_cases_parse_time {
             match Timestamp::parse_time(input) {
                 Ok(ts) => {
-                    println!("✓ parse_time('{}') [{}] -> {}", input, desc, ts.to_string());
+                    println!("✓ parse_time('{}') [{}] -> {}", input, desc, ts);
                     let dt = ts.to_datetime();
 
                     if input.starts_with("2022") {
@@ -639,14 +637,14 @@ mod tests {
         let time_only = Timestamp::parse_time("14:30:45").unwrap();
         println!(
             "用户场景1 - 只关注时间: parse_time('14:30:45') -> {}",
-            time_only.to_string()
+            time_only
         );
 
         // 用户场景2: 传入完整日期时间给parse_time, 不应该失败
         let full_datetime = Timestamp::parse_time("2022-06-15 14:30:45").unwrap();
         println!(
             "用户场景2 - 完整日期时间给parse_time: parse_time('2022-06-15 14:30:45') -> {}",
-            full_datetime.to_string()
+            full_datetime
         );
 
         // 验证两种场景都成功了

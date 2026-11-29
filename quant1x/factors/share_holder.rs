@@ -238,7 +238,7 @@ pub fn share_holder(security_code: &str, date: &str, diff: i32) -> Vec<Circulati
     }
 
     // Sort by HolderRank
-    list.sort_by(|a, b| a.holder_rank.cmp(&b.holder_rank));
+    list.sort_by_key(|a| a.holder_rank);
 
     list
 }
@@ -247,26 +247,24 @@ fn cache_share_holder(security_code: &str, date: &str, diff: i32) -> Vec<Circula
     let (_, _, last) = get_quarter_by_date(date, diff);
     let filename = crate::config::top10_holders_filename(security_code, &last);
 
-    if Path::new(&filename).exists() {
-        if let Ok(mut rdr) = csv::Reader::from_path(&filename) {
-            let mut list = Vec::new();
-            for result in rdr.deserialize() {
-                if let Ok(record) = result {
-                    list.push(record);
-                }
-            }
-            if !list.is_empty() {
-                return list;
-            }
+    if Path::new(&filename).exists()
+        && let Ok(mut rdr) = csv::Reader::from_path(&filename)
+    {
+        let mut list = Vec::new();
+        for record in rdr.deserialize().flatten() {
+            list.push(record);
+        }
+        if !list.is_empty() {
+            return list;
         }
     }
 
     let list = share_holder(security_code, &last, 0); // diff is 0 because last is already the target date
-    if !list.is_empty() {
-        if let Ok(mut wtr) = csv::Writer::from_path(&filename) {
-            for item in &list {
-                let _ = wtr.serialize(item);
-            }
+    if !list.is_empty()
+        && let Ok(mut wtr) = csv::Writer::from_path(&filename)
+    {
+        for item in &list {
+            let _ = wtr.serialize(item);
         }
     }
 
@@ -318,9 +316,8 @@ pub fn get_share_holder_summary(security_code: &str, date: &str) -> Option<Share
 
         if holder.hold_change_state == HOLD_NUM_INCREASE
             || holder.hold_change_state == HOLD_NUM_NEWLY_ADDED
+            || holder.hold_change_state == HOLD_NUM_DAMPENED
         {
-            summary.change_capital += holder.hold_num_change as f64;
-        } else if holder.hold_change_state == HOLD_NUM_DAMPENED {
             summary.change_capital += holder.hold_num_change as f64;
         }
     }

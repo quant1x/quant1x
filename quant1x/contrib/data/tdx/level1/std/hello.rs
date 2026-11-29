@@ -32,8 +32,7 @@ impl BaseFrame for StdLoginContext {
     }
 
     fn serialize_request_body(&mut self) -> Vec<u8> {
-        let padding = hex::decode("01").unwrap_or_default();
-        padding
+        hex::decode("01").unwrap_or_default()
     }
 
     fn deserialize_response_body(
@@ -57,6 +56,12 @@ impl StdLoginContext {
             resp_header: ResponseHeader::new(),
             info: String::new(),
         }
+    }
+}
+
+impl Default for StdLoginContext {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -110,5 +115,11 @@ impl UpgradeTipContext {
             resp_header: ResponseHeader::new(),
             info: String::new(),
         }
+    }
+}
+
+impl Default for UpgradeTipContext {
+    fn default() -> Self {
+        Self::new()
     }
 }

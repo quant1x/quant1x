@@ -46,13 +46,8 @@ fn main() {
         let qc = q.clone();
         let c = consumed.clone();
         consumers.push(thread::spawn(move || {
-            loop {
-                match qc.pop() {
-                    Ok(_v) => {
-                        c.fetch_add(1, Ordering::Relaxed);
-                    }
-                    Err(_) => break,
-                }
+            while qc.pop().is_ok() {
+                c.fetch_add(1, Ordering::Relaxed);
             }
         }));
     }

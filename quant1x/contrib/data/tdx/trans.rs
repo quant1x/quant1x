@@ -13,7 +13,7 @@ use crate::data::schema::{Direction, Transaction};
 ///   code = inst.symbol()
 ///   return os.path.join(base_path, year, date_str, f"{code}.csv")
 fn get_historical_trade_filename(inst: &Instrument, date_str: &str) -> String {
-    let clean_date = date_str.replace('-', "").replace('/', "");
+    let clean_date = date_str.replace(['-', '/'], "");
     let year = if clean_date.len() >= 4 {
         &clean_date[..4]
     } else {
@@ -39,20 +39,18 @@ fn load_transaction_data_from_cache(inst: &Instrument, date_str: &str) -> Vec<Tr
         Ok(f) => {
             let mut rdr = csv::ReaderBuilder::new().has_headers(true).from_reader(f);
             let mut transactions: Vec<Transaction> = Vec::new();
-            for result in rdr.records() {
-                if let Ok(rec) = result {
-                    transactions.push(Transaction {
-                        time: rec.get(0).unwrap_or("").to_string(),
-                        price: rec.get(1).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        volume: rec.get(2).and_then(|s| s.parse().ok()).unwrap_or(0),
-                        num: rec.get(3).and_then(|s| s.parse().ok()).unwrap_or(0),
-                        amount: rec.get(4).and_then(|s| s.parse().ok()).unwrap_or(0.0),
-                        direction: rec
-                            .get(5)
-                            .and_then(|s| s.parse().ok())
-                            .unwrap_or(Direction::Neutral as i32),
-                    });
-                }
+            for rec in rdr.records().flatten() {
+                transactions.push(Transaction {
+                    time: rec.get(0).unwrap_or("").to_string(),
+                    price: rec.get(1).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    volume: rec.get(2).and_then(|s| s.parse().ok()).unwrap_or(0),
+                    num: rec.get(3).and_then(|s| s.parse().ok()).unwrap_or(0),
+                    amount: rec.get(4).and_then(|s| s.parse().ok()).unwrap_or(0.0),
+                    direction: rec
+                        .get(5)
+                        .and_then(|s| s.parse().ok())
+                        .unwrap_or(Direction::Neutral as i32),
+                });
             }
             transactions
         }

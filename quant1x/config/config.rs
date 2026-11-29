@@ -259,21 +259,17 @@ pub fn get_minute_bar_config() -> MinuteKLineConfig {
     // pick the first entry instead of panicking or disabling by default.
     // Try to read typed `data` section from core config map (if present)
     let cmap = crate::core::get_config_map();
-    if let Some(data_val) = cmap.get("data") {
-        if let Ok(typed) = serde_yaml::from_value::<DataSection>(data_val.clone()) {
-            if let Some(kmap) = typed.cache.and_then(|c| c.kline) {
-                if !kmap.is_empty() {
-                    if kmap.len() > 1 {
-                        log::warn!(
-                            "typed config: multiple kline entries found, selecting the first one"
-                        );
-                    }
-                    if let Some((k, v)) = kmap.into_iter().next() {
-                        cfg.frequency = k;
-                        cfg.enabled = v;
-                    }
-                }
-            }
+    if let Some(data_val) = cmap.get("data")
+        && let Ok(typed) = serde_yaml::from_value::<DataSection>(data_val.clone())
+        && let Some(kmap) = typed.cache.and_then(|c| c.kline)
+        && !kmap.is_empty()
+    {
+        if kmap.len() > 1 {
+            log::warn!("typed config: multiple kline entries found, selecting the first one");
+        }
+        if let Some((k, v)) = kmap.into_iter().next() {
+            cfg.frequency = k;
+            cfg.enabled = v;
         }
     }
     // parse minutes from frequency using pandas::parse_frequency (implemented in pandas module)
@@ -305,24 +301,23 @@ pub fn get_concurrency_for(key: &str) -> usize {
     // Read from typed config parsed at startup (TYPED_CONFIG). If not present
     // or no matching key, fall back to detected parallelism.
     // Try typed config `data.concurrency` from core config map
-    if let Some(data_val) = crate::core::get_config_map().get("data") {
-        if let Ok(typed) = serde_yaml::from_value::<DataSection>(data_val.clone()) {
-            if let Some(map) = typed.concurrency {
-                if let Some(v) = map.get(key) {
-                    let mut result = std::cmp::min(*v as usize, 8);
-                    if let Some(max) = crate::contrib::data::tdx::client::pool_max_connections() {
-                        result = std::cmp::min(result, max);
-                    }
-                    return result;
-                }
-                if let Some(v) = map.get("default") {
-                    let mut result = std::cmp::min(*v as usize, 8);
-                    if let Some(max) = crate::contrib::data::tdx::client::pool_max_connections() {
-                        result = std::cmp::min(result, max);
-                    }
-                    return result;
-                }
+    if let Some(data_val) = crate::core::get_config_map().get("data")
+        && let Ok(typed) = serde_yaml::from_value::<DataSection>(data_val.clone())
+        && let Some(map) = typed.concurrency
+    {
+        if let Some(v) = map.get(key) {
+            let mut result = std::cmp::min(*v, 8);
+            if let Some(max) = crate::contrib::data::tdx::client::pool_max_connections() {
+                result = std::cmp::min(result, max);
             }
+            return result;
+        }
+        if let Some(v) = map.get("default") {
+            let mut result = std::cmp::min(*v, 8);
+            if let Some(max) = crate::contrib::data::tdx::client::pool_max_connections() {
+                result = std::cmp::min(result, max);
+            }
+            return result;
         }
     }
 

@@ -54,3 +54,9 @@ impl HeartbeatContext {
         }
     }
 }
+
+impl Default for HeartbeatContext {
+    fn default() -> Self {
+        Self::new()
+    }
+}

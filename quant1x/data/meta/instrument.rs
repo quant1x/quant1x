@@ -107,30 +107,36 @@ impl InstrumentType {
     }
 
     /// 转换为字符串表示
-    pub fn to_string(self) -> String {
+    pub fn as_str(self) -> &'static str {
         match self {
-            Self::INDEX => "index".to_string(),
-            Self::STOCK => "stock".to_string(),
-            Self::FUND => "fund".to_string(),
-            Self::BOND => "bond".to_string(),
-            Self::FOREX => "forex".to_string(),
-            Self::COMMODITY => "commodity".to_string(),
-            Self::FUTURE => "future".to_string(),
-            Self::OPTION => "option".to_string(),
-            Self::WARRANT => "warrant".to_string(),
-            Self::MACRO => "macro".to_string(),
-            Self::ETF => "etf".to_string(),
-            Self::LOF => "lof".to_string(),
-            Self::BSTOCK => "bstock".to_string(),
-            Self::HSTOCK => "hstock".to_string(),
-            Self::IPO => "ipo".to_string(),
-            Self::CHINEXT_MARKET => "chinext".to_string(),
-            Self::STAR_MARKET => "star".to_string(),
-            Self::GEM_MARKET => "gem".to_string(),
-            Self::SECTOR => "sector".to_string(),
-            Self::NEEQ => "neeq".to_string(),
-            _ => "unknown".to_string(),
+            Self::INDEX => "index",
+            Self::STOCK => "stock",
+            Self::FUND => "fund",
+            Self::BOND => "bond",
+            Self::FOREX => "forex",
+            Self::COMMODITY => "commodity",
+            Self::FUTURE => "future",
+            Self::OPTION => "option",
+            Self::WARRANT => "warrant",
+            Self::MACRO => "macro",
+            Self::ETF => "etf",
+            Self::LOF => "lof",
+            Self::BSTOCK => "bstock",
+            Self::HSTOCK => "hstock",
+            Self::IPO => "ipo",
+            Self::CHINEXT_MARKET => "chinext",
+            Self::STAR_MARKET => "star",
+            Self::GEM_MARKET => "gem",
+            Self::SECTOR => "sector",
+            Self::NEEQ => "neeq",
+            _ => "unknown",
         }
+    }
+}
+
+impl std::fmt::Display for InstrumentType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
     }
 }
 

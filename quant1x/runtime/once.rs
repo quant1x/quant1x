@@ -66,7 +66,7 @@ impl RollingOnce {
                             .and_then(|d| d.with_second(0))
                             .unwrap_or(now);
                         if next <= now {
-                            next = next + chrono::Duration::days(1);
+                            next += chrono::Duration::days(1);
                         }
                         let dur = next.signed_duration_since(now);
                         let secs = dur.num_seconds();

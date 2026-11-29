@@ -1435,11 +1435,11 @@ pub fn extension_server_list2() -> Vec<ServerInfo> {
 fn cache_filename() -> Option<PathBuf> {
     let meta = get_meta_path();
     let mut p = PathBuf::from(&meta);
-    if !p.exists() {
-        if let Err(e) = fs::create_dir_all(&p) {
-            log::warn!("failed to create meta dir {:?}: {}", p, e);
-            return None;
-        }
+    if !p.exists()
+        && let Err(e) = fs::create_dir_all(&p)
+    {
+        log::warn!("failed to create meta dir {:?}: {}", p, e);
+        return None;
     }
     p.push(CACHE_FILENAME);
     Some(p)
@@ -1488,10 +1488,10 @@ pub fn load_cached_servers(key: &str) -> Vec<ServerInfo> {
     }
 
     // Fallback: parse as legacy Vec<ServerInfo> format
-    if let Ok(legacy) = serde_yaml::from_str::<Vec<ServerInfo>>(&content) {
-        if key == "standard" {
-            return legacy;
-        }
+    if let Ok(legacy) = serde_yaml::from_str::<Vec<ServerInfo>>(&content)
+        && key == "standard"
+    {
+        return legacy;
     }
 
     Vec::new()
@@ -1522,7 +1522,7 @@ fn try_probe_one(candidate: &ServerInfo, connect_timeout_ms: i32) -> Option<Serv
     let start = Instant::now();
 
     // Resolve address
-    let sock_addr = match (&addr_str[..]).to_socket_addrs() {
+    let sock_addr = match addr_str[..].to_socket_addrs() {
         Ok(mut addrs) => match addrs.next() {
             Some(a) => a,
             None => {
@@ -1572,21 +1572,15 @@ fn try_probe_one(candidate: &ServerInfo, connect_timeout_ms: i32) -> Option<Serv
     let handshake_result = (|| -> std::io::Result<()> {
         let mut req1 = crate::contrib::data::tdx::level1::std::StdLoginContext::new();
         crate::contrib::data::tdx::protocol::transact_message_sync(&mut std_stream, &mut req1)
-            .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+            .map_err(|e| std::io::Error::other(e.to_string()))?;
         if req1.info.trim().is_empty() {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::Other,
-                "StdLoginContext response empty",
-            ));
+            return Err(std::io::Error::other("StdLoginContext response empty"));
         }
         let mut req2 = crate::contrib::data::tdx::level1::std::UpgradeTipContext::new();
         crate::contrib::data::tdx::protocol::transact_message_sync(&mut std_stream, &mut req2)
-            .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+            .map_err(|e| std::io::Error::other(e.to_string()))?;
         if req2.info.trim().is_empty() {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::Other,
-                "UpgradeTipContext response empty",
-            ));
+            return Err(std::io::Error::other("UpgradeTipContext response empty"));
         }
         Ok(())
     })();
@@ -1709,7 +1703,7 @@ fn detect_extension_servers(
         Ok(nthreads) => std::cmp::min(nthreads.get(), n),
         Err(_) => std::cmp::min(4, n),
     };
-    let servers_per_thread = (n + num_threads - 1) / num_threads;
+    let servers_per_thread = n.div_ceil(num_threads);
 
     let mut handles = Vec::new();
     for i in 0..num_threads {
@@ -1778,7 +1772,7 @@ fn try_probe_extension_one(candidate: &ServerInfo, connect_timeout_ms: i32) -> O
     let start = Instant::now();
 
     // Resolve address
-    let sock_addr = match (&addr_str[..]).to_socket_addrs() {
+    let sock_addr = match addr_str[..].to_socket_addrs() {
         Ok(mut addrs) => match addrs.next() {
             Some(a) => a,
             None => {
@@ -1828,10 +1822,9 @@ fn try_probe_extension_one(candidate: &ServerInfo, connect_timeout_ms: i32) -> O
     let handshake_result = (|| -> std::io::Result<()> {
         let mut req = crate::contrib::data::tdx::level1::ext::ExtSynchronizeRequest::new();
         crate::contrib::data::tdx::protocol::transact_message_sync(&mut std_stream, &mut req)
-            .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+            .map_err(|e| std::io::Error::other(e.to_string()))?;
         if !req.success {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::Other,
+            return Err(std::io::Error::other(
                 "ExtSynchronize failed (success=false)",
             ));
         }
@@ -1888,7 +1881,7 @@ fn detect_servers(
         Ok(nthreads) => std::cmp::min(nthreads.get(), n),
         Err(_) => std::cmp::min(4, n),
     };
-    let servers_per_thread = (n + num_threads - 1) / num_threads;
+    let servers_per_thread = n.div_ceil(num_threads);
 
     let mut handles = Vec::new();
     for i in 0..num_threads {

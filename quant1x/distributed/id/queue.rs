@@ -90,6 +90,11 @@ impl Queue {
         self.inner.len()
     }
 
+    /// 队列是否为空 (近似值)
+    pub fn is_empty(&self) -> bool {
+        self.inner.is_empty()
+    }
+
     /// 队列容量 (2 的幂)
     pub fn cap(&self) -> usize {
         self.inner.cap()

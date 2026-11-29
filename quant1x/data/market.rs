@@ -221,22 +221,22 @@ pub fn detect_symbol(input_str: &str) -> Instrument {
 
         let cr = match_rule(&ticker, &rules);
         if cr.instrument_type != InstrumentType::UNKNOWN {
-            return Instrument {
+            Instrument {
                 exchange: cr.exchange,
                 instrument_type: cr.instrument_type,
                 ticker,
                 ..Default::default()
-            };
+            }
         } else {
-            return Instrument::unknown();
+            Instrument::unknown()
         }
     } else {
-        return Instrument {
+        Instrument {
             exchange,
             instrument_type: typ,
             ticker,
             ..Default::default()
-        };
+        }
     }
 }
 

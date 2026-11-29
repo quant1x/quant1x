@@ -239,6 +239,12 @@ impl BinaryStream {
     }
 }
 
+impl Default for BinaryStream {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -254,8 +260,8 @@ mod tests {
         s.push_u32(4000000000);
         s.push_i64(-900000000000);
         s.push_u64(9000000000000);
-        s.push_f32(3.14);
-        s.push_f64(-2.71828);
+        s.push_f32(std::f32::consts::PI);
+        s.push_f64(-std::f64::consts::E);
 
         s.seek(0);
         assert_eq!(s.get_i8().unwrap(), -5);
@@ -267,9 +273,9 @@ mod tests {
         assert_eq!(s.get_i64().unwrap(), -900000000000);
         assert_eq!(s.get_u64().unwrap(), 9000000000000);
         let f = s.get_f32().unwrap();
-        assert!((f - 3.14).abs() < 1e-6);
+        assert!((f - std::f32::consts::PI).abs() < 1e-6);
         let d = s.get_f64().unwrap();
-        assert!((d + 2.71828).abs() < 1e-12);
+        assert!((d + std::f64::consts::E).abs() < 1e-12);
     }
 
     #[test]

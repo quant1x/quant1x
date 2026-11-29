@@ -20,11 +20,12 @@
 // 而 pop 在队列空时会退避到 sleep(50us); 下一轮开始时必须先等这些睡眠中的消费者
 // 被唤醒, 该延迟远大于线程创建开销. 因此保留每轮创建线程的结构.
 
+use std::hint::black_box;
 use std::sync::Arc;
 use std::thread;
 use std::time::Instant;
 
-use criterion::{Criterion, Throughput, black_box, criterion_group, criterion_main};
+use criterion::{Criterion, Throughput, criterion_group, criterion_main};
 
 use quant1x::runtime::ringbuffer::Queue as VQueue;
 
@@ -71,13 +72,10 @@ fn run_round(capacity: usize) -> i64 {
     for _ in 0..NUM_CONSUMERS {
         let queue = queue.clone();
         consumers.push(thread::spawn(move || {
+            // pop 仅在队列关闭且为空时返回 Err
             let mut local: i64 = 0;
-            loop {
-                match queue.pop() {
-                    Ok(_) => local += 1,
-                    // pop 仅在队列关闭且为空时返回 Err
-                    Err(_) => break,
-                }
+            while queue.pop().is_ok() {
+                local += 1;
             }
             local
         }));
