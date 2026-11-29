@@ -233,8 +233,6 @@ if (MSVC_VERSION GREATER_EQUAL 1920)  # VS2019+
             /Zc:threadSafeInit-   # 禁用线程安全初始化（测试编译器bug）
             #/d2:-IncrementalLink  # 增强链接时检查
         )
-        # 确保静态变量在独立段
-        target_link_options(global_compile_options INTERFACE /SECTION:.staticvars,RWS)
     endif ()
 else ()
     # 通用保护方案
