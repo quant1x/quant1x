@@ -3,7 +3,7 @@
 # 固定版本以保证开发、CI 与生产构建的一致性。
 # 安装/切换由 rustup 自动完成：首次执行 cargo 命令时若本地缺失该工具链会自动下载。
 [toolchain]
-# 编译器版本（1.100.0 起完整支持 edition 2024）
+# 编译器版本：本仓基线，Cargo.toml 用 edition 2024 + resolver 3
 channel = "1.100.1"
 # 组件：格式化、静态检查与语言服务器
 # rust-analyzer 必须与编译器同版本：它内置的 proc-macro-srv 要读宏 crate 的 metadata，
