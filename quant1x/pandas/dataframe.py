@@ -30,7 +30,7 @@ class DataFrame:
             self._frame = pd.DataFrame(data)
 
     @classmethod
-    def from_pandas(cls, frame: pd.DataFrame) -> "DataFrame":
+    def from_pandas(cls, frame: pd.DataFrame) -> DataFrame:
         """**从 pandas 构造**: 复制底层数据
 
         :param frame: `pandas.DataFrame`
@@ -52,7 +52,8 @@ class DataFrame:
 
         :return: 形状
         """
-        return tuple(self._frame.shape)
+        rows, columns = self._frame.shape
+        return rows, columns
 
     def __len__(self) -> int:
         """**行数**
@@ -84,7 +85,7 @@ class DataFrame:
         self._frame[name] = pd.Series(array, index=self._frame.index)
         return
 
-    def copy(self) -> "DataFrame":
+    def copy(self) -> DataFrame:
         """**复制**
 
         :return: 独立副本
