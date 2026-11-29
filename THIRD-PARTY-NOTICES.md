@@ -111,37 +111,36 @@ quant1x 本体版权与许可见根 `LICENSE`（版权持有人 Quant1X Team <wa
 <!--RUST_DIRECT_START-->
 | 组件 | 版本 | 许可证 |
 | --- | --- | --- |
-| bytes（dev 依赖，仅测试） | 1.12.1 | MIT |
+| bytes（dev 依赖，仅测试） | 1.12.2 | MIT |
 | chrono | 0.4.45 | MIT OR Apache-2.0 |
 | criterion（dev 依赖，仅测试） | 0.8.2 | Apache-2.0 OR MIT |
 | cron | 0.17.0 | MIT OR Apache-2.0 |
 | csv | 1.4.0 | Unlicense/MIT |
-| ctrlc（dev 依赖，仅测试） | 3.5.2 | MIT/Apache-2.0 |
+| ctrlc（dev 依赖，仅测试） | 3.5.3 | MIT/Apache-2.0 |
 | dirs | 7.0.0 | MIT OR Apache-2.0 |
 | encoding | 0.2.33 | MIT |
-| encoding_rs | 0.8.35 | (Apache-2.0 OR MIT) AND BSD-3-Clause |
+| encoding_rs | 0.8.44 | (Apache-2.0 OR MIT) AND BSD-3-Clause |
 | env_logger | 0.11.12 | MIT OR Apache-2.0 |
-| filetime | 0.2.29 | MIT/Apache-2.0 |
-| flate2 | 1.1.10 | MIT OR Apache-2.0 |
+| flate2 | 1.1.11 | MIT OR Apache-2.0 |
 | hex | 0.4.3 | MIT OR Apache-2.0 |
 | httpdate | 1.0.3 | MIT OR Apache-2.0 |
 | indicatif | 0.18.6 | MIT |
-| libc | 0.2.189 | MIT OR Apache-2.0 |
-| log | 0.4.34 | MIT OR Apache-2.0 |
+| libc | 0.2.191 | MIT OR Apache-2.0 |
+| log | 0.4.35 | MIT OR Apache-2.0 |
 | log4rs | 1.4.0 | MIT OR Apache-2.0 |
-| memmap2 | 0.9.11 | MIT OR Apache-2.0 |
+| memmap2 | 0.9.12 | MIT OR Apache-2.0 |
 | mimalloc | 0.1.52 | MIT |
-| mio | 1.2.3 | MIT |
+| mio | 1.2.5 | MIT |
 | mockito（dev 依赖，仅测试） | 1.7.2 | MIT |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 |
 | reqwest | 0.13.5 | MIT OR Apache-2.0 |
 | serde | 1.0.229 | MIT OR Apache-2.0 |
-| serde_json | 1.0.151 | MIT OR Apache-2.0 |
+| serde_json | 1.0.154 | MIT OR Apache-2.0 |
 | serde_repr（dev 依赖，仅测试） | 0.1.21 | MIT OR Apache-2.0 |
 | serde_yaml | 0.9.34+deprecated | MIT OR Apache-2.0 |
-| signal-hook（dev 依赖，仅测试） | 0.3.18 | Apache-2.0/MIT |
+| signal-hook（dev 依赖，仅测试） | 0.4.6 | MIT OR Apache-2.0 |
 | tempfile | 3.27.0 | MIT OR Apache-2.0 |
-| tokio | 1.53.1 | MIT |
+| tokio | 1.54.1 | MIT |
 | tokio-cron-scheduler（dev 依赖，仅测试） | 0.15.1 | MIT/Apache-2.0 |
 | winapi | 0.3.9 | MIT/Apache-2.0 |
 | zip | 9.9.0 | MIT |
@@ -221,7 +220,7 @@ labs-license-audit rust
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
-| encoding_rs | 0.8.35 | pkg:cargo/encoding_rs@0.8.35 | 75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3 |
+| encoding_rs | 0.8.44 | pkg:cargo/encoding_rs@0.8.44 | 89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5 |
 
 ### (MIT OR Apache-2.0) AND Unicode-3.0（各许可同时适用，同时履行）
 
@@ -306,6 +305,7 @@ labs-license-audit rust
 | uuid | 1.26.0 | pkg:cargo/uuid@1.26.0 | b5772d71c9be8a8a6ac2117d949c5b224c1b72241bb611d9a3012edcf8af7812 |
 | zeroize | 1.9.2 | pkg:cargo/zeroize@1.9.2 | 85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa |
 | zeroize_derive | 1.5.0 | pkg:cargo/zeroize_derive@1.5.0 | 3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328 |
+| multiversion_no_op | 1.0.0 | pkg:cargo/multiversion_no_op@1.0.0 | 743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d |
 
 ### Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT（按 MIT 履行）
 
@@ -316,12 +316,6 @@ labs-license-audit rust
 | wasi | 0.11.1+wasi-snapshot-preview1 | pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1 | ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b |
 | wasip2 | 1.0.4+wasi-0.2.12 | pkg:cargo/wasip2@1.0.4+wasi-0.2.12 | b67efb37e106e55ce722a510d6b5f9c17f083e5fc79afc2badeb12cc313d9487 |
 | wit-bindgen | 0.57.1 | pkg:cargo/wit-bindgen@0.57.1 | 1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e |
-
-### Apache-2.0/MIT（按 MIT 履行）
-
-| 组件 | 版本 | purl | sha256 |
-| --- | --- | --- | --- |
-| signal-hook | 0.3.18 | pkg:cargo/signal-hook@0.3.18 | d881a16cf4426aa584979d30bd82cb33429027e42122b169753d6ef1085ed6e2 |
 
 ### BSD-2-Clause OR Apache-2.0 OR MIT（按 MIT 履行）
 
@@ -406,7 +400,6 @@ labs-license-audit rust
 | alloca | 0.4.0 | pkg:cargo/alloca@0.4.0 | e5a7d05ea6aea7e9e64d25b9156ba2fee3fdd659e34e41063cd2fc7cd020d7f4 |
 | assert-json-diff | 2.0.2 | pkg:cargo/assert-json-diff@2.0.2 | 47e4f2b81832e72834d7518d8487a0396a28cc408186a2e8854c0f98011faf12 |
 | block2 | 0.6.2 | pkg:cargo/block2@0.6.2 | cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5 |
-| bytes | 1.12.1 | pkg:cargo/bytes@1.12.1 | fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04 |
 | cfg_aliases | 0.2.2 | pkg:cargo/cfg_aliases@0.2.2 | f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527 |
 | combine | 4.6.9 | pkg:cargo/combine@4.6.9 | 4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92 |
 | console | 0.16.6 | pkg:cargo/console@0.16.6 | e96a4956774c13c126a8b5af4daa79384f4d826534c95a02d76afb39e2ab64e3 |
@@ -429,7 +422,6 @@ labs-license-audit rust
 | libmimalloc-sys | 0.1.49 | pkg:cargo/libmimalloc-sys@0.1.49 | 6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9 |
 | libredox | 0.1.23 | pkg:cargo/libredox@0.1.23 | 8d8f1ea3f21fd3405dcaf6c9b5c1630af9afc422d9073ea39c5f6d6c772e08ed |
 | mimalloc | 0.1.52 | pkg:cargo/mimalloc@0.1.52 | 2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862 |
-| mio | 1.2.3 | pkg:cargo/mio@1.2.3 | 4b18443e9c262bfe8fa82f51666e2642c53393f7e5c27b3e1aeab922cff5b9d8 |
 | mockito | 1.7.2 | pkg:cargo/mockito@1.7.2 | 90820618712cab19cfc46b274c6c22546a82affcb3c3bdf0f29e3db8e1bb92c0 |
 | nix | 0.31.3 | pkg:cargo/nix@0.31.3 | cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d |
 | objc2 | 0.6.4 | pkg:cargo/objc2@0.6.4 | 3a12a8ed07aefc768292f076dc3ac8c48f3781c8f2d5851dd3d98950e8c5a89f |
@@ -453,7 +445,6 @@ labs-license-audit rust
 | strum | 0.27.2 | pkg:cargo/strum@0.27.2 | af23d6f6c1a224baef9d3f61e287d2761385a5b88fdab4eb4c6f11aeb54c4bcf |
 | strum_macros | 0.27.2 | pkg:cargo/strum_macros@0.27.2 | 7695ce3845ea4b33927c055a39dc438a45b059f7c1b3d91d38d10355fb8cbca7 |
 | synstructure | 0.13.2 | pkg:cargo/synstructure@0.13.2 | 728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2 |
-| tokio | 1.53.1 | pkg:cargo/tokio@1.53.1 | 202caea871b69668250d242070849eb495be178ed697a3e98aebce5bc81a0bed |
 | tokio-macros | 2.7.2 | pkg:cargo/tokio-macros@2.7.2 | 78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e |
 | tokio-util | 0.7.19 | pkg:cargo/tokio-util@0.7.19 | 494815d09bf52b5548659851081238f0ca39ff638363907596da739561c62c52 |
 | tower | 0.5.3 | pkg:cargo/tower@0.5.3 | ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4 |
@@ -472,6 +463,9 @@ labs-license-audit rust
 | winnow | 0.7.15 | pkg:cargo/winnow@0.7.15 | df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945 |
 | zip | 9.9.0 | pkg:cargo/zip@9.9.0 | 07db37dec4a7c468df4723fba4cadb4822d1d0f10dbea367100b6a6881b2a9c9 |
 | zmij | 1.0.23 | pkg:cargo/zmij@1.0.23 | 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b |
+| bytes | 1.12.2 | pkg:cargo/bytes@1.12.2 | 776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c |
+| mio | 1.2.5 | pkg:cargo/mio@1.2.5 | 20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a |
+| tokio | 1.54.1 | pkg:cargo/tokio@1.54.1 | b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3 |
 
 ### MIT OR Apache-2.0（按 MIT 履行）
 
@@ -527,7 +521,6 @@ labs-license-audit rust
 | env_logger | 0.11.12 | pkg:cargo/env_logger@0.11.12 | 82bdfc6e01c305a3ea46ed815b06ac0b379d7c5eac588fa4464048d731c4dcdf |
 | errno | 0.3.14 | pkg:cargo/errno@0.3.14 | 39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb |
 | find-msvc-tools | 0.1.12 | pkg:cargo/find-msvc-tools@0.1.12 | 3e0f1c7c3a72c66fd80abe965175f7523475c0489a87d3ff9d6e8c87d87a9d2d |
-| flate2 | 1.1.10 | pkg:cargo/flate2@1.1.10 | 6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb |
 | form_urlencoded | 1.2.2 | pkg:cargo/form_urlencoded@1.2.2 | cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf |
 | futures-channel | 0.3.34 | pkg:cargo/futures-channel@0.3.34 | b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4 |
 | futures-core | 0.3.34 | pkg:cargo/futures-core@0.3.34 | 92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e |
@@ -560,11 +553,8 @@ labs-license-audit rust
 | jni-sys-macros | 0.4.1 | pkg:cargo/jni-sys-macros@0.4.1 | 38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264 |
 | jobserver | 0.1.35 | pkg:cargo/jobserver@0.1.35 | 1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3 |
 | js-sys | 0.3.105 | pkg:cargo/js-sys@0.3.105 | ce57d20d1ea864ce2ac172ab472d409214f4fd359f0b2a2775abdf522e2af99e |
-| libc | 0.2.189 | pkg:cargo/libc@0.2.189 | 3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2 |
 | lock_api | 0.4.14 | pkg:cargo/lock_api@0.4.14 | 224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965 |
-| log | 0.4.34 | pkg:cargo/log@0.4.34 | f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6 |
 | log4rs | 1.4.0 | pkg:cargo/log4rs@1.4.0 | 3e947bb896e702c711fccc2bf02ab2abb6072910693818d1d6b07ee2b9dfd86c |
-| memmap2 | 0.9.11 | pkg:cargo/memmap2@0.9.11 | d1219ed1b7f229ee7104d281dd01d6802fe28bb6e95d292942c4daacdeb798c0 |
 | mime | 0.3.17 | pkg:cargo/mime@0.3.17 | 6877bb514081ee2a7ff5ef9de3281f14a4dd4bceac4c09388074a6b5df8a139a |
 | num-conv | 0.2.2 | pkg:cargo/num-conv@0.2.2 | 521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441 |
 | num-derive | 0.4.2 | pkg:cargo/num-derive@0.4.2 | ed3955f1a9c7c0c15e092f9c887db08b1fc683305fdf6eb6684f22555355e202 |
@@ -606,7 +596,6 @@ labs-license-audit rust
 | serde | 1.0.229 | pkg:cargo/serde@1.0.229 | 4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba |
 | serde_core | 1.0.229 | pkg:cargo/serde_core@1.0.229 | 67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48 |
 | serde_derive | 1.0.229 | pkg:cargo/serde_derive@1.0.229 | e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348 |
-| serde_json | 1.0.151 | pkg:cargo/serde_json@1.0.151 | c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14 |
 | serde_repr | 0.1.21 | pkg:cargo/serde_repr@0.1.21 | 8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906 |
 | serde_yaml | 0.9.34+deprecated | pkg:cargo/serde_yaml@0.9.34+deprecated | 6a8b1a1a2ebf674015cc02edccce75287f1a0130d394307b36743c2f5d504b47 |
 | sha1 | 0.11.0 | pkg:cargo/sha1@0.11.0 | aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214 |
@@ -658,6 +647,12 @@ labs-license-audit rust
 | windows_x86_64_gnu | 0.52.6 | pkg:cargo/windows_x86_64_gnu@0.52.6 | 147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78 |
 | windows_x86_64_gnullvm | 0.52.6 | pkg:cargo/windows_x86_64_gnullvm@0.52.6 | 24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d |
 | windows_x86_64_msvc | 0.52.6 | pkg:cargo/windows_x86_64_msvc@0.52.6 | 589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec |
+| flate2 | 1.1.11 | pkg:cargo/flate2@1.1.11 | 626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4 |
+| libc | 0.2.191 | pkg:cargo/libc@0.2.191 | 65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a |
+| log | 0.4.35 | pkg:cargo/log@0.4.35 | 5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c |
+| memmap2 | 0.9.12 | pkg:cargo/memmap2@0.9.12 | 6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157 |
+| serde_json | 1.0.154 | pkg:cargo/serde_json@1.0.154 | e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6 |
+| signal-hook | 0.4.6 | pkg:cargo/signal-hook@0.4.6 | 49f7447afd772ca79ad17ae0a3972a6b0df0cb4b80990fd82707593e9e012a74 |
 
 ### MIT OR Apache-2.0 OR LGPL-2.1-or-later（按 MIT 履行）
 
@@ -681,9 +676,7 @@ labs-license-audit rust
 
 | 组件 | 版本 | purl | sha256 |
 | --- | --- | --- | --- |
-| ctrlc | 3.5.2 | pkg:cargo/ctrlc@3.5.2 | e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162 |
 | destructure_traitobject | 0.2.0 | pkg:cargo/destructure_traitobject@0.2.0 | 3c877555693c14d2f84191cfd3ad8582790fc52b5e2274b40b59cf5f5cea25c7 |
-| filetime | 0.2.29 | pkg:cargo/filetime@0.2.29 | 5c287a33c7f0a620c38e641e7f60827713987b3c0f26e8ddc9462cc69cf75759 |
 | ident_case | 1.0.1 | pkg:cargo/ident_case@1.0.1 | b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39 |
 | log-mdc | 0.1.0 | pkg:cargo/log-mdc@0.1.0 | a94d21414c1f4a51209ad204c1776a3d0765002c76c6abcb602a6f09f1e881c7 |
 | page_size | 0.6.0 | pkg:cargo/page_size@0.6.0 | 30d5b2194ed13191c1999ae0704b7839fb18384fa22e49b57eeaa97d79ce40da |
@@ -692,6 +685,8 @@ labs-license-audit rust
 | winapi | 0.3.9 | pkg:cargo/winapi@0.3.9 | 5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419 |
 | winapi-i686-pc-windows-gnu | 0.4.0 | pkg:cargo/winapi-i686-pc-windows-gnu@0.4.0 | ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6 |
 | winapi-x86_64-pc-windows-gnu | 0.4.0 | pkg:cargo/winapi-x86_64-pc-windows-gnu@0.4.0 | 712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f |
+| core_detect | 1.0.0 | pkg:cargo/core_detect@1.0.0 | 7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48 |
+| ctrlc | 3.5.3 | pkg:cargo/ctrlc@3.5.3 | 11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62 |
 
 ### MPL-2.0（单一许可，按 MPL-2.0 履行）
 

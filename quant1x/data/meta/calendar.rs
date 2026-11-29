@@ -7,7 +7,6 @@ use crate::meta::Timestamp;
 use crate::runtime::RollingOnce;
 use chrono::Local;
 use csv;
-use filetime::FileTime;
 use httpdate::parse_http_date;
 use once_cell::sync::Lazy;
 use std::fs::File;
@@ -167,19 +166,10 @@ fn download_and_cache_calendar_url(
         && let Ok(lm_str) = lm.to_str()
         && let Ok(parsed) = parse_http_date(lm_str)
     {
-        // parsed is a SystemTime (UTC). Convert to unix seconds/nanos and
-        // build FileTime with from_unix_time to avoid any local-timezone
-        // interpretation when setting file times on Windows.
-        if let Ok(dur) = parsed.duration_since(UNIX_EPOCH) {
-            let secs = dur.as_secs() as i64;
-            let nsec = dur.subsec_nanos();
-            let ft = FileTime::from_unix_time(secs, nsec);
-            filetime::set_file_mtime(path, ft).ok();
-        } else {
-            // fallback to from_system_time if duration calculation fails
-            let ft = FileTime::from_system_time(parsed);
-            filetime::set_file_mtime(path, ft).ok();
-        }
+        // parsed is an absolute instant; std::fs stores it as-is, with no
+        // local-timezone interpretation on any platform.
+        let times = std::fs::FileTimes::new().set_modified(parsed);
+        f.set_times(times).ok();
     }
 
     // Insert known missing date if not present (parity with C++ calendarMissingDate)
@@ -461,15 +451,8 @@ mod tests {
             let mut f = File::create(path)?;
             f.write_all(text.as_bytes())?;
             if let Some(st) = last_modified {
-                if let Ok(dur) = st.duration_since(UNIX_EPOCH) {
-                    let secs = dur.as_secs() as i64;
-                    let nsec = dur.subsec_nanos();
-                    let ft = FileTime::from_unix_time(secs, nsec);
-                    filetime::set_file_mtime(path, ft).ok();
-                } else {
-                    let ft = FileTime::from_system_time(st);
-                    filetime::set_file_mtime(path, ft).ok();
-                }
+                let times = std::fs::FileTimes::new().set_modified(st);
+                f.set_times(times).ok();
             }
             return Ok(());
         }
@@ -498,8 +481,8 @@ mod tests {
         }
 
         if let Some(st) = last_modified {
-            let ft = FileTime::from_system_time(st);
-            filetime::set_file_mtime(path, ft).ok();
+            let times = std::fs::FileTimes::new().set_modified(st);
+            f.set_times(times).ok();
         }
 
         Ok(())

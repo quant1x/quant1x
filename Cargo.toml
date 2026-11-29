@@ -49,7 +49,6 @@ dirs = "7.0"
 log = "0.4"
 # TLS 走 reqwest 默认的 default-tls（rustls），无需额外开启 TLS feature
 reqwest = { version = "0.13", features = ["blocking", "json", "query"] }
-filetime = "0.2"
 httpdate = "1.0"
 tempfile = "3"
 indicatif = "0.18"
@@ -74,7 +73,7 @@ criterion = "0.8"
 # keep dependencies minimal for now; remove tokio/cron/uuid/futures that were
 # temporarily added during an attempt to integrate tokio-cron-scheduler.
 bytes = "1.11"
-signal-hook = "0.3"
+signal-hook = "0.4"
 ctrlc = "3.4"
 tokio-cron-scheduler = "0.15"
 serde_repr = "0.1.20"
