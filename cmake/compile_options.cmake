@@ -350,24 +350,19 @@ endif ()
 # 工程瘦身
 # -----------------------------------------------------------------------------
 if (CMAKE_BUILD_TYPE STREQUAL "Release")
-    # 检查是否支持LTO
-    if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-        # GCC 和 Clang 通常使用 -flto
-        set(LTO_FLAG "-flto")
-    elseif (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-        # MSVC 使用 /GL 和 /LTCG
-        set(LTO_FLAG "/GL")
-    endif ()
-
-    if (LTO_FLAG)
-        include(CheckCXXCompilerFlag)
-        check_cxx_compiler_flag(${LTO_FLAG} HAS_LTO)
-        if (HAS_LTO)
-            message(STATUS "Compiler supports LTO")
-            target_compile_options(global_compile_options INTERFACE ${LTO_FLAG})
-        else ()
-            message(WARNING "Compiler does not support LTO")
-        endif ()
+    # 链接期代码生成 (LTO): 交由 CMake 的 IPO 机制配对下发编译侧与链接侧旗标
+    # (MSVC: /GL + /LTCG; GCC/Clang: -flto). 只给编译侧会让 link.exe 丢弃首遍链接、
+    # 带 /LTCG 重启, 多花一倍链接时间, 故不手写单侧旗标.
+    include(CheckIPOSupported)
+    check_ipo_supported(RESULT HAS_IPO OUTPUT IPO_ERROR)
+    if (HAS_IPO)
+        # 按配置开: 多配置生成器(VS)下 Debug 不参与 LTO, 优化配置全部开启
+        foreach (_ipo_config RELEASE MINSIZEREL RELWITHDEBINFO)
+            set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_${_ipo_config} ON)
+        endforeach ()
+        message(STATUS "IPO/LTO enabled for Release configs (flags issued by CMake)")
+    else ()
+        message(STATUS "IPO/LTO not supported: ${IPO_ERROR}")
     endif ()
 
     # 检测 C 编译器是否支持 --gc-sections, 需要配合 -ffunction-sections和 -fdata-sections编译选项才能发挥最大效果
