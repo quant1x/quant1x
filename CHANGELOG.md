@@ -3,6 +3,125 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-01
+### Changed
+- chore[rust]：工具链升到 1.100.1、依赖升到最新主版本并清零 fmt/clippy 告警
+  - rust-toolchain.toml 的 channel 由 1.100.0 改为 1.100.1，README / BUILDING / CONTRIBUTING 的 Rust 基线同步
+  - 直接依赖升到最新主版本：zip 0.6→9.9、reqwest 0.11→0.13、dirs 4.0→7.0、env_logger 0.10→0.11、
+    indicatif 0.17→0.18、cron 0.12→0.17、mio 0.8→1.2、log4rs 1.3→1.4、
+    criterion 0.5→0.8 与 tokio-cron-scheduler 0.9→0.15（dev）
+  - reqwest 0.13 的 feature 面变化：显式开启 blocking/json/query，TLS 由默认 default-tls（rustls）提供
+  - Cargo.lock 全量重锁：TLS 栈由 native-tls/openssl 换成 rustls 0.23 + aws-lc-rs，传递依赖整体上行
+  - benches/vyukov_bench.rs 改用 std::hint::black_box（criterion::black_box 已废弃）
+  - 修复 rustfmt 漂移（pandas/series.rs 的 argmin / argmax），cargo fmt -- --check 归零
+  - 清零 clippy 259 条告警：机器可修项经 clippy --fix 落地，其余手改——formula 的 barssincen 改窗口遍历、
+    filter 改切片填充，sina 解码器索引循环改正向迭代，Default 后赋值改结构体更新语法，
+    tdx 协议头与 InstrumentType / CumulativeAdjustment 的 inherent to_string 改 impl Display，
+    share_holder 合并同体分支，tdx client 改用 clamp，finance_info / security_quote 改 copy_from_slice
+  - 10 处改为定向 allow（改动即破坏公开 API 或跨语言命名）：ringbuffer 的 4 个 Result<_, ()> 方法、
+    3 处 module_inception、2 处 from_str 的 should_implement_trait、Exchange 的 inherent to_string
+    （输出调试形态，与只输出 code 的 Display 不同）
+  - THIRD-PARTY-NOTICES.md 的 Rust 两段与 third_party/licenses/rust/ 由 labs-license-audit rust 刷新，
+    归档计数更新为 python 24 + rust 364 = 388 个组件目录
+
+  验证：
+  - cargo build --all-targets（无 warning）；cargo build --release --bin q1x
+  - cargo test（236 lib 用例 + 全部集成用例通过）；cargo test --features vyukov
+  - cargo clippy --all-targets -- -D warnings 与 cargo fmt -- --check 均 exit 0
+  - tests/formula_parity.rs 的 80 行 barssincen / filter 对拍用例通过
+  - labs-license-audit rust 退出码 0，无 THIRD-PARTY-TODO.md
+
+  工单：#43
+- fix[python]：DataFrame.shape 返回类型收敛为二元组并去掉注解引号
+  - shape 原先 tuple(self._frame.shape) 被推导为 tuple[int, ...]，与声明的 tuple[int, int] 不符；
+    改为解包后返回 rows, columns
+  - from_pandas / copy 的 "DataFrame" 去掉引号：文件已启用 from __future__ import annotations（ruff UP037）
+
+  验证：
+  - ruff check 与 ruff format --check 通过，Pylance / Ruff 诊断归零
+  - DataFrame(pd.DataFrame({'a': [1, 2], 'b': [3, 4]})).shape 返回 (2, 2)，元素类型为 int
+
+  工单：#44
+- fix[cmake]：-Os 检测不再把 MSVC 的主动排除报成不支持
+  - 原条件 HAS_OS_FLAG_C AND HAS_OS_FLAG_CXX AND NOT MSVC 把 MSVC 主动排除
+    （/Os 属 /O 组、与 /O2 互斥，会覆盖后者）写进了 else，配置期误报
+    "Compiler does not support -Os optimization"
+  - 拆出 MSVC 分支并输出跳过原因；真正不支持 -Os 的编译器由 WARNING 降为 STATUS
+    （-Os 属可选瘦身项，不支持不算问题）
+
+  验证：cmake -S . -B build-msvc 输出 -- MSVC /O group is mutually exclusive, skipping -Os，
+  无 CMake Warning，Configuring done / Generating done 正常
+
+  工单：#44
+- fix[cmake]：LTO 改用 CMake IPO，编译侧与链接侧旗标成对下发
+  - 「工程瘦身」段不再手写 -flto / /GL 塞进 INTERFACE_COMPILE_OPTIONS，改用
+    INTERPROCEDURAL_OPTIMIZATION: MSVC 由 CMake 下发 /GL + /LTCG，GCC/Clang 下发 -flto
+  - 按配置开启 RELEASE / MINSIZEREL / RELWITHDEBINFO：本仓是 VS 多配置生成器，
+    原先 CMAKE_BUILD_TYPE 闸门对 Debug 同样成立，等于 /GL 也压给了 Debug
+  - 能力检测改用 check_ipo_supported()，不支持时输出 STATUS 而非中断配置
+
+  验证：
+  - cmake -S . -B build-msvc 输出 -- IPO/LTO enabled for Release configs (flags issued by CMake)，无 CMake Warning
+  - quant1x.vcxproj 的 WholeProgramOptimization 仅出现在 Release|x64
+  - msbuild 单 TU 编译命令行含 /O2 /Ob2 /GL
+  - temp 最小工程（同 VS 生成器 + IPO）链接命令为 /LTCG:incremental，构建输出无
+    「正在使用 /LTCG 重新启动链接」提示
+
+  工单：#45
+- fix[cmake]：删除指向不存在节的 /SECTION:.staticvars，消除 LNK4039
+  - /SECTION 只改已存在节的属性, 不会创建节; 全仓无 #pragma section / __declspec(allocate)
+    落在 .staticvars, MSVC 也无 -fdata-sections 的对等开关, 该节从来不存在,
+    每次链接都报 LNK4039 并被忽略
+  - 删除该 target_link_options 及其注释, 同段内 /volatile:iso、/Zc:threadSafeInit- 保持不变
+
+  验证：
+  - cmake -S . -B build-msvc 无 CMake Warning, Configuring done / Generating done 正常
+  - 生成的 build-msvc/*.vcxproj（含 benches/）中 staticvars 出现次数为 0
+
+  工单：#46
+- fix[cpp]：Meson 补齐头文件安装、平台 daemon 源与版本号来源
+  - 新增 quant1x_headers(205 个 .h/.hpp) 与 install_headers(..., preserve_path: true),
+    装到 <includedir>/quant1x/<原目录结构>, 与 CMake 的 install(DIRECTORY ... FILES_MATCHING
+    PATTERN *.h *.hpp *.inl) 对齐; .py/.go/.rs/.pyc 等一律不装
+  - 平台条件源补齐 darwin -> daemon_macosx.cpp、linux -> daemon_systemd.cpp,
+    与 CMake 的 WIN32/APPLE/UNIX 三分支一致
+  - 版本号改为工具读取: project(version:) 内 run_command('git', 'describe --tags --abbrev=0')
+    去掉前缀 v, PROJECT_VERSION_MAJOR/MINOR/PATCH 由它拆分派生, 不再有第二处字面量;
+    无 tag 时退化为 0.0.0 且不越界
+
+  验证：
+  - meson setup build-meson --native-file build-meson/conan_meson_native.ini
+    （VS 开发环境）-> Project version: 0.9.0，26 个目标，无 ERROR/WARNING
+  - meson install --dry-run -C build-meson -> include/quant1x* 条目 205 条，子目录结构保留
+  - build-meson/build-info.h -> VERSION_STRING "0.9.0" / MAJOR 0 / MINOR 9 / PATCH 0
+  - 空仓库（无 tag）探针 -> version 为空、_parts 长度 0、三个宏落 0，无数组越界
+
+  工单：#47
+- chore[multi]：按审计输出刷新第三方声明并订正 LICENSE 版权人
+  - 删除后由 panshi.tool.license.audit 从骨架全量重建 THIRD-PARTY-NOTICES.md，重跑结果与删除前字节一致
+  - C++ 段 xtensor 对齐 conanfile.py 声明的 0.27.2，补全版权行，归档换成 third_party/licenses/cpp/xtensor-0.27.2/LICENSE 并删除 0.27.1
+  - 声明措辞收敛：品牌统一小写 quant1x，许可证归档改按语言通配 third_party/licenses/<lang>/
+  - LICENSE 版权人订正为 Quant1X Team <wangfengxy@sina.cn>
+  - 验证：全语言重跑幂等、无 THIRD-PARTY-TODO.md；表格与声明面逐项相符（python 24/24、cpp 30 = 27 直接 + 3 传递、rust 直接 34、go 29 与 go list -deps -test 一致、java 2）；归档无缺失无孤儿；panshi audit_test.py 97 passed
+  工单：#48
+- fix[rust]: 调整工具链配置的注释
+- chore[rust]：依赖升到最新版本并改用标准库写文件时间
+  - cargo outdated 清单逐项前移：bytes / ctrlc / encoding_rs / flate2 / libc / log /
+    memmap2 / mio / serde_json / tokio 取最新补丁版；signal-hook 跨主版本
+    0.3 → 0.4，Cargo.toml 约束同步改为 "0.4"
+  - filetime 0.2.30 把写时间接口全部标记弃用（改用 std::fs::FileTimes），
+    calendar.rs 三处写 mtime（生产一处、用例辅助函数两处）改为对已打开的 File
+    调 set_times，SystemTime 为绝对时刻、按原样写入，不涉及本地时区解释；
+    该直接依赖随之无调用点，从 Cargo.toml 删除
+  - 重跑 labs-license-audit rust 刷新 THIRD-PARTY-NOTICES.md 的 Rust 直接依赖表
+    与闭包区段，并重排 third_party/licenses/rust 归档（旧版本目录清理，新增闭包
+    core_detect / multiversion_no_op 归档），无 THIRD-PARTY-TODO.md 待办
+  - 验证：cargo build --bin q1x；cargo test（全 ok，14 ignored 为既有）；
+    cargo clippy --all-targets（0 告警）；cargo fmt --check；
+    cargo outdated --workspace（All dependencies are up to date）；
+    labs-license-audit rust（退出码 0）
+- release version 0.9.1
+
 ## [0.9.0] - 2026-11-28
 ### Changed
 - fix[cpp]：修复 csv2 引号字段解析并补 Conan 回归用例
@@ -3895,7 +4014,8 @@ All notable changes to this project will be documented in this file.
 - 链接 python win64版本的简易交易客户端
 
 
-[Unreleased]: https://codeberg.org/quant1x/quant1x/compare/v0.9.0...HEAD
+[Unreleased]: https://codeberg.org/quant1x/quant1x/compare/v0.9.1...HEAD
+[0.9.1]: https://codeberg.org/quant1x/quant1x/compare/v0.9.0...v0.9.1
 [0.9.0]: https://codeberg.org/quant1x/quant1x/compare/v0.8.19...v0.9.0
 [0.8.19]: https://codeberg.org/quant1x/quant1x/compare/v0.8.18...v0.8.19
 [0.8.18]: https://codeberg.org/quant1x/quant1x/compare/v0.8.17...v0.8.18
