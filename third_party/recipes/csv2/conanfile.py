@@ -1,7 +1,10 @@
-from conan import ConanFile
+import os
+from typing import cast
+
 from conan.errors import ConanException
 from conan.tools.files import copy, get, load, replace_in_file
-import os
+
+from conan import ConanFile
 
 # csv2 v0.2 的 read_value 只折叠字段内部的 ""，不去掉字段最外层的一对引号，
 # 导致 `"a,b"`、`"a""b"` 这类值原样带回引号。这里在打包时定点修复：
@@ -68,16 +71,19 @@ class Csv2Conan(ConanFile):
     no_copy_source = True
 
     def source(self):
-        get(self, **self.conan_data["sources"][self.version], strip_root=True)
+        conan_data = self.conan_data
+        if conan_data is None:
+            raise ConanException("csv2 的 conandata.yml 没有 sources 定义")
+        get(self, **conan_data["sources"][self.version], strip_root=True)
 
     def _patched_include(self) -> str:
-        return os.path.join(self.build_folder, "include")
+        return os.path.join(cast(str, self.build_folder), "include")
 
     def build(self):
         # 不修改 source 缓存：复制到 build 目录后再打补丁
-        copy(self, "*.hpp", src=os.path.join(self.source_folder, "include"),
+        copy(self, "*.hpp", src=os.path.join(cast(str, self.source_folder), "include"),
              dst=self._patched_include())
-        copy(self, "LICENSE*", src=self.source_folder, dst=self.build_folder)
+        copy(self, "LICENSE*", src=cast(str, self.source_folder), dst=cast(str, self.build_folder))
 
         reader = os.path.join(self._patched_include(), "csv2", "reader.hpp")
         content = load(self, reader)
@@ -89,10 +95,11 @@ class Csv2Conan(ConanFile):
         replace_in_file(self, reader, _READ_VALUE_OLD, _READ_VALUE_NEW)
 
     def package(self):
+        package_folder = cast(str, self.package_folder)
         copy(self, "*.hpp", src=self._patched_include(),
-             dst=os.path.join(self.package_folder, "include"))
-        copy(self, "LICENSE*", src=self.build_folder,
-             dst=os.path.join(self.package_folder, "licenses"))
+             dst=os.path.join(package_folder, "include"))
+        copy(self, "LICENSE*", src=cast(str, self.build_folder),
+             dst=os.path.join(package_folder, "licenses"))
 
     def package_info(self):
         self.cpp_info.set_property("cmake_file_name", "csv2")
