@@ -68,6 +68,7 @@ class NdArray {
 
     bool empty() const { return size() == 0; }
 
+    // NOLINTNEXTLINE(readability-convert-member-functions-to-static) -- 与 numpy 的 arr.ndim 同形, 须经实例访问
     std::size_t ndim() const { return 1; }
 
     std::vector<std::size_t> shape() const { return {size()}; }
