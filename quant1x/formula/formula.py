@@ -5,12 +5,14 @@
 """通达信公式函数 —— **麦语言 / 同花顺指标语义的 Python 规格**
 
 本模块实现 0 级（REF / HHV / MA …）、1 级（COUNT / CROSS / BARSLAST …）与 2 级（MACD /
-KDJ / RSI …）公式函数。所有算子都走 `quant1x.num`，口径见 `formula.md`：
+KDJ / RSI …）公式函数，以及 MyTT 的进阶函数（SAR / TDX_SAR / SUMBARSFAST / DSMA）。
+所有算子都走 `quant1x.num`，口径见 `formula.md`：
 
 - 滚动窗口必须完整且不含 NaN；窗口参数的序列版本逐位置生效；
 - `EMA` / `SMA` 为 `y_t = (1-alpha)·y_{t-1} + alpha·x_t`，首值作种子，NaN 跳过；
 - `SLOPE` / `FORCAST` 用均值中心化最小二乘闭式解，不用 `numpy.polyfit`；
-- `RD` 为半程远离零，不是银行家的四舍六入五成双。
+- `RD` 为半程远离零，不是银行家的四舍六入五成双；
+- `SAR` / `TDX_SAR` / `DSMA` 为逐 bar 有状态迭代，`SUMBARSFAST` 为反向累加定位。
 
 边界：本模块只做「序列 → 序列」的纯计算，不读写行情、不持有 DataFrame；输入可以是
 `list` / `numpy.ndarray` / `pandas.Series`，输出统一是 `numpy.ndarray`。
@@ -20,8 +22,10 @@ KDJ / RSI …）公式函数。所有算子都走 `quant1x.num`，口径见 `for
 
 from __future__ import annotations
 
-from decimal import Decimal, ROUND_HALF_UP
-from typing import Any, Callable
+import math
+from collections.abc import Callable
+from decimal import ROUND_HALF_UP, Decimal
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -268,8 +272,7 @@ def HHV(S, N):
             continue
         result = float(block[0])
         for value in block:
-            if float(value) > result:
-                result = float(value)
+            result = max(result, float(value))
         out[index] = result
     return out
 
@@ -299,8 +302,7 @@ def LLV(S, N):
             continue
         result = float(block[0])
         for value in block:
-            if float(value) < result:
-                result = float(value)
+            result = min(result, float(value))
         out[index] = result
     return out
 
@@ -1111,3 +1113,153 @@ def ZTPRICE(price, ratio):
     if isinstance(price, np.ndarray):
         return np.array([convert(value) for value in price], dtype=float)
     return convert(price)
+
+
+# ------------------   进阶: MyTT 有状态迭代函数 ------------------------------------
+def DSMA(X, N):
+    """**偏差自适应移动平均**: 二阶滤波后按偏差幅度缩放平滑系数，再交 `DMA`
+
+    :param X: 序列
+    :param N: 周期
+    :return: 均值序列
+    """
+    a1 = math.exp(-1.414 * math.pi * 2 / N)
+    b1 = 2 * a1 * math.cos(1.414 * math.pi * 2 / N)
+    c2 = b1
+    c3 = -a1 * a1
+    c1 = 1 - c2 - c3
+    zeros = np.pad(X[2:] - X[:-2], (2, 0), "constant")
+    filt = np.zeros(len(X))
+    for i in range(len(X)):
+        filt[i] = c1 * (zeros[i] + zeros[i - 1]) / 2 + c2 * filt[i - 1] + c3 * filt[i - 2]
+
+    rms = np.sqrt(SUM(np.square(filt), N) / N)
+    scaled_filt = filt / rms
+    alpha1 = np.abs(scaled_filt) * 5 / N
+    return DMA(X, alpha1)
+
+
+def SUMBARSFAST(X, A):
+    """**向前累加到界限所需的周期数**: 类似 SUMPRODUCT，返回区间长度
+
+    把 X 反向做累加，找到首次达到 A 的位置；等价于「完全换手」所需周期数
+    （如 `SUMBARSFAST(VOL, CAPITAL)`）。
+
+    :param X: 被累加的序列，不能有小于 0 的元素
+    :param A: 累加截止的界限，标量或逐位置序列
+    :return: 各 K 线对应的周期数序列
+    """
+    if any(X <= 0):
+        raise ValueError("数组X的每个元素都必须大于0！")
+
+    X = np.flipud(X)  # 倒转
+    length = len(X)
+
+    if isinstance(A * 1.0, float):
+        A = np.repeat(A, length)  # 是单值则转化为数组
+    A = np.flipud(A)  # 倒转
+    sumbars = np.zeros(length)  # 初始化sumbars为0
+    sigma = np.insert(np.cumsum(X), 0, 0.0)  # 在累加值前面插入一个0.0(元素变多1个, 便于引用)
+
+    for i in range(length):
+        k = np.searchsorted(sigma[i + 1:], A[i] + sigma[i])
+        if k < length - i:  # 找到
+            sumbars[length - i - 1] = k + 1
+    return sumbars.astype(int)
+
+
+def SAR(HIGH, LOW, N=10, S=2, M=20):
+    """**抛物转向**: `SAR(10,2,20)` 表示 10 日抛物转向，步长 2%，步长极限 20%
+
+    :param HIGH: 最高价序列
+    :param LOW: 最低价序列
+    :param N: 计算周期
+    :param S: 步长（百分比）
+    :param M: 步长极限（百分比）
+    :return: 抛物转向序列
+    """
+    f_step = S / 100
+    f_max = M / 100
+    af = 0.0
+    is_long = HIGH[N - 1] > HIGH[N - 2]
+    b_first = True
+    length = len(HIGH)
+
+    s_hhv = REF(HHV(HIGH, N), 1)  # type: np.ndarray
+    s_llv = REF(LLV(LOW, N), 1)  # type: np.ndarray
+    sar_x = np.repeat(np.nan, length)  # type: np.ndarray
+    for i in range(N, length):
+        if b_first:  # 第一步
+            af = f_step
+            sar_x[i] = s_llv[i] if is_long else s_hhv[i]
+            b_first = False
+        else:  # 继续多 或者 空
+            ep = s_hhv[i] if is_long else s_llv[i]  # 极值
+            if (is_long and HIGH[i] > ep) or ((not is_long) and LOW[i] < ep):  # 顺势: 多创新高 或者 空创新低
+                af = min(af + f_step, f_max)
+
+            sar_x[i] = sar_x[i - 1] + af * (ep - sar_x[i - 1])
+
+        if (is_long and LOW[i] < sar_x[i]) or ((not is_long) and HIGH[i] > sar_x[i]):  # 反空 或者 反多
+            is_long = not is_long
+            b_first = True
+    return sar_x
+
+
+def TDX_SAR(High, Low, iAFStep=2, iAFLimit=20):
+    """**通达信 SAR**: 逐 bar 修正的抛物转向，与通达信结果一致
+
+    :param High: 最高价序列
+    :param Low: 最低价序列
+    :param iAFStep: AF 步长（百分比）
+    :param iAFLimit: AF 极限（百分比）
+    :return: SAR 序列
+    """
+    af_step = iAFStep / 100
+    af_limit = iAFLimit / 100
+    SarX = np.zeros(len(High))  # 初始化返回数组
+
+    # 第一个bar
+    bull = True
+    af = af_step
+    ep = High[0]
+    SarX[0] = Low[0]
+    # 第2个bar及其以后
+    for i in range(1, len(High)):
+        # 1.更新: hv, lv, af, ep
+        if bull:  # 多
+            if High[i] > ep:  # 创新高
+                ep = High[i]
+                af = min(af + af_step, af_limit)
+        else:  # 空
+            if Low[i] < ep:  # 创新低
+                ep = Low[i]
+                af = min(af + af_step, af_limit)
+        # 2.计算SarX
+        SarX[i] = SarX[i - 1] + af * (ep - SarX[i - 1])
+
+        # 3.修正SarX
+        if bull:
+            SarX[i] = max(SarX[i - 1], min(SarX[i], Low[i], Low[i - 1]))
+        else:
+            SarX[i] = min(SarX[i - 1], max(SarX[i], High[i], High[i - 1]))
+
+        # 4. 判断是否: 向下跌破, 向上突破
+        if bull:  # 多
+            if Low[i] < SarX[i]:  # 向下跌破, 转空
+                bull = False
+                tmp_SarX = ep  # 上阶段的最高点
+                ep = Low[i]
+                af = af_step
+                if High[i - 1] == tmp_SarX:  # 紧邻即最高点
+                    SarX[i] = tmp_SarX
+                else:
+                    SarX[i] = tmp_SarX + af * (ep - tmp_SarX)
+        else:  # 空
+            if High[i] > SarX[i]:  # 向上突破, 转多
+                bull = True
+                ep = High[i]
+                af = af_step
+                SarX[i] = min(Low[i], Low[i - 1])
+    # end for
+    return SarX

@@ -14,8 +14,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `formula.py` | Python spec：0 / 1 / 2 级函数，数值算子走 `quant1x.num` |
-| `formula_plus.py` | MyTT 进阶函数（`SAR` / `TDX_SAR` / `SUMBARSFAST` / `DSMA`） |
+| `formula.py` | Python spec：0 / 1 / 2 级函数与 MyTT 进阶函数（`SAR` / `TDX_SAR` / `SUMBARSFAST` / `DSMA`），数值算子走 `quant1x.num` |
 | `formula.h` | C++ 生产实现（`quant1x::formula`，`Series = xt::xarray<double>`，`Bools = xt::xarray<bool>`） |
 | `formula.md` | 跨语言口径、功能对照表、测试与 TODO |
 | `README-MyTT.md` | MyTT 原始说明 |
@@ -37,4 +36,4 @@
 | 语义 | python | c++ | rust | go | zig |
 | --- | --- | --- | --- | --- | --- |
 | 公式函数 | `formula.py` | `formula.h` | — | — | — |
-| 进阶函数 | `formula_plus.py` | — | — | — | — |
+| 进阶函数 | `formula.py` | — | — | — | — |

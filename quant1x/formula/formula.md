@@ -62,6 +62,7 @@
 | MTM / MASS / ROC / EXPMA | `MTM` / `MASS` / `ROC` / `EXPMA` | `mtm` / `mass` / `roc` / `expma` | `mtm` / `mass` / `roc` / `expma` | `*.go` | — | 已对齐 c++/rust/go（缺 zig） |
 | OBV / MFI / ASI / XSII | `OBV` / `MFI` / `ASI` / `XSII` | `obv` / `mfi` / `asi` / `xsii` | `obv` / `mfi` / `asi` / `xsii` | `*.go` | — | 已对齐 c++/rust/go（缺 zig） |
 | 舍入 / 涨停价 | `RD` / `ZTPRICE` | `rd` / `ztprice` | `rd` / `ztprice` | `*.go` | — | 已对齐 c++/rust/go（缺 zig） |
+| 进阶（有状态迭代） | `SAR` / `TDX_SAR` / `SUMBARSFAST` / `DSMA` | — | — | — | — | 仅 python（未对拍） |
 
 ## 3. 依赖
 
@@ -106,6 +107,6 @@ go test ./quant1x/formula/
   完成后把 §2 对照表的 `—` 换成文件名。
 - `BARSSINCEN` 的窗口内「从未成立」与 Python 的 `fillna(0)` 等价，但 Python 侧窗口无效时
   直接给 0；其它语言照此实现，不要改成 NaN。
-- `formula_plus.py` 的 `SAR` / `TDX_SAR` / `SUMBARSFAST` / `DSMA` 尚未纳入对拍，也未在
+- `formula.py` 的 `SAR` / `TDX_SAR` / `SUMBARSFAST` / `DSMA` 尚未纳入对拍，也未在
   C++ 落地；它们依赖有状态迭代，先补 fixture 再推广。
 - `quant1x/formula.h`（旧 xtensor 原型）与本模块并存；等 `factors/history.cpp` 迁移后删除。
