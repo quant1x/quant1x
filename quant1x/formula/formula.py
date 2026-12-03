@@ -180,7 +180,10 @@ def REF(S, N=1):
         lag = periods[index]
         if np.isnan(lag) or lag > index:
             continue
-        out[index] = data[index - int(lag)]
+        target = index - int(lag)
+        if target >= len(data):
+            continue
+        out[index] = data[target]
     return out
 
 
@@ -543,20 +546,20 @@ def FILTER(S, N):
 
 
 def BARSLAST(S):
-    """**上一次条件成立到当前的周期数**: 成立当天为 0
+    """**上一次条件成立到当前的周期数**: 成立当天为 0，此前为 -1
 
     :param S: 条件序列
-    :return: 周期数序列
+    :return: 周期数序列，条件从未成立过处为 -1
     """
     data = np.asarray(S) != 0
-    out = np.zeros(len(data), dtype=np.int64)
-    previous = 0
+    out = np.full(len(data), -1, dtype=np.int64)
+    last_true = -1
     for index, value in enumerate(data):
         if value:
-            previous = 0
-        else:
-            previous += 1
-        out[index] = previous
+            last_true = index
+            out[index] = 0
+        elif last_true >= 0:
+            out[index] = index - last_true
     return out
 
 
@@ -580,17 +583,15 @@ def BARSSINCEN(S, N):
 
     :param S: 条件序列
     :param N: 窗口
-    :return: 周期数序列，窗口无效处为 0
+    :return: 周期数序列，窗口不足 N 周期或窗口内从未成立处为 -1
     """
     data = np.asarray(S) != 0
-    out = np.zeros(len(data), dtype=np.int64)
-    for index in range(len(data)):
-        if index + 1 < int(N):
-            continue
-        block = data[index + 1 - int(N):index + 1]
-        position = int(np.argmax(block))
-        if position or block[0]:
-            out[index] = int(N) - 1 - position
+    size = int(N)
+    out = np.full(len(data), -1, dtype=np.int64)
+    for index in range(size - 1, len(data)):
+        hits = np.flatnonzero(data[index + 1 - size:index + 1])
+        if hits.size:
+            out[index] = size - 1 - int(hits[0])
     return out
 
 

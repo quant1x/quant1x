@@ -772,13 +772,17 @@ pub fn filter(condition: &[bool], window: i64) -> Series {
     out
 }
 
-/// 上一次条件成立到当前的周期数
+/// 上一次条件成立到当前的周期数: 成立当天为 0, 此前为 -1
 pub fn barslast(condition: &[bool]) -> Series {
-    let mut out = make_series(condition.len());
-    let mut previous: i64 = 0;
+    let mut out = filled_series(condition.len(), -1.0);
+    let mut last_true: Option<usize> = None;
     for (index, &flag) in condition.iter().enumerate() {
-        previous = if flag { 0 } else { previous + 1 };
-        out[index] = previous as f64;
+        if flag {
+            last_true = Some(index);
+            out[index] = 0.0;
+        } else if let Some(position) = last_true {
+            out[index] = (index - position) as f64;
+        }
     }
     out
 }
@@ -794,9 +798,9 @@ pub fn barslastcount(condition: &[bool]) -> Series {
     out
 }
 
-/// N 周期内第一次条件成立到现在的周期数
+/// N 周期内第一次条件成立到现在的周期数: 窗口不足或窗口内从未成立为 -1
 pub fn barssincen(condition: &[bool], window: i64) -> Series {
-    let mut out = filled_series(condition.len(), 0.0);
+    let mut out = filled_series(condition.len(), -1.0);
     if window <= 0 {
         return out;
     }

@@ -34,8 +34,10 @@
 - **`RD`**：半程远离零（`0.5 → 1`、`-0.5 → -1`），不是银行家舍入。
 - **`ZTPRICE`**：对「最短往返十进制表示」做十进制乘法，再按分 ROUND_HALF_UP。
 - **`FILTER`**：返回 0/1 浮点序列，不写回入参（入参可能是 bool，写 0 会抛 `TypeError`）。
-- **`BARSLAST`**：条件成立当天为 0，之前未成立过时从 1 开始递增。
-- **`BARSSINCEN`**：窗口无效或从未成立为 0；并列取第一次成立。
+- **`BARSLAST`**：条件成立当天为 0，之后按索引差递增；条件从未成立过处为 -1。
+- **`BARSSINCEN`**：窗口不足 N 周期、窗口内从未成立 → -1；取窗口内第一次成立。
+- **-1 的透传**：`BARSLAST` / `BARSSINCEN` 的输出被公式直接当窗口或比较值使用，`REF` 收到 -1 即
+  向前引用、`HHV` / `LLV` 收到负窗口给 NaN；指标层不为此加特判，预热期无信号就是无信号。
 - **`HHVBARS` / `LLVBARS`**：并列取最近的一个。
 
 | 功能 | python | c++ | rust | go | zig | 状态 |
@@ -105,8 +107,7 @@ go test ./quant1x/formula/
 
 - Rust / Go / Zig 三侧尚未落地：按本文件 §2 的口径逐函数实现，复用同一份 `cases.csv`，
   完成后把 §2 对照表的 `—` 换成文件名。
-- `BARSSINCEN` 的窗口内「从未成立」与 Python 的 `fillna(0)` 等价，但 Python 侧窗口无效时
-  直接给 0；其它语言照此实现，不要改成 NaN。
+- `BARSSINCEN` / `BARSLAST` 的「从未成立」一律给 -1，不给 0、也不给 NaN；其它语言照此实现。
 - `formula.py` 的 `SAR` / `TDX_SAR` / `SUMBARSFAST` / `DSMA` 尚未纳入对拍，也未在
   C++ 落地；它们依赖有状态迭代，先补 fixture 再推广。
 - `quant1x/formula.h`（旧 xtensor 原型）与本模块并存；等 `factors/history.cpp` 迁移后删除。

@@ -171,17 +171,17 @@ func Filter(cond Bools, n int64) Series {
 	return out
 }
 
-// Barslast 上一次条件成立到当前的周期数。
+// Barslast 上一次条件成立到当前的周期数: 成立当天为 0, 此前为 -1。
 func Barslast(cond Bools) Series {
-	out := MakeSeries(len(cond))
-	previous := int64(0)
+	out := Filled(len(cond), -1)
+	lastTrue := int64(-1)
 	for i, flag := range cond {
 		if flag {
-			previous = 0
-		} else {
-			previous++
+			lastTrue = int64(i)
+			out[i] = 0
+		} else if lastTrue >= 0 {
+			out[i] = float64(int64(i) - lastTrue)
 		}
-		out[i] = float64(previous)
 	}
 	return out
 }
@@ -201,27 +201,20 @@ func Barslastcount(cond Bools) Series {
 	return out
 }
 
-// Barssincen N 周期内第一次条件成立到现在的周期数。
+// Barssincen N 周期内第一次条件成立到现在的周期数: 窗口不足或窗口内从未成立为 -1。
 func Barssincen(cond Bools, n int64) Series {
-	out := Filled(len(cond), 0)
+	out := Filled(len(cond), -1)
 	if n <= 0 {
 		return out
 	}
 	size := int(n)
-	for i := range cond {
-		if i+1 < size {
-			continue
-		}
+	for i := size - 1; i < len(cond); i++ {
 		begin := i + 1 - size
-		position := 0
-		for position < size && !cond[begin+position] {
-			position++
-		}
-		if position == size {
-			position = 0
-		}
-		if position != 0 || cond[begin] {
-			out[i] = float64(size - 1 - position)
+		for position := 0; position < size; position++ {
+			if cond[begin+position] {
+				out[i] = float64(size - 1 - position)
+				break
+			}
 		}
 	}
 	return out

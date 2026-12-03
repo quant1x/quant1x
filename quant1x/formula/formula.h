@@ -781,13 +781,19 @@ inline Series filter(const Bools &condition, std::int64_t window) {
     return out;
 }
 
-/// 上一次条件成立到当前的周期数
+/// 上一次条件成立到当前的周期数: 成立当天为 0, 此前为 -1
 inline Series barslast(const Bools &condition) {
     Series out = make_series(condition.size());
-    std::int64_t previous = 0;
+    out.fill(-1.0);
+    std::int64_t last_true = -1;
     for (std::size_t index = 0; index < condition.size(); ++index) {
-        previous = condition[index] ? 0 : previous + 1;
-        out[index] = static_cast<double>(previous);
+        const std::int64_t position = static_cast<std::int64_t>(index);
+        if (condition[index]) {
+            last_true = position;
+            out[index] = 0.0;
+        } else if (last_true >= 0) {
+            out[index] = static_cast<double>(position - last_true);
+        }
     }
     return out;
 }
@@ -803,28 +809,21 @@ inline Series barslastcount(const Bools &condition) {
     return out;
 }
 
-/// N 周期内第一次条件成立到现在的周期数
+/// N 周期内第一次条件成立到现在的周期数: 窗口不足或窗口内从未成立为 -1
 inline Series barssincen(const Bools &condition, std::int64_t window) {
     Series out = make_series(condition.size());
-    out.fill(0.0);
+    out.fill(-1.0);
     if (window <= 0) {
         return out;
     }
     const std::size_t size = static_cast<std::size_t>(window);
-    for (std::size_t index = 0; index < condition.size(); ++index) {
-        if (index + 1 < size) {
-            continue;
-        }
+    for (std::size_t index = size - 1; index < condition.size(); ++index) {
         const std::size_t begin = index + 1 - size;
-        std::size_t position = 0;
-        while (position < size && !condition[begin + position]) {
-            ++position;
-        }
-        if (position == size) {
-            position = 0;
-        }
-        if (position != 0 || condition[begin]) {
-            out[index] = static_cast<double>(size - 1 - position);
+        for (std::size_t position = 0; position < size; ++position) {
+            if (condition[begin + position]) {
+                out[index] = static_cast<double>(size - 1 - position);
+                break;
+            }
         }
     }
     return out;
