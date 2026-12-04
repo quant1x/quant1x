@@ -31,10 +31,10 @@
 | 10 | **编码与行尾**：UTF-8 无 BOM、LF、末尾一个换行（`.bat` / `.cmd` 例外为 GBK + CRLF） | [§5.8](CONTRIBUTING.md#58-文件编码与行尾) |
 | 11 | **不擅自 `git commit` / `push` / `rebase`**；提交信息按 `type[language]：summary` 模板，Windows 下用 `-F` 传文件 | [§8](CONTRIBUTING.md#8-git-提交规范) |
 | 12 | **对照表列序固定** `python → c++ → rust → go → zig → java`；前四门必须实现，`zig`、`java` 为扩展（缺失不影响状态） | [§2.3](CONTRIBUTING.md#23-语言角色与演进顺序) |
-| 13 | **`temp/` 才是垃圾站**：一次性脚本、中间产物、草稿落 `temp/`，层级复刻源码结构（不许扁平堆在根），不入库、文档与提交信息也不引用其路径 | [§3.6](CONTRIBUTING.md#36-temp仓库的垃圾站) |
+| 13 | **`temp/` 才是垃圾站**：一次性脚本、测试代码、中间产物、草稿落 `temp/`，层级复刻源码结构（不许扁平堆在根），不入库、文档与提交信息也不引用其路径；**工单存档不例外，它落 `docs/issues/`** | [§3.6](CONTRIBUTING.md#36-temp仓库的垃圾站)、[§6.5](CONTRIBUTING.md#65-工单存档-docsissues) |
 | 14 | **只在项目目录内写文件**：临时文件、导出物、调试脚本一律落 `temp/`；只有用户明确要求时才可写到项目外，并在回复里点名路径 | [§3.6](CONTRIBUTING.md#36-temp仓库的垃圾站) |
 | 15 | **Go 包名铁律**：`package <目录名>`；Java 测试包名 = `tests/` 下目录层级（不多 `quant1x.`、不省 `tests.`） | [§3.3](CONTRIBUTING.md#33-go-的目录与包名)、[§3.4](CONTRIBUTING.md#34-java-测试包的层级) |
-| 16 | **先建单**：每项功能或任务先用仓库自带 `labs-git-issue` 建 Issue（不传 `--host` / `--repo`，平台与仓库按 `origin` 自动识别；背景 / 目标与范围 / 验收 / 涉及语言 / 风险），完成后关单 | [§9.1](CONTRIBUTING.md#91-先建单再动手) |
+| 16 | **先建单，建完即归档**：每项功能或任务先用仓库自带 `labs-git-issue` 建 Issue（不传 `--host` / `--repo`，平台与仓库按 `origin` 自动识别；背景 / 目标与范围 / 验收 / 涉及语言 / 风险），完成后关单；正文与全部评论落 `docs/issues/`，随任务同批提交 | [§9.1](CONTRIBUTING.md#91-先建单再动手)、[§6.5](CONTRIBUTING.md#65-工单存档-docsissues) |
 | 17 | **版本号与 tag 一律不碰**：不得改版本字符串、不建 tag、不调 `autochangelog`、不手工改 `CHANGELOG.md` | [§10](CONTRIBUTING.md#10-版本与发布) |
 
 ## 3. 主题索引
@@ -46,6 +46,7 @@
 | 决定文件放哪、叫什么 | [§3](CONTRIBUTING.md#3-目录与多语言布局) |
 | 查跨语言导入 / 包含路径怎么对位 | [§3.1](CONTRIBUTING.md#31-仓库根与实现根) |
 | 临时脚本 / 一次性复现 / 中间产物放哪 | [§3.6](CONTRIBUTING.md#36-temp仓库的垃圾站) |
+| 工单存档放哪、怎么写 | [§6.5](CONTRIBUTING.md#65-工单存档-docsissues)、[`docs/issues/README.md`](docs/issues/README.md) |
 | 定函数名 / 命名空间 / 头文件守卫宏 / 平台宏 | [§4](CONTRIBUTING.md#4-命名与数据契约) |
 | 查领域类型标准名（`Bar` / `Transaction` / `Sector` …） | [§4.3](CONTRIBUTING.md#43-领域类型词表type-vocabulary) |
 | 定整型 / 浮点的跨语言名与宽度 | [§4.6](CONTRIBUTING.md#46-标量类型) |
