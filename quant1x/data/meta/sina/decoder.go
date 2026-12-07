@@ -118,10 +118,10 @@ func (d *FinanceDecoder) w(t []int, r_param []int, a_param []int) []int64 {
 	l := make([]int64, len(t))
 	r := r_param
 	a := a_param
-	if r == nil || len(r) == 0 {
+	if len(r) == 0 {
 		r = make([]int, len(t))
 	}
-	if a == nil || len(a) == 0 {
+	if len(a) == 0 {
 		a = make([]int, len(t))
 	}
 	for i := range t {
@@ -207,12 +207,13 @@ func (d *FinanceDecoder) S() []map[string]string {
 		day_data := map[string]int{"d": 1}
 		if d.y() {
 			a_val := d.w([]int{3}, nil, nil)
-			if a_val[0] == 0 {
+			switch a_val[0] {
+			case 0:
 				day_data["d"] = int(d.w([]int{6}, nil, nil)[0])
-			} else if a_val[0] == 1 {
+			case 1:
 				d.r["d"] = int(d.w([]int{18}, nil, nil)[0])
 				day_data["d"] = 0
-			} else {
+			default:
 				day_data["d"] = int(a_val[0])
 			}
 		}
@@ -404,13 +405,14 @@ func (d *FinanceDecoder) T() []map[string]string {
 					break
 				}
 				o := 15 & a2
-				if o == 0 {
+				switch o {
+				case 0:
 					i["d"] = int(d.w([]int{6}, nil, nil)[0])
-				} else if o == 1 {
+				case 1:
 					tmp := int(d.w([]int{18}, nil, nil)[0])
 					d.r["d"] = tmp
 					i["d"] = 0
-				} else {
+				default:
 					i["d"] = o
 				}
 				if 16&a2 == 0 {
