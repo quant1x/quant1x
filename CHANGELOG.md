@@ -3,6 +3,34 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-13
+### Changed
+- fix[python]：MANIFEST.in 补齐其它语言后缀排除
+  - global-exclude 由 *.go *.rs *.cc *.cpp *.c++ *.h *.java 补全为
+    *.go *.rs *.zig *.c *.cc *.cpp *.cxx *.c++ *.h *.hh *.hpp *.java *.kt *.cs，
+    与发布工具认定的其它语言后缀全集对齐；
+  - 修复 labs-tool-publish 第 6/9 步「校验 sdist 内容」中止：此前 sdist 带进
+    quant1x/base/argparser/ 的 6 个 .hpp 与 quant1x/num/ 的 18 个 .zig，共 24 个；
+  - docs/issues/51-manifest-exclude.md：工单落台账并关单。
+
+  验证：
+  - python -m build --sdist → 产出 quant1x-0.9.3.dev0.tar.gz。
+  - foreign_files() 返回空列表，check_sdist() 通过（此前 raise PublishError）。
+  - sdist 内 .py 仍为 203 个，README.md / LICENSE / THIRD-PARTY-NOTICES.md / pyproject.toml 齐全，
+    .hpp 与 .zig 已消失；wheel 侧规则未动。
+- fix[python]：修正 MANIFEST.in 的第三方声明文件名
+  - include THIRD_PARTY_NOTICES.md 改为 include THIRD-PARTY-NOTICES.md：前者在仓库里
+    不存在，setuptools 只在日志留一条 "no files found matching" 提示，文件实际是靠
+    pyproject.toml 的 license-files 白名单才进 sdist；
+  - docs/issues/52-manifest-notices-name.md：工单落台账并关单。
+
+  验证：
+  - python -m build --sdist → 产出 quant1x-0.9.3.dev1.tar.gz，构建日志里
+    THIRD_PARTY_NOTICES 出现 0 次。
+  - sdist 根目录含 THIRD-PARTY-NOTICES.md，无下划线写法同名文件；.py 仍为 203 个；
+    README.md / LICENSE / pyproject.toml 齐全；check_sdist() 通过。
+- release version 0.9.3
+
 ## [0.9.2] - 2026-12-13
 ### Changed
 - refactor[python]：formula_plus 并入 formula.py
@@ -4079,7 +4107,8 @@ All notable changes to this project will be documented in this file.
 - 链接 python win64版本的简易交易客户端
 
 
-[Unreleased]: https://codeberg.org/quant1x/quant1x/compare/v0.9.2...HEAD
+[Unreleased]: https://codeberg.org/quant1x/quant1x/compare/v0.9.3...HEAD
+[0.9.3]: https://codeberg.org/quant1x/quant1x/compare/v0.9.2...v0.9.3
 [0.9.2]: https://codeberg.org/quant1x/quant1x/compare/v0.9.1...v0.9.2
 [0.9.1]: https://codeberg.org/quant1x/quant1x/compare/v0.9.0...v0.9.1
 [0.9.0]: https://codeberg.org/quant1x/quant1x/compare/v0.8.19...v0.9.0
