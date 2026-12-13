@@ -32,7 +32,8 @@ exclude .clang-format .clang-tidy .clock_state .editorconfig .gitattributes .git
 
 # 3) 按扩展名剔除包内非 Python 内容（下面就是 quant1x/ 里实际存在的非 Python 类型；
 #    新增语言或资源类型时必须同步补上，否则会随 sdist 一起发布）
-global-exclude *.go *.rs *.cc *.cpp *.c++ *.h *.java
+global-exclude *.go *.rs *.zig *.c *.cc *.cpp *.cxx *.c++ *.h *.hh *.hpp
+global-exclude *.java *.kt *.cs
 global-exclude *.proto *.inc *.in *.copy *.ipynb
 global-exclude *.md *.yaml *.png
 # 字体一律不随包发布：SimHei 等中易字体不可再分发，需使用者自行准备；
