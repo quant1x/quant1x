@@ -3,6 +3,71 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-13
+### Changed
+- refactor[python]：formula_plus 并入 formula.py
+  - quant1x/formula/formula.py：新增「进阶: MyTT 有状态迭代函数」一节，迁入 DSMA、SUMBARSFAST、SAR、TDX_SAR，docstring 统一为本仓库风格
+  - 丢弃 formula_plus 里与 formula.py 同名同语义的弃用版 HHV、LLV，避免同模块重复定义
+  - quant1x/formula/formula_plus.py：删除，内容已全部并入 formula.py
+  - quant1x/formula/README.md、formula.md：文件清单、跨语言对照表与 TODO 改指 formula.py，功能表补「进阶（有状态迭代）」一行
+  - 验证：python -m pytest tests/test_formula_parity.py -q（2 passed, 6 subtests passed）；python -m ruff check quant1x/formula/formula.py 全绿；from quant1x.formula import SAR, TDX_SAR, SUMBARSFAST, DSMA 冒烟通过
+- fix[python]：消除 csv2 配方的 Pylance 诊断
+  - third_party/recipes/csv2/conanfile.py：conan_data 判空后再取 sources，缺定义时抛 ConanException
+  - build_folder / source_folder / package_folder 用 cast(str, ...) 收窄，消除 os.path.join 的 None 入参告警
+  - 导入块按 conan.* 子模块分组重排，与 xtensor/conanfile.py 一致
+  - 验证：python -m ruff check third_party/recipes/csv2/conanfile.py 全绿；python -m py_compile 通过
+- chore[c++]：豁免 ndarray 的 ndim 静态化告警
+  - quant1x/num/ndarray.h：ndim 虽是常量 1、不读成员，但语义与 numpy 的 arr.ndim 同形，须经实例访问，故按 clang-tidy 规范加 NOLINTNEXTLINE(readability-convert-member-functions-to-static) 并写明理由
+  - 不改成 static 的原因：会把告警推给 readability-static-accessed-through-instance（.clang-tidy 已启用），命中的是用例里的 a.ndim()
+  - 验证：IDE 诊断对 quant1x/num/ndarray.h 无报告；本机 clang-tidy 命令行因缺 spdlog 头路径不可用
+- docs[python]：消除 winner.md 的 markdownlint 告警
+  - quant1x/indicators/winner.md：首行补一级标题，修复 MD041
+  - 代码块内制表符换成 4 空格、去掉行尾制表符，修复 MD010
+  - 文件末尾补换行，修复 MD047
+  - 验证：IDE 诊断对 winner.md 无报告；复核无制表符、以 LF 结尾
+- fix[multi]：BARS 系列按通达信口径修正并四语言对齐
+  - quant1x/formula/formula.py：BARSLAST 首次成立之前改为哨兵 -1；BARSSINCEN 窗口不足 N 周期、窗口内从未成立改为 -1，首个真值改用 np.flatnonzero 定位；BARSLASTCOUNT 本就是 int64，未动
+  - quant1x/formula/formula.py：REF 的序列窗口补上界判断，负位移越界给 NaN，不再抛 IndexError（与 c++/rust/go 既有实现一致）
+  - quant1x/formula/formula.h、mod.rs、rolling_go.go：barslast / barssincen 按同一口径对齐
+  - quant1x/formula/formula.md：§2 口径改 -1 语义，新增「-1 的透传」一条（REF 向前引用、HHV/LLV 负窗口给 NaN，指标层不特判）；§5 TODO 同步
+  - tests/fixtures/formula：重生成对拍样本。cases.csv 的 barslast / barssincen 哨兵位；f89k.csv 的 DN 与 zs 前 12 根、b 在 2024-03-15 与 2024-04-13 由 1 变 0；ma1x.csv 同类
+  - 验证：pytest tests/test_formula_parity.py -q（2 passed, 6 subtests）；ctest -R "app-tdd-formula-parity|app-tdd-indicators"（2/2 passed）；cargo test --test formula_parity 与 --test indicators_parity（均 ok）；go test ./quant1x/formula/ ./quant1x/indicators/...（ok），gofmt / go vet 干净
+- docs[multi]：工单存档落 docs/issues 并补全 #1 起的全部工单
+  - CONTRIBUTING.md：§3.6 划清边界（工单存档不属于 temp 的非工程产出物）；新增 §6.5 规定 docs/issues 的存档口径（平台为权威、原样照录、导出脚本属 temp 且不被文档引用）；§9.1 补「建单与关单都同批归档」
+  - AGENTS.md：硬约束 13（temp 边界）、16（建完即归档）与主题索引各补一条指针
+  - docs/issues/README.md：目录职责与边界、命名规则、存档口径、与 CONTRIBUTING 的关系
+  - docs/issues/*.md：#1–#49 全量快照，含元数据表、正文与全部评论（逐条带作者与时间），3 张无评论记「（无）」
+  - 文件名取 <工单号>-<标题词干>.md，编号原样照抄、不补零、不假设位数与格式，避免工单上万或改字母数字编号后全量改名
+  - 正文与评论的标题层级按最小一级对齐（正文 h3、评论 h4，围栏代码块不动），保住原有嵌套且不与归档章节抢层级
+  - 验证：脚本核对 50 个文件无 BOM、无 CRLF、末尾单换行、章节齐全、标题层级无跳跃；markdownlint 抽查 0001 / 0037 / README 均 0 条
+- docs[multi]：工单改为本地台账、平台镜像
+  - CONTRIBUTING §6.5 由「平台唯一权威、存档只做副本、平台改完就重导」改为「本地台账、本地是源、五步流程、导出非常规步骤」；小节标题保持「工单存档」不动，避免改动别处的锚点
+  - §9.1 归档口径改为「台账是源、平台是镜像，改口径先改台账再同步」
+  - docs/issues/README.md 同步：去掉「只读副本、平台为准、做完重导」，评论改为按时间追加、不删旧条
+  - 本次仅规范文档修订，未建单
+- refactor[go]：sina 解码器清理 staticcheck 提示
+  - decoder.go 的 w() 去掉 nil slice 冗余判空（len 对 nil 恒为 0）
+  - S() 与 _() 中按取值分派的 if-else 链改为 tagged switch，逻辑等价
+  - 验证：go vet ./quant1x/data/meta/sina/ 通过
+- docs[multi]：工单台账与代码同批提交
+  - §6.5 五步流程第 4 步明确评论追加与代码同一个提交；
+  - §9.1 新增一条硬规则：评论、状态行与落地记录只能作为对应代码提交的一部分，先写台账再提交代码，
+    禁止代码与台账分两次提交；平台侧 comment / edit / 关单不产生提交，不受此限。
+- chore[python]：移除未使用的 numba 依赖并抬升 scipy 下限
+  - pyproject.toml 去掉 numba>=0.62.1（quant1x/ 下无 import numba / @njit），
+    scipy 下限从 1.16.0 抬到 1.18.1（1.18 起允许 numpy<2.8，与去掉 numba 后的上限一致）；
+  - THIRD-PARTY-NOTICES.md 的 Python 区段按实际环境刷新：matplotlib 3.11.2、numpy 2.5.5、
+    pandas 3.1.2、scipy 1.18.1，删除 numba 条目与数量级随之变化的许可证；
+  - third_party/licenses/python/ 同步替换为上述版本的许可证副本，删除 numba-0.62.1；
+  - docs/issues/50-python-numba-scipy.md：工单落台账并关单。
+
+  验证：
+  - pip check → No broken requirements found.
+  - pip install --dry-run -e . → 解析通过，输出中不再出现 numba。
+  - scipy.stats.norm / multivariate_normal、quant1x.learn.regime.regime_switching_framework、
+    quant1x.contrib.data.tdx.level1.ext.hk_f10 在 scipy 1.18.1 / numpy 2.5.5 / pandas 3.1.2 下导入通过。
+- release version 0.9.2
+
 ## [0.9.1] - 2026-12-01
 ### Changed
 - chore[rust]：工具链升到 1.100.1、依赖升到最新主版本并清零 fmt/clippy 告警
@@ -4014,7 +4079,8 @@ All notable changes to this project will be documented in this file.
 - 链接 python win64版本的简易交易客户端
 
 
-[Unreleased]: https://codeberg.org/quant1x/quant1x/compare/v0.9.1...HEAD
+[Unreleased]: https://codeberg.org/quant1x/quant1x/compare/v0.9.2...HEAD
+[0.9.2]: https://codeberg.org/quant1x/quant1x/compare/v0.9.1...v0.9.2
 [0.9.1]: https://codeberg.org/quant1x/quant1x/compare/v0.9.0...v0.9.1
 [0.9.0]: https://codeberg.org/quant1x/quant1x/compare/v0.8.19...v0.9.0
 [0.8.19]: https://codeberg.org/quant1x/quant1x/compare/v0.8.18...v0.8.19
