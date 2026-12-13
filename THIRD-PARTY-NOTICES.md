@@ -49,18 +49,17 @@ quant1x 本体版权与许可见根 `LICENSE`（版权持有人 Quant1X Team <wa
 | inflection | 0.5.1 | MIT | （Copyright (C) 2012-2020 Janne Vanhala） · <https://github.com/jpvanhal/inflection> |
 | joblib | 1.5.3 | BSD-3-Clause | （Copyright (c) 2008-2021, The joblib developers） · <https://joblib.readthedocs.io> |
 | loguru | 0.8.0 | MIT License | （Copyright (c) 2017） · <https://github.com/Delgan/loguru> |
-| matplotlib | 3.10.9 | Python Software Foundation License | （Copyright (c) 1997, 2009, American Mathematical Society (http://www.ams.org)；Copyright (C) 1994, 1995, Basil K. Malyshev. All Rights Reserved） · <https://matplotlib.org> |
+| matplotlib | 3.11.2 | Python Software Foundation License | （Copyright (c) 1997, 2009, American Mathematical Society (http://www.ams.org)；Copyright (C) 1994, 1995, Basil K. Malyshev. All Rights Reserved） · <https://matplotlib.org> |
 | mlxtend | 0.25.0 | BSD 3-Clause | （Copyright (c) 2014-2026, Sebastian Raschka. All rights reserved） · <https://github.com/rasbt/mlxtend> |
 | mootdx | 0.11.7 | MIT | （Copyright (c) 2017, mootdx） · <https://github.com/mootdx/mootdx> |
-| numba | 0.62.1 | BSD | （Copyright (c) 2012, Anaconda, Inc） · <https://numba.pydata.org> |
-| numpy | 2.3.5 | BSD License | （Copyright (c) 2005-2025, NumPy Developers；Copyright (c) 2011-2014, The OpenBLAS Project） · <https://numpy.org> |
-| pandas | 3.1.1 | BSD-3-Clause | （Copyright (c) 2008-2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team；Copyright (c) 2011-2026, Open source contributors） · <https://pandas.pydata.org> |
+| numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | （Copyright (c) 2005-2025, NumPy Developers；Copyright (c) 2011-2014, The OpenBLAS Project） · <https://numpy.org> |
+| pandas | 3.1.2 | BSD-3-Clause | （Copyright (c) 2008-2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team；Copyright (c) 2011-2026, Open source contributors） · <https://pandas.pydata.org> |
 | python-dateutil | 2.9.0.post0 | Dual License | （Copyright 2017- Paul Ganssle；Copyright 2017- dateutil contributors (see AUTHORS file)） · <https://github.com/dateutil/dateutil> |
 | python-dotenv | 1.2.4 | BSD-3-Clause | （Copyright (c) 2014, Saurabh Kumar (python-dotenv), 2013, Ted Tieken (django-dotenv-rw), 2013, Jacob Kaplan-Moss (django-dotenv)） · <https://github.com/theskumar/python-dotenv> |
 | requests | 2.34.2 | Apache-2.0 | （Copyright 2019 Kenneth Reitz） · <https://github.com/psf/requests> |
 | requests-toolbelt | 1.0.0 | Apache 2.0 | （Copyright 2014 Ian Cordasco, Cory Benfield） · <https://github.com/requests/toolbelt> |
 | scikit-learn | 1.8.0 | BSD-3-Clause | （Copyright (c) 2007-2024 The scikit-learn developers） · <https://scikit-learn.org> |
-| scipy | 1.16.3 | BSD License | （Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers；Copyright (c) 2011-2014, The OpenBLAS Project） · <https://scipy.org/> |
+| scipy | 1.18.1 | BSD License | （Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers；Copyright (c) 2011-2014, The OpenBLAS Project） · <https://scipy.org/> |
 | tqdm | 4.67.3 | MPL-2.0 AND MIT | （Copyright (c) 2013 noamraph） · <https://tqdm.github.io> |
 | xgboost | 3.0.5 | Apache-2.0 | <https://github.com/dmlc/xgboost> |
 <!--PYTHON_COMPONENTS_END-->
